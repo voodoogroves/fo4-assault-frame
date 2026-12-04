@@ -46,3 +46,6 @@ __pycache__/
 
 # built mod output lives outside git (~/Games/assault-build)
 *.zip
+
+# local work: renders, proofs, experiments, notes of the moment (never committed; Rhodes docs/decisions.md, 2026-12-04)
+/work/
