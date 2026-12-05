@@ -910,6 +910,26 @@ def modular_records():
         raise SystemExit("FAIL: more lining options than the id blocks hold")
     return keywords, armo, omods, cobjs, miscs
 
+# The base frame's recipe (owner, 2026-12-04): the chemistry station makes the modular frame itself, bare (Unarmored), so the mods have something to go on.
+# Shown once the robot workbench is craftable (the same condition as vanilla's own robot workbench recipe: the first Automatron quest, DLC01MQ01, stage 3000 done) and Armorer 1.
+# Cost (my pick, easy to change): half the factory plating set (steel 24, rubber 18, ceramic 12, adhesive 12), under the Armored option's 42, since the bare body has no plates.
+BASE_RECIPE = 0x03000940
+QUEST_ROBOT_WORKBENCH, STAGE_ROBOT_WORKBENCH = 0x02000806, 3000        # DLC01MQ01 in DLCRobot.esm (our third master)
+BASE_COMPONENTS = ((C_STEEL, 12), (C_RUBBER, 9), (C_CERAMIC, 6), (C_ADHESIVE, 6))
+
+
+def recipe_base():
+    cond_stage = bytes.fromhex("000000000000803f3b000000") + struct.pack("<II", QUEST_ROBOT_WORKBENCH, STAGE_ROBOT_WORKBENCH) + bytes.fromhex("0000000000000000ffffffff")      # GetStageDone == 1
+    assert len(cond_stage) == 32
+    return record("COBJ", BASE_RECIPE, b"".join([
+        text("EDID", "co_AssaultFrameBase"),
+        sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in BASE_COMPONENTS)),
+        text("DESC", "Build the Assaultron frame: its own metal body, worn as underarmor. Armor, paint and linings are added as mods at the armor workbench."),
+        sub("CTDA", cond_stage), sub("CTDA", perk_condition(PERK[("A", 1)])),
+        sub("CNAM", struct.pack("<I", MODF_ARMO)), sub("BNAM", struct.pack("<I", WORKBENCH_CHEMLAB)),
+        sub("FNAM", struct.pack("<I", RECIPE_UTILITY)), sub("INTV", struct.pack("<HH", 1, 0))]))
+
+
 def build():
     """The plugin (owner, 2026-12-03, cleaned up): two frames on the Assaultron's own body, Assault Frame - Stealth (the plates bound in) and Assault Frame - Hydraulic,
     with paint on both and the Hydraulic's built-in systems. Everything from the earlier experiments (the old human-body Hydraulic suit and its pieces, the stealth
@@ -919,22 +939,17 @@ def build():
     suit_stats = (150 + sum(s["value"] for s in plate_st), 6.0 + sum(s["weight"] for s in plate_st), 10 + sum(s["rating"] for s in plate_st), 5 + sum(s["rad"] for s in plate_st))
     print("Assault Frame - Stealth (bound): value %d, weight %.1f, resist %d, radiation %d" % suit_stats)
     ch_arma, ch_armo = chassis_records(plates=True, stats=suit_stats, desc=SUIT_BOUND_DESCRIPTION)
-    armas, armos = [ch_arma], [ch_armo]
+    armas, armos = [ch_arma], []          # the old bound frames are no longer items (2026-12-04): only their model addons stay, the Armor options swap them in
     hy_arma, hy_armo = hydra_records()
     armas += hy_arma
-    armos.append(hy_armo)
     ac_arma, ac_armo = actuated_records()
     armas += ac_arma
-    armos.append(ac_armo)
     vo_arma, vo_armo = voltaic_records()
     armas += vo_arma
-    armos.append(vo_armo)
     un_arma, un_armo = unarmored_records()
-    armas.append(un_arma)
-    armos.append(un_armo)
+    armas.append(un_arma)            # the modular frame's own bare body
     ro_arma, ro_armos = rough_records()
     armas += ro_arma
-    armos += ro_armos
     pl_arma, _ = plate_records(base, NON_PLAYABLE)             # only the addons are used: the plates are bound into the Stealth suit
     armas += pl_arma
     p_kws, p_omods, p_cobjs = paint_records()
@@ -945,7 +960,7 @@ def build():
               ("ENCH", [ench(ENCH_JUMP, "AssaultHydraulicJump", "Hydraulic Jump Assist", MGEF_JUMP, JUMP_MAGNITUDE),
                         ench(ENCH_FALL, "AssaultHydraulicFall", "Hydraulic Shock Absorbers", MGEF_FALLING, 100.0)] + o_enchs),
               ("SPEL", o_spells), ("PERK", o_perks),
-              ("ARMO", armos), ("ARMA", armas), ("OMOD", [omod_systems()] + p_omods + m_omods), ("MISC", m_miscs), ("COBJ", [recipe(), recipe_actuated()] + p_cobjs + m_cobjs)]
+              ("ARMO", armos), ("ARMA", armas), ("OMOD", p_omods + m_omods), ("MISC", m_miscs), ("COBJ", [recipe_base()] + p_cobjs + m_cobjs)]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
