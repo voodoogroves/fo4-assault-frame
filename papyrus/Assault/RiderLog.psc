@@ -13,7 +13,7 @@ bool seenBleed
 bool seenPoison
 bool seenRadiation
 
-; ids are the plugin's own, as local ids (the low 24 bits): perks 0xD01 bleed, 0xD09 poison, 0xD11 radiation; the robot's energy perk and value are in DLCRobot.esm.
+; ids are the plugin's own, as local ids (the low 24 bits): perks 0xD01 bleed, 0xD09 poison, 0xD21 bleed + poison combined; the robot's energy perk and value are in DLCRobot.esm.
 Event OnEffectStart(Actor akTarget, Actor akCaster)
 	If akTarget != Game.GetPlayer()
 		Return
@@ -70,10 +70,8 @@ bool Function Expects(string effect)
 	; the riders each option should deliver on a melee hit (tiers.md)
 	If effect == "bleed"
 		return currentOption == "Devil" || currentOption == "Merciless" || currentOption == "Gorgon" || currentOption == "Fury" || currentOption == "Warmonger"
-	ElseIf effect == "poison"
-		return currentOption == "Grim" || currentOption == "Devil" || currentOption == "Fury"
 	EndIf
-	return currentOption == "Merciless" || currentOption == "Fury" || currentOption == "Warmonger"      ; radiation
+	return currentOption == "Grim" || currentOption == "Devil" || currentOption == "Fury"      ; poison
 EndFunction
 
 string Function Verdict(string effect, bool seen)
@@ -88,8 +86,8 @@ string Function Verdict(string effect, bool seen)
 EndFunction
 
 Function Summary()
-	string text = "Fight over (" + currentOption + ")\n" + Verdict("bleed", seenBleed) + Verdict("poison", seenPoison) + Verdict("radiation", seenRadiation) \
-		+ "Only melee hits carry these. Radiation may be too brief to see."
+	string text = "Fight over (" + currentOption + ")\n" + Verdict("bleed", seenBleed) + Verdict("poison", seenPoison) \
+		+ "Only melee hits carry these."
 	Debug.Trace("AssaultLog: " + text)
 	Debug.MessageBox(text)
 	seenBleed = false
@@ -101,14 +99,12 @@ Function Report()
 	Armor frame = Game.GetFormFromFile(0x0920, "Assault.esp") as Armor
 	bool worn = frame && wearer.IsEquipped(frame)
 	string perks = ""
-	If wearer.HasPerk(Game.GetFormFromFile(0x0D01, "Assault.esp") as Perk)
+	bool both = wearer.HasPerk(Game.GetFormFromFile(0x0D21, "Assault.esp") as Perk)      ; the combined bleed + poison perk
+	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D01, "Assault.esp") as Perk)
 		perks += " bleed"
 	EndIf
-	If wearer.HasPerk(Game.GetFormFromFile(0x0D09, "Assault.esp") as Perk)
+	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D09, "Assault.esp") as Perk)
 		perks += " poison"
-	EndIf
-	If wearer.HasPerk(Game.GetFormFromFile(0x0D11, "Assault.esp") as Perk)
-		perks += " radiation"
 	EndIf
 	If wearer.HasPerk(Game.GetFormFromFile(0x1291, "DLCRobot.esm") as Perk)
 		perks += " energy"

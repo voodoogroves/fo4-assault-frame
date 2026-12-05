@@ -1,13 +1,13 @@
 # Handoff: fo4-assault
 
-Updated: 2026-12-04 (evening), from VS Code on Steam Deck. Rewritten whole after the **table-driven build**: every Armor option in `docs/tiers.md` is built into the plugin, with its own on-hit effects, a first-person arm rule, a workbench picture and a test logger. The earlier handoffs are in git history; snapshots of the mod are in `~/Games/assault-build/snapshots/` and every install is backed up in `~/Games/assault-build/backup-installed-<time>/`.
+Updated: 2026-12-04 (night), from VS Code on Steam Deck. Rewritten after the **first in-game test of the table-driven build** (the test logger worked; riders fixed; Voltaic verified). Every Armor option in `docs/tiers.md` is built into the plugin, with its own on-hit effects, a first-person arm rule, a workbench picture and a test logger. The earlier handoffs are in git history; snapshots of the mod are in `~/Games/assault-build/snapshots/` and every install is backed up in `~/Games/assault-build/backup-installed-<time>/`.
 
 Working name **FO4-Assault**. Repo: `~/Repos/fo4-assault-frame` (everything lives here since 2026-12-04: `docs/` the handoff and spec, `build/` the scripts, `papyrus/`, and `work/`, which is git-ignored, for renders and proofs; Rhodes holds only cross-project things). Never commit game assets (`docs/decisions.md`, 2026-11-24). Only the owner asks for commit, push and merge; they have asked each time this session. Never commit to `main`: work on `dev`, PR, merge when asked.
 
 ## Start here (new session)
 
 1. Run context prep for the project (`python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-assault-frame`), read the "Read now" docs, then this file and `docs/tiers.md`.
-2. **State at the end of the last session (2026-12-04):** the installed mod equals the latest build (`diff -rq ~/Games/assault-build/Assault ~/Games/mo2-lint/mo2-fallout4-steam/mods/Assault` is empty), and the scripts, `docs/tiers.md` and this handoff were merged to `main` in Rhodes, then moved into this repo (2026-12-04, PR `feature/move-from-rhodes`; Alexandria's `fo4-modular-armor-mods` was merged too). The test logger is built in. **Nothing from the last two builds has been run in game: the first job is the play-test below.**
+2. **State at the end of the last session (2026-12-04, night):** the installed mod equals the latest build (`diff -rq ~/Games/assault-build/Assault ~/Games/mo2-lint/mo2-fallout4-steam/mods/Assault` is empty). **Played in game and verified:** every Armor option's equip popup (riders, STR / END, DR / ER / RR match the table); bleed and poison riders, including options with both; Fortifying at +1 and Merciless at +2; Voltaic's energy bonus (a pistol did 26 on the SKK dummy in Actuated, 29 in Voltaic) and EMP field; Infiltrator's stealth; Hydraulic's jump. **Ranged attacks carry no riders, by design.** Work is on branch `feature/combined-riders` (PR open; the owner merges). Alexandria's `fo4-modular-armor-mods` has the lessons (branch `draft`, PR open).
 3. The owner will test and send screenshots. Give them a go-ahead line to say: "game is closed, go ahead and install". The logger gives them OK popups to screenshot (worn option on equip; seen / not seen when a fight ends).
 
 ## What it is: ONE frame, everything is a mod
@@ -40,12 +40,12 @@ One table, **"The spec"**: every option with look, role, lean, DR / ER / RR, eff
 | 2 | Devil | 63 / 63 / 60 | Armorer 2 + Blacksmith 2 (16) | bleed + poison on melee, Assassin's, Cunning; +21 lb |
 | 2 | Invader | 100 / 100 / 75 | Armorer 2 + Science 2 (17) | Chameleon, Cunning, Cloaking |
 | 2 | Actuated | 120 / 120 / 75 | Armorer 2 + Robotics Expert 2 (19) | Sprinter's, Fortifying |
-| 2 | Merciless | 100 / 100 / 60 | Armorer 3 + Blacksmith 2 (25) | bleed + irradiate, Fortifying, Titan's; +21 lb |
+| 2 | Merciless | 100 / 100 / 60 | Armorer 3 + Blacksmith 2 (25) | bleed, Fortifying at +2 STR / END, Titan's; +21 lb |
 | 3 | Voltaic | 155 / 195 / 90 | Armorer 3 + Science 3 (28) | +10% energy damage on every attack, EMP field, Powered, Sharp, VATS Enhanced |
-| 3 | Fury | 150 / 150 / 75 | Armorer 3 + Blacksmith 3 (29) | bleed + irradiate + poison, Sprinter's, Powered; +35 lb |
+| 3 | Fury | 150 / 150 / 75 | Armorer 3 + Blacksmith 3 (29) | bleed + poison, Fortifying, Sprinter's, Powered; +35 lb |
 | 3 | Hydraulic | 200 / 200 / 75 | Armorer 4 + Robotics Expert 2 (39) | Strength +2, Endurance +2, higher jumps, no falling damage |
 | 3 | Infiltrator | 145 / 145 / 75 | Armorer 4 + Science 3 (39) | the Chinese suit's stealth (own enchantment), Powered, Sprinter's, Cunning |
-| 3 | Warmonger | 170 / 170 / 90 | Armorer 4 + Blacksmith 3 (39) | bleed + irradiate on melee, Punishing, Duelist's, burns attackers; +35 lb |
+| 3 | Warmonger | 170 / 170 / 90 | Armorer 4 + Blacksmith 3 (39) | bleed on melee, Fortifying, Punishing, Duelist's, burns attackers; +35 lb |
 
 **Dropped:** Gorgon (too like Fury; its legs live on in Fury, its slot is reserved), Primal (no option; its waist plate is on every rough frame and its flat back and left arm are in Devil). Their old bound frames are still in the plugin.
 
@@ -56,14 +56,14 @@ One table, **"The spec"**: every option with look, role, lean, DR / ER / RR, eff
 ## How the build makes it
 
 - **Effects cloned from vanilla legendary armor mods** (`EFFECTS`, `vanilla_effects()`): the enchantment, effect keyword and actor-value properties are copied from the OMOD (generic "is legendary" keywords dropped): Bolstering, Sprinter's, Fortifying, Cunning, Sharp, Powered, VATS Enhanced, Chameleon, Duelist's, Punishing, Troubleshooter's, Hunter's, Assassin's, Titan's, plus Far Harbor's Cloaking, burn and freeze attackers (`DLCCoast.esm`, our second master).
-- **Own on-hit effects, no script** (`own_effect_records()`, ids from `03000D00`): bleed, poison, radiation. A constant enchantment adds a hidden perk; the perk applies a spell on a hit (perk entry 51, "apply combat hit spell") **only when the weapon is 1H, 2H or unarmed** (three `HasKeyword` conditions joined by OR, type byte 1); the spell holds the effect entries of a vanilla weapon enchantment (bleed `EnchWeapModBleed`, poison `ench_mod_LegendaryWeapon_DamagePoison`, radiation `dtRadiationEnchDeathclaw`). The method was proven in PAX (the bladed arm, in game).
-- **Voltaic's energy**: reuses the **robot's own perk** (`DLCRobot.esm` `DLC01Bot_EnergyDamagePerk`, local `001291`) through our own add-perk enchantment, and sets the robot's value (`DLC01Bot_EnergyDamage_AV`, `001292`) to 10 on the option (the perk reads 1% a point: +10% of each hit as energy damage, melee and ranged; the owner said it boosts ranged on robots). **The EMP field** is vanilla's `mod_Lining_FieldGen_EMP_CloakEnchantment_4` (`000BA46C`): the same effect Nuka-World's Overboss torso carries (energy damage 4 a second nearby), without a fourth master.
+- **Own on-hit effects, no script** (`own_effect_records()`, ids from `03000D00`): bleed, poison, and **one combined perk and spell for an option with several** (`HIT_COMBOS`: bleed + poison, id `D20`). **The game applied only one of several separate hit perks per hit** (in game: Devil showed poison, never bleed), so riders share one perk and spell. **Radiation is dropped from every option** (seen in one fight of six, too short to confirm; Fury and Warmonger took Fortifying, Merciless took it at +2 via `EFFECT_SCALE`); its chain `D10`-`D13` stays in the plugin, unused, so the ids after it keep their place. A constant enchantment adds a hidden perk; the perk applies a spell on a hit (perk entry 51, "apply combat hit spell") **only when the weapon is 1H, 2H or unarmed** (three `HasKeyword` conditions joined by OR, type byte 1); the spell holds the effect entries of a vanilla weapon enchantment (bleed `EnchWeapModBleed`, poison `ench_mod_LegendaryWeapon_DamagePoison`, radiation `dtRadiationEnchDeathclaw`). The method was proven in PAX (the bladed arm, in game).
+- **Voltaic's energy** *(in game)*: reuses the **robot's own perk** (`DLCRobot.esm` `DLC01Bot_EnergyDamagePerk`, local `001291`) through our own add-perk enchantment, and sets the robot's value (`DLC01Bot_EnergyDamage_AV`, `001292`) to 10 on the option (the perk reads 1% a point: +10% of each hit as energy damage, melee and ranged; the owner said it boosts ranged on robots). **The EMP field** is vanilla's `mod_Lining_FieldGen_EMP_CloakEnchantment_4` (`000BA46C`): the same effect Nuka-World's Overboss torso carries (energy damage 4 a second nearby), without a fourth master.
 - **Infiltrator's stealth** (`STEALTH_ENCH`): one constant enchantment: Chameleon 50 (`000976E0`) while sneaking and AP above 1 (conditions 286 and 14), plus a 2-point AP drain (`0003E060`) only while sneaking and moving (conditions 25 and 286). Written from the Chinese Stealth suit's spell, no script, no CC dependency.
 - **Ground and workbench picture** (`make_ground.py`): the workbench hologram is the item's ground model, so the frame uses `Meshes/Assault/AssaultFrameGO.nif`: a **static** copy (20-byte vertices) of the chassis (without the wetsuit sleeves and collar) and the five factory plates, in the shell of the wetsuit's own ground model (collision, shader, texture layout), scaled 0.22 and lifted 6, with the factory rear plate's antenna triangles removed (they skewed the centre). Every mod shows the same picture (the preview comes from the item).
 - **First-person arms** (`make1st.py`): the game shows an armor's arm model at the camera and uses `<name>_1st.nif` beside the model if present. Rule: keep only parts skinned mostly to the forearm or hand (via Rhodes `scripts/nif/trimparts.py`), for Voltaic, Warmonger (Rough10), Merciless (Rough09), Grim (Raider), Fury, Devil, Gorgon; Hydraulic and Actuated untouched. A left arm (all upper arm) becomes one tiny part.
 - **Marker keywords** (`03000D40` + option index): one per option so a script can name the worn option.
 - **Test logger** (`papyrus/Assault/RiderLog.psc`, `build/compile.sh Assault:RiderLog`, built in unless `ASSAULT_TEST_LOG=0`): an `ActiveMagicEffect` on every option (the Medic Pump effect's data with our script, as PAX). On equip: an OK popup with frame worn, option (from the markers), riders present, the energy value, fields and STR / END / PER / AGI. While fighting it watches `GetAllCombatTargets()` and tallies bleed / poison / radiation effects; **when the fight ends an OK popup says seen / not seen against what the option should do**. Debug.Trace also writes lines (only if script logging is on in the ini). Limits: base Papyrus cannot list worn items or read the console target (needs F4SE); radiation may be too brief to see; hits on you (burn, freeze, Punishing, Cloaking) are not covered; **none of it has run in game yet**.
-- Plugin ids (light plugin, `0x800` to `0xFFF`): ARMO `920`, keywords `921` to `927`, Armor OMODs `930`, recipes `950`, lining OMODs `A00`, loose mods `B00` / `B10`, lining recipes `C00`, own effects `D00` (bleed `D00` to `D03`, poison `D08` to `D0B`, radiation `D10` to `D13`, energy `D18` to `D1B`, stealth `D28`), option markers `D40`, logger `D60` / `D61`. Masters: `Fallout4.esm`, `DLCCoast.esm`, `DLCRobot.esm`. **Do not reorder `OPTIONS`** (saves hold the ids; Gorgon is skipped by `DROPPED` but keeps its slot).
+- Plugin ids (light plugin, `0x800` to `0xFFF`): ARMO `920`, keywords `921` to `927`, Armor OMODs `930`, recipes `950`, lining OMODs `A00`, loose mods `B00` / `B10`, lining recipes `C00`, own effects `D00` (bleed `D00` to `D03`, poison `D08` to `D0B`, radiation `D10` to `D13` unused, energy `D18` to `D1B`, bleed + poison `D20` to `D23`, stealth `D28`), option markers `D40`, logger `D60` / `D61`. Masters: `Fallout4.esm`, `DLCCoast.esm`, `DLCRobot.esm`. **Do not reorder `OPTIONS`** (saves hold the ids; Gorgon is skipped by `DROPPED` but keeps its slot).
 
 ## Build and install
 
@@ -84,19 +84,17 @@ bash compile.sh Assault:RiderLog   # Papyrus (Proton's Wine); the build copies ~
 
 ## Unverified (say so; do not claim in game)
 
-- **Everything from the last two builds has not been run in game**: the own bleed / poison / radiation riders on a live target, Voltaic's energy bonus and ranged effect, the EMP field on a person, Infiltrator's stealth and AP drain, the Far Harbor effects (Cloaking, burn, freeze) on a player, Assassin's / Titan's / Hunter's / Troubleshooter's, the recipes' perk gates and materials, the logger and its popups.
-- Do the marker keywords show through `WornHasKeyword`? (If the logger says "no option found", they do not.)
-- First-person arms after the `make1st.py` rule (Voltaic's wires, Warmonger's power attacks, Grim's block, Merciless' swing were the complaints); the workbench picture's position (lifted by 6 after "still a bit low").
-- Paint on the rough frames' plating and the forearm's base plate; male characters; clipping with capes and backpacks behind the wide backs; the dropped item's physics (it keeps the folded suit's small hull).
+- The owner is **not worried about the static effects copied from vanilla legendaries** (Far Harbor Cloaking, burn and freeze; Assassin's, Titan's, Hunter's, Troubleshooter's; Sharp, Powered, VATS Enhanced): they are vanilla's own records, left untested on purpose.
+- The recipes' perk gates and materials; Hydraulic's weight (28 lb); tier 1 and 2 against vanilla armor.
+- First-person arms after the `make1st.py` rule (Voltaic's wires, Warmonger's power attacks, Grim's block, Merciless' swing were the complaints); the workbench picture's position (lifted by 6).
+- Paint on the rough frames' plating and the forearm's base plate; male characters; clipping with capes and backpacks behind the wide backs; the dropped item's physics.
 
 ## Next, in order
 
-1. **Test in game** with the logger: equip each option (popup), spawn ghouls, fight, read the fight popup; try a ranged fight to see the riders do not apply (by design). Report what fails.
-2. Fix what fails (the add-perk chain, the energy value on a player, the stealth drain, markers).
-3. Remaining table items: Infiltrator's materials (a Voltaic-sized stand-in), the carry-weight column for non-rough frames, Hydraulic's weight (28 lb is light for 200 DR; try 35), tier 1 and tier 2 against vanilla mid-game armour (not pulled yet), a version of the table for release.
-4. Retire the old bound frame items and the old Primal / Gorgon entries; decide the Unarmored's place.
-5. **Nukatron** (extract Nuka-World's `meshes/actors/dlc04/nukatron/`; a white suit source for hands and collar).
-6. Release prep: description and notes (idle animations may clip; wide backs), licensing per `docs/decisions.md` (2026-11-26); turn the logger off (`ASSAULT_TEST_LOG=0`).
+1. Remaining table items: Infiltrator's materials (a Voltaic-sized stand-in), the carry-weight column for non-rough frames, Hydraulic's weight (28 lb is light for 200 DR; try 35), tier 1 and 2 against vanilla mid-game armor, a version of the table for release.
+2. Retire the old bound frame items and the old Primal / Gorgon entries; decide the Unarmored's place.
+3. **Nukatron** (extract Nuka-World's `meshes/actors/dlc04/nukatron/`; a white suit source for hands and collar).
+4. Release prep: description and notes (idle animations may clip; wide backs; ranged attacks carry no riders), licensing per `docs/decisions.md` (2026-11-26); turn the logger off (`ASSAULT_TEST_LOG=0`). Consider logging the combined-perk and radiation findings in `docs/decisions.md` (the owner says "log this").
 
 ## Working with the owner (see `refs/working-with-chris.md`, memory notes)
 
@@ -106,7 +104,7 @@ bash compile.sh Assault:RiderLog   # Papyrus (Proton's Wine); the build copies ~
 
 ## Open questions
 
-- The tier 3 DRs and weights after a playtest (Hydraulic's 28 lb; Voltaic and Infiltrator may be strong).
-- Whether any rough frame should carry ranged riders after all (they chose extra effects instead).
+- The tier 3 DRs and weights after more play (Hydraulic's 28 lb; Voltaic and Infiltrator may be strong).
+- Ranged riders: tested, the riders do not apply to ranged hits; the owner is content (they chose extra effects instead).
 - Per-option workbench pictures are not possible (one picture per item); a loose-mod picture per frame is the only variant.
 - Nukatron's white suit source.
