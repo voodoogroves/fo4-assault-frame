@@ -605,7 +605,7 @@ DESCRIPTIONS = {
     "Infiltrator": "Stealth field: 50% Chameleon while sneaking (drains 2 action points while moving). Powered, Sprinter's, Cunning. The factory plating.",
     "Grim": "Melee hits poison the target. Hunter's: 15% less damage from animals. Scrap plating. +14 lb.",
     "Merciless": "Melee hits make targets bleed. Fortifying: +2 Strength and Endurance. Titan's: 15% less damage standing still. Ribbed plating, boxy back. +21 lb.",
-    "Devil": "Melee hits make targets bleed and poison them. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +21 lb.",
+    "Devil": "Melee hits make targets bleed, poison and burn them. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +21 lb.",
     "Fury": "Melee hits make targets bleed and poison them. Fortifying: +2 Strength and Endurance. Sprinter's: faster. Powered: faster action points. Spiked plating. +35 lb.",
     "Warmonger": "Melee hits make targets bleed. Fortifying: +1 Strength and Endurance. Punishing: reflects melee damage. Duelist's: may disarm attackers. May set attackers on fire. Spiked plating, wide back. +35 lb.",
 }
@@ -754,10 +754,11 @@ HIT_EFFECTS = (("bleed", "Serrated", "Melee hits make the target bleed.", 0x0009
                ("poison", "Noxious", "Melee hits poison the target.", 0x00085700),
                ("radiation", "Toxic", "Melee hits irradiate the target.", 0x00063E9F))
 # options that carry several hit effects get ONE perk and spell holding all of them: key "bleed+poison" etc. (HIT_EFFECTS order) -> id offset from OWN_BASE (0x20; 0x28 is the stealth enchantment). Radiation is no longer on any option (2026-12-04: too brief to confirm in play); its chain stays in the plugin unused so the ids after it keep their place
-HIT_COMBOS = {("bleed", "poison"): 0x20}
+HIT_COMBOS = {("bleed", "poison"): 0x20, ("bleed", "poison", "fire"): 0x50}
+FIRE_EFFECT = ("Scorching", 0x0003F488)                  # fire joins the melee hit perk (a second perk beside it crowded bleed and poison out in game, 2026-12-05); its id is not a slot of HIT_EFFECTS so the energy ids stay put
+HIT_ORDER = ("bleed", "poison", "fire")
 # Riders that apply on a hit with ANY weapon (no weapon-type condition on the perk entry), one perk each, separate from the melee perk (proposed 2026-12-05: fire and poison only refresh their duration, so they cannot stack like bleed). key, name, description, vanilla enchantment, id offset
-ANY_EFFECTS = (("fire", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30),
-               ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38))
+ANY_EFFECTS = (("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
 EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
 OWN_ENCH = {}                                            # key -> our enchantment id, filled by own_effect_records()
 
@@ -771,7 +772,7 @@ def melee_conditions():
 
 def own_effect_records():
     """(spells, perks, mgefs, enchs): one chain per hit effect, and one add-perk chain for the energy damage. Reads vanilla for the copied parts."""
-    wanted = {HIT_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, MEDIC_EFFECT, MEDIC_ENCH} | {e for *_, e in HIT_EFFECTS} | {a[3] for a in ANY_EFFECTS}
+    wanted = {HIT_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, MEDIC_EFFECT, MEDIC_ENCH} | {e for *_, e in HIT_EFFECTS} | {a[3] for a in ANY_EFFECTS} | {FIRE_EFFECT[1]}
     vanilla = {fid: dict(subs) | {"_all": subs} for sig, fid, subs in records(str(GAME), {"MGEF", "ENCH", "SPEL"}) if fid in wanted}
     if set(vanilla) != wanted:
         raise SystemExit("FAIL: vanilla records for the on-hit effects not found: %s" % sorted(hex(x) for x in wanted - set(vanilla)))
@@ -802,6 +803,7 @@ def own_effect_records():
     for i, (key, name, desc, vanilla_ench) in enumerate(HIT_EFFECTS):
         hit_chain(OWN_BASE + 8 * i, key, name, desc, [vanilla_ench])
     by_key = {k: (n, e) for k, n, _, e in HIT_EFFECTS}
+    by_key["fire"] = FIRE_EFFECT
     for combo, offset in HIT_COMBOS.items():
         key = "+".join(combo)
         hit_chain(OWN_BASE + offset, key, " and ".join(by_key[k][0] for k in combo), "Melee hits apply " + ", ".join(combo) + ".", [by_key[k][1] for k in combo])
@@ -867,7 +869,7 @@ def modular_records():
         props.append(p_form(3, MARKER_BASE + i))
         if TEST_LOG:
             props.append(p_form(0, LOG_ENCH))
-        hits = tuple(k for k, *_ in HIT_EFFECTS if k in fx)
+        hits = tuple(k for k in HIT_ORDER if k in fx)
         if len(hits) > 1:
             if hits not in HIT_COMBOS:
                 raise SystemExit("FAIL: no combined hit perk for %s (add it to HIT_COMBOS)" % (hits,))
