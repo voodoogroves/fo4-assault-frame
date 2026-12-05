@@ -69,9 +69,9 @@ EndFunction
 bool Function Expects(string effect)
 	; the riders each option should deliver on a melee hit (tiers.md)
 	If effect == "bleed"
-		return currentOption == "Devil" || currentOption == "Merciless" || currentOption == "Gorgon" || currentOption == "Fury" || currentOption == "Warmonger"
+		return currentOption == "Merciless" || currentOption == "Fury"
 	EndIf
-	return currentOption == "Grim" || currentOption == "Devil" || currentOption == "Fury"      ; poison
+	return currentOption == "Grim" || currentOption == "Fury"      ; poison
 EndFunction
 
 string Function Verdict(string effect, bool seen)
@@ -99,12 +99,21 @@ Function Report()
 	Armor frame = Game.GetFormFromFile(0x0920, "Assault.esp") as Armor
 	bool worn = frame && wearer.IsEquipped(frame)
 	string perks = ""
-	bool both = wearer.HasPerk(Game.GetFormFromFile(0x0D21, "Assault.esp") as Perk)      ; the combined bleed + poison perk
-	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D01, "Assault.esp") as Perk)
+	bool both = wearer.HasPerk(Game.GetFormFromFile(0x0D21, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D51, "Assault.esp") as Perk)      ; the combined perks holding bleed and poison
+	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D01, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D59, "Assault.esp") as Perk)
 		perks += " bleed"
 	EndIf
 	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D09, "Assault.esp") as Perk)
 		perks += " poison"
+	EndIf
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D51, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D31, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D69, "Assault.esp") as Perk)
+		perks += " fire"
+	EndIf
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D59, "Assault.esp") as Perk)
+		perks += " kneecap"
+	EndIf
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D69, "Assault.esp") as Perk)
+		perks += " stagger"
 	EndIf
 	If wearer.HasPerk(Game.GetFormFromFile(0x1291, "DLCRobot.esm") as Perk)
 		perks += " energy"

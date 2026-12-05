@@ -582,7 +582,7 @@ OPTIONS = (
      "The factory plating with the best field: a stealth field (50% Chameleon while sneaking, drains action points as you move), faster action points and movement, +1 Agility and Perception.", VOLT_COMPS, (("A", 4), ("S", 3))),
     ("Grim", "Grim", 10, rough_arma(0x030008C0), 54, 54, 60, 32.0, 300, ("poison", "hunter",), ([], [], []),
      "Short shoulder caps, a narrow back plate and heavy shin plating: scrap plating (+14 lb of frame). 15% less damage from animals.", ((C_STEEL, 22), (C_SCREWS, 10), (C_COPPER, 16), (C_RUBBER, 2)), (("A", 1), ("B", 1))),
-    ("Merciless", "Merciless", 5, rough_arma(0x03000890), 100, 100, 60, 39.0, 400, ("bleed", "fortifying", "titan",), ([], [], []),
+    ("Merciless", "Merciless", 5, rough_arma(0x03000890), 100, 100, 60, 39.0, 400, ("bleed", "kneecap", "fortifying", "titan",), ([], [], []),
      "Ribbed plating and a boxy tank on the back (+21 lb of frame). +1 Strength and Endurance.", ((C_STEEL, 26), (C_SCREWS, 13), (C_COPPER, 14), (C_ADHESIVE, 18)), (("A", 3), ("B", 2))),
     ("Devil", "Devil", 6, rough_arma(0x030008B0), 63, 63, 60, 39.0, 400, ("fireany", "burn", "assassin", "cunning",), ([], [], []),
      "A scrap raider's patchwork (+21 lb of frame). 15% less damage from humans.", ((C_STEEL, 20), (C_SCREWS, 9), (C_COPPER, 17), (C_RUBBER, 4)), (("A", 2), ("B", 2))),
@@ -590,7 +590,7 @@ OPTIONS = (
      "A serrated front, a wide spiked fan on the back, heavy arms and legs (+21 lb of frame). Reflects melee damage, and melee attackers may be frozen.", ((C_STEEL, 14), (C_SCREWS, 11), (C_COPPER, 14), (C_ADHESIVE, 16), (C_RUBBER, 4), (C_ALUMINUM, 10)), (("A", 3), ("B", 1))),
     ("Fury", "Fury", 8, rough_arma(0x030008E0), 150, 150, 75, 53.0, 550, ("bleed", "poison", "fire", "fortifying", "powered", "sprinter",), ([], [], []),
      "Gorgon legs, Merciless arms, a close spiked front and the fan back pulled in (+35 lb of frame). Faster, +1 Strength and Endurance.", ((C_STEEL, 12), (C_SCREWS, 12), (C_COPPER, 14), (C_ADHESIVE, 20), (C_RUBBER, 2), (C_ALUMINUM, 15)), (("A", 3), ("B", 3))),
-    ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("fireany", "fortifying", "punishing", "duelist", "titan",), ([], [], []),
+    ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("fireany", "stagger", "fortifying", "punishing", "duelist", "titan",), ([], [], []),
      "Spikes, a wide back drum and long wrapped legs (+35 lb of frame). Reflects melee damage, may disarm and burn attackers.", ((C_STEEL, 2), (C_SCREWS, 13), (C_COPPER, 14), (C_ALUMINUM, 30), (C_ADHESIVE, 24)), (("A", 4), ("B", 3))),
 )
 ARMOR_OPTIONS = OPTIONS
@@ -604,10 +604,10 @@ DESCRIPTIONS = {
     "Invader": "Chameleon: harder to see sneaking and standing still. Cunning: +1 Agility and Perception. Cloaking: may turn invisible when hit in melee. The factory plating.",
     "Infiltrator": "Stealth field: 50% Chameleon while sneaking (drains 2 action points while moving). Powered, Sprinter's, Cunning. The factory plating.",
     "Grim": "Melee hits poison the target. Hunter's: 15% less damage from animals. Scrap plating. +14 lb.",
-    "Merciless": "Melee hits make targets bleed. Fortifying: +2 Strength and Endurance. Titan's: 15% less damage standing still. Ribbed plating, boxy back. +21 lb.",
+    "Merciless": "Melee hits make targets bleed and may cripple a leg. Fortifying: +2 Strength and Endurance. Titan's: 15% less damage standing still. Ribbed plating, boxy back. +21 lb.",
     "Devil": "Hits with any weapon set the target on fire, and melee attackers may be set on fire. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +21 lb.",
     "Fury": "Melee hits make targets bleed, poison and burn them. Fortifying: +2 Strength and Endurance. Sprinter's: faster. Powered: faster action points. Spiked plating. +35 lb.",
-    "Warmonger": "Hits with any weapon set the target on fire. Fortifying: +2 Strength and Endurance. Punishing: reflects melee damage. Duelist's: may disarm attackers. Titan's: 15% less damage standing still. Spiked plating, wide back. +35 lb.",
+    "Warmonger": "Hits with any weapon set the target on fire and may stagger it. Fortifying: +2 Strength and Endurance. Punishing: reflects melee damage. Duelist's: may disarm attackers. Titan's: 15% less damage standing still. Spiked plating, wide back. +35 lb.",
 }
 # vanilla legendary armor mods whose effect properties (enchantments, effect keywords, actor values) the options copy: key -> (plugin, mod EDID)
 EFFECTS = {"bolstering": ("Fallout4.esm", "mod_Legendary_Armor_ResistancesInverseHealth"), "sprinter": ("Fallout4.esm", "mod_Legendary_Armor_Speed"),
@@ -754,9 +754,15 @@ HIT_EFFECTS = (("bleed", "Serrated", "Melee hits make the target bleed.", 0x0009
                ("poison", "Noxious", "Melee hits poison the target.", 0x00085700),
                ("radiation", "Toxic", "Melee hits irradiate the target.", 0x00063E9F))
 # options that carry several hit effects get ONE perk and spell holding all of them: key "bleed+poison" etc. (HIT_EFFECTS order) -> id offset from OWN_BASE (0x20; 0x28 is the stealth enchantment). Radiation is no longer on any option (2026-12-04: too brief to confirm in play); its chain stays in the plugin unused so the ids after it keep their place
-HIT_COMBOS = {("bleed", "poison"): 0x20, ("bleed", "poison", "fire"): 0x50}
-FIRE_EFFECT = ("Scorching", 0x0003F488)                  # fire joins the melee hit perk (a second perk beside it crowded bleed and poison out in game, 2026-12-05); its id is not a slot of HIT_EFFECTS so the energy ids stay put
-HIT_ORDER = ("bleed", "poison", "fire")
+HIT_COMBOS = {("bleed", "poison"): 0x20, ("bleed", "poison", "fire"): 0x50, ("bleed", "kneecap"): 0x58}
+# Extra hit effects (not slots of HIT_EFFECTS, so the energy ids stay put). A second perk beside the first crowded bleed and poison out in game (2026-12-05), so effects share one perk per option.
+# fire: vanilla's always-ignite (5 a second for 3 s). kneecap: the legendary Cripple enchantment; its script rolls its own CrippleChance (default 20%). stagger: the legendary Staggering enchantment,
+# whose effect entries keep their own random rolls and weapon-type conditions (melee 50%, other 30%, automatic 5%); whether those conditions read the right weapon in a hit spell is untested (2026-12-05).
+EXTRA_EFFECTS = {"fire": ("Scorching", 0x0003F488), "kneecap": ("Kneecapper", 0x001F1047), "stagger": ("Staggering", 0x0023AD16)}
+FIRE_EFFECT = EXTRA_EFFECTS["fire"]
+HIT_ORDER = ("bleed", "poison", "fire", "kneecap")        # melee perk members, in this order
+ANY_ORDER = ("fireany", "stagger")                       # all-weapon perk members
+ANY_COMBOS = {("fireany", "stagger"): 0x68}
 # Riders that apply on a hit with ANY weapon (no weapon-type condition on the perk entry), one perk each, separate from the melee perk (proposed 2026-12-05: fire and poison only refresh their duration, so they cannot stack like bleed). key, name, description, vanilla enchantment, id offset
 ANY_EFFECTS = (("fireany", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30), ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
 EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0, ("Warmonger", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
@@ -772,7 +778,7 @@ def melee_conditions():
 
 def own_effect_records():
     """(spells, perks, mgefs, enchs): one chain per hit effect, and one add-perk chain for the energy damage. Reads vanilla for the copied parts."""
-    wanted = {HIT_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, MEDIC_EFFECT, MEDIC_ENCH} | {e for *_, e in HIT_EFFECTS} | {a[3] for a in ANY_EFFECTS} | {FIRE_EFFECT[1]}
+    wanted = {HIT_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, MEDIC_EFFECT, MEDIC_ENCH} | {e for *_, e in HIT_EFFECTS} | {a[3] for a in ANY_EFFECTS} | {e for _, e in EXTRA_EFFECTS.values()}
     vanilla = {fid: dict(subs) | {"_all": subs} for sig, fid, subs in records(str(GAME), {"MGEF", "ENCH", "SPEL"}) if fid in wanted}
     if set(vanilla) != wanted:
         raise SystemExit("FAIL: vanilla records for the on-hit effects not found: %s" % sorted(hex(x) for x in wanted - set(vanilla)))
@@ -803,12 +809,15 @@ def own_effect_records():
     for i, (key, name, desc, vanilla_ench) in enumerate(HIT_EFFECTS):
         hit_chain(OWN_BASE + 8 * i, key, name, desc, [vanilla_ench])
     by_key = {k: (n, e) for k, n, _, e in HIT_EFFECTS}
-    by_key["fire"] = FIRE_EFFECT
+    by_key.update(EXTRA_EFFECTS)
+    by_key["fireany"] = EXTRA_EFFECTS["fire"]
     for combo, offset in HIT_COMBOS.items():
         key = "+".join(combo)
         hit_chain(OWN_BASE + offset, key, " and ".join(by_key[k][0] for k in combo), "Melee hits apply " + ", ".join(combo) + ".", [by_key[k][1] for k in combo])
     for key, name, desc, vanilla_ench, offset in ANY_EFFECTS:
         hit_chain(OWN_BASE + offset, key, name, desc, [vanilla_ench], True)
+    for combo, offset in ANY_COMBOS.items():
+        hit_chain(OWN_BASE + offset, "+".join(combo), " and ".join(by_key[k][0] for k in combo), "Hits with any weapon apply " + ", ".join(combo) + ".", [by_key[k][1] for k in combo], True)
     base = OWN_BASE + 8 * len(HIT_EFFECTS)
     add_perk_chain(base, "AssaultEnergy", "Voltaic Charge", ROBOT_ENERGY_PERK)
     OWN_ENCH["energy"] = base + 3
@@ -874,6 +883,11 @@ def modular_records():
             if hits not in HIT_COMBOS:
                 raise SystemExit("FAIL: no combined hit perk for %s (add it to HIT_COMBOS)" % (hits,))
             fx = tuple(k for k in fx if k not in hits) + ("+".join(hits),)
+        anyhits = tuple(k for k in ANY_ORDER if k in fx)
+        if len(anyhits) > 1:
+            if anyhits not in ANY_COMBOS:
+                raise SystemExit("FAIL: no combined all-weapon perk for %s (add it to ANY_COMBOS)" % (anyhits,))
+            fx = tuple(k for k in fx if k not in anyhits) + ("+".join(anyhits),)
         for key in fx:
             if key in OWN_ENCH:
                 props.append(p_form(0, OWN_ENCH[key]))
