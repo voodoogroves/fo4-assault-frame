@@ -584,11 +584,11 @@ OPTIONS = (
      "Short shoulder caps, a narrow back plate and heavy shin plating: scrap plating (+14 lb of frame). 15% less damage from animals.", ((C_STEEL, 22), (C_SCREWS, 10), (C_COPPER, 16), (C_RUBBER, 2)), (("A", 1), ("B", 1))),
     ("Merciless", "Merciless", 5, rough_arma(0x03000890), 100, 100, 60, 39.0, 400, ("bleed", "fortifying", "titan",), ([], [], []),
      "Ribbed plating and a boxy tank on the back (+21 lb of frame). +1 Strength and Endurance.", ((C_STEEL, 26), (C_SCREWS, 13), (C_COPPER, 14), (C_ADHESIVE, 18)), (("A", 3), ("B", 2))),
-    ("Devil", "Devil", 6, rough_arma(0x030008B0), 63, 63, 60, 39.0, 400, ("bleed", "poison", "assassin", "cunning",), ([], [], []),
+    ("Devil", "Devil", 6, rough_arma(0x030008B0), 63, 63, 60, 39.0, 400, ("bleed", "poison", "fire", "assassin", "cunning",), ([], [], []),
      "A scrap raider's patchwork (+21 lb of frame). 15% less damage from humans.", ((C_STEEL, 20), (C_SCREWS, 9), (C_COPPER, 17), (C_RUBBER, 4)), (("A", 2), ("B", 2))),
     ("Gorgon", "Gorgon", 7, rough_arma(0x030008D0), 80, 80, 75, 39.0, 400, ("bleed", "punishing", "freeze",), ([], [], []),
      "A serrated front, a wide spiked fan on the back, heavy arms and legs (+21 lb of frame). Reflects melee damage, and melee attackers may be frozen.", ((C_STEEL, 14), (C_SCREWS, 11), (C_COPPER, 14), (C_ADHESIVE, 16), (C_RUBBER, 4), (C_ALUMINUM, 10)), (("A", 3), ("B", 1))),
-    ("Fury", "Fury", 8, rough_arma(0x030008E0), 150, 150, 75, 53.0, 550, ("bleed", "poison", "fortifying", "powered", "sprinter",), ([], [], []),
+    ("Fury", "Fury", 8, rough_arma(0x030008E0), 150, 150, 75, 53.0, 550, ("bleed", "poisonany", "fortifying", "powered", "sprinter",), ([], [], []),
      "Gorgon legs, Merciless arms, a close spiked front and the fan back pulled in (+35 lb of frame). Faster, +1 Strength and Endurance.", ((C_STEEL, 12), (C_SCREWS, 12), (C_COPPER, 14), (C_ADHESIVE, 20), (C_RUBBER, 2), (C_ALUMINUM, 15)), (("A", 3), ("B", 3))),
     ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("bleed", "fortifying", "punishing", "duelist", "burn",), ([], [], []),
      "Spikes, a wide back drum and long wrapped legs (+35 lb of frame). Reflects melee damage, may disarm and burn attackers.", ((C_STEEL, 2), (C_SCREWS, 13), (C_COPPER, 14), (C_ALUMINUM, 30), (C_ADHESIVE, 24)), (("A", 4), ("B", 3))),
@@ -755,6 +755,9 @@ HIT_EFFECTS = (("bleed", "Serrated", "Melee hits make the target bleed.", 0x0009
                ("radiation", "Toxic", "Melee hits irradiate the target.", 0x00063E9F))
 # options that carry several hit effects get ONE perk and spell holding all of them: key "bleed+poison" etc. (HIT_EFFECTS order) -> id offset from OWN_BASE (0x20; 0x28 is the stealth enchantment). Radiation is no longer on any option (2026-12-04: too brief to confirm in play); its chain stays in the plugin unused so the ids after it keep their place
 HIT_COMBOS = {("bleed", "poison"): 0x20}
+# Riders that apply on a hit with ANY weapon (no weapon-type condition on the perk entry), one perk each, separate from the melee perk (proposed 2026-12-05: fire and poison only refresh their duration, so they cannot stack like bleed). key, name, description, vanilla enchantment, id offset
+ANY_EFFECTS = (("fire", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30),
+               ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38))
 EFFECT_SCALE = {("Merciless", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
 OWN_ENCH = {}                                            # key -> our enchantment id, filled by own_effect_records()
 
@@ -768,7 +771,7 @@ def melee_conditions():
 
 def own_effect_records():
     """(spells, perks, mgefs, enchs): one chain per hit effect, and one add-perk chain for the energy damage. Reads vanilla for the copied parts."""
-    wanted = {HIT_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, MEDIC_EFFECT, MEDIC_ENCH} | {e for *_, e in HIT_EFFECTS}
+    wanted = {HIT_SPELL, ADD_PERK_EFFECT, ADD_PERK_ENCH, MEDIC_EFFECT, MEDIC_ENCH} | {e for *_, e in HIT_EFFECTS} | {a[3] for a in ANY_EFFECTS}
     vanilla = {fid: dict(subs) | {"_all": subs} for sig, fid, subs in records(str(GAME), {"MGEF", "ENCH", "SPEL"}) if fid in wanted}
     if set(vanilla) != wanted:
         raise SystemExit("FAIL: vanilla records for the on-hit effects not found: %s" % sorted(hex(x) for x in wanted - set(vanilla)))
@@ -785,14 +788,14 @@ def own_effect_records():
         enchs.append(record("ENCH", base + 3, b"".join([
             text("EDID", edid_ + "Ench"), sub("OBND", bytes(12)), text("FULL", name), sub("ENIT", add_ench["ENIT"]),
             sub("EFID", struct.pack("<I", base + 2)), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))])))
-    def hit_chain(base, key, name, desc, vanilla_enchs):
+    def hit_chain(base, key, name, desc, vanilla_enchs, any_weapon=False):
         # one perk, one hit spell: the spell holds the effect entries of every vanilla enchantment listed (the game applied only one of several perks on a hit, in game 2026-12-04)
         entries = [sub(t, d) for ve in vanilla_enchs for t, d in vanilla[ve]["_all"] if t in ("EFID", "EFIT", "CTDA")]
         spells.append(record("SPEL", base, b"".join([
             text("EDID", "AssaultHit_" + key), sub("OBND", bytes(12)), text("FULL", name), sub("ETYP", hit["ETYP"]), text("DESC", ""), sub("SPIT", hit["SPIT"])] + entries)))
         perks.append(record("PERK", base + 1, b"".join([
             text("EDID", "AssaultPerk_" + key), text("FULL", name), text("DESC", desc), sub("DATA", bytes((0, 0, 1, 0, 1))),
-            sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((51, 10, 3))), sub("PRKC", bytes((1,))), melee_conditions(),
+            sub("PRKE", bytes((2, 0, 0))), sub("DATA", bytes((51, 10, 3))), sub("PRKC", bytes((1,))), b"" if any_weapon else melee_conditions(),
             sub("EPFT", b"\x05"), sub("EPFB", bytes(2)), sub("EPFD", struct.pack("<I", base)), sub("PRKF", b"")])))
         add_perk_chain(base, "AssaultHit_" + key, name, base + 1)
         OWN_ENCH[key] = base + 3
@@ -802,6 +805,8 @@ def own_effect_records():
     for combo, offset in HIT_COMBOS.items():
         key = "+".join(combo)
         hit_chain(OWN_BASE + offset, key, " and ".join(by_key[k][0] for k in combo), "Melee hits apply " + ", ".join(combo) + ".", [by_key[k][1] for k in combo])
+    for key, name, desc, vanilla_ench, offset in ANY_EFFECTS:
+        hit_chain(OWN_BASE + offset, key, name, desc, [vanilla_ench], True)
     base = OWN_BASE + 8 * len(HIT_EFFECTS)
     add_perk_chain(base, "AssaultEnergy", "Voltaic Charge", ROBOT_ENERGY_PERK)
     OWN_ENCH["energy"] = base + 3
