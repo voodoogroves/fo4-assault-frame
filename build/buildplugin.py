@@ -584,13 +584,13 @@ OPTIONS = (
      "Short shoulder caps, a narrow back plate and heavy shin plating: scrap plating (+14 lb of frame). 15% less damage from animals.", ((C_STEEL, 22), (C_SCREWS, 10), (C_COPPER, 16), (C_RUBBER, 2)), (("A", 1), ("B", 1))),
     ("Merciless", "Merciless", 5, rough_arma(0x03000890), 100, 100, 60, 39.0, 400, ("bleed", "fortifying", "titan",), ([], [], []),
      "Ribbed plating and a boxy tank on the back (+21 lb of frame). +1 Strength and Endurance.", ((C_STEEL, 26), (C_SCREWS, 13), (C_COPPER, 14), (C_ADHESIVE, 18)), (("A", 3), ("B", 2))),
-    ("Devil", "Devil", 6, rough_arma(0x030008B0), 63, 63, 60, 39.0, 400, ("bleed", "poison", "fire", "assassin", "cunning",), ([], [], []),
+    ("Devil", "Devil", 6, rough_arma(0x030008B0), 63, 63, 60, 39.0, 400, ("fireany", "burn", "assassin", "cunning",), ([], [], []),
      "A scrap raider's patchwork (+21 lb of frame). 15% less damage from humans.", ((C_STEEL, 20), (C_SCREWS, 9), (C_COPPER, 17), (C_RUBBER, 4)), (("A", 2), ("B", 2))),
     ("Gorgon", "Gorgon", 7, rough_arma(0x030008D0), 80, 80, 75, 39.0, 400, ("bleed", "punishing", "freeze",), ([], [], []),
      "A serrated front, a wide spiked fan on the back, heavy arms and legs (+21 lb of frame). Reflects melee damage, and melee attackers may be frozen.", ((C_STEEL, 14), (C_SCREWS, 11), (C_COPPER, 14), (C_ADHESIVE, 16), (C_RUBBER, 4), (C_ALUMINUM, 10)), (("A", 3), ("B", 1))),
-    ("Fury", "Fury", 8, rough_arma(0x030008E0), 150, 150, 75, 53.0, 550, ("bleed", "poison", "fortifying", "powered", "sprinter",), ([], [], []),
+    ("Fury", "Fury", 8, rough_arma(0x030008E0), 150, 150, 75, 53.0, 550, ("bleed", "poison", "fire", "fortifying", "powered", "sprinter",), ([], [], []),
      "Gorgon legs, Merciless arms, a close spiked front and the fan back pulled in (+35 lb of frame). Faster, +1 Strength and Endurance.", ((C_STEEL, 12), (C_SCREWS, 12), (C_COPPER, 14), (C_ADHESIVE, 20), (C_RUBBER, 2), (C_ALUMINUM, 15)), (("A", 3), ("B", 3))),
-    ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("bleed", "fortifying", "punishing", "duelist", "burn",), ([], [], []),
+    ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("fireany", "fortifying", "punishing", "duelist",), ([], [], []),
      "Spikes, a wide back drum and long wrapped legs (+35 lb of frame). Reflects melee damage, may disarm and burn attackers.", ((C_STEEL, 2), (C_SCREWS, 13), (C_COPPER, 14), (C_ALUMINUM, 30), (C_ADHESIVE, 24)), (("A", 4), ("B", 3))),
 )
 ARMOR_OPTIONS = OPTIONS
@@ -605,9 +605,9 @@ DESCRIPTIONS = {
     "Infiltrator": "Stealth field: 50% Chameleon while sneaking (drains 2 action points while moving). Powered, Sprinter's, Cunning. The factory plating.",
     "Grim": "Melee hits poison the target. Hunter's: 15% less damage from animals. Scrap plating. +14 lb.",
     "Merciless": "Melee hits make targets bleed. Fortifying: +2 Strength and Endurance. Titan's: 15% less damage standing still. Ribbed plating, boxy back. +21 lb.",
-    "Devil": "Melee hits make targets bleed, poison and burn them. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +21 lb.",
-    "Fury": "Melee hits make targets bleed and poison them. Fortifying: +2 Strength and Endurance. Sprinter's: faster. Powered: faster action points. Spiked plating. +35 lb.",
-    "Warmonger": "Melee hits make targets bleed. Fortifying: +1 Strength and Endurance. Punishing: reflects melee damage. Duelist's: may disarm attackers. May set attackers on fire. Spiked plating, wide back. +35 lb.",
+    "Devil": "Hits with any weapon set the target on fire, and melee attackers may be set on fire. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +21 lb.",
+    "Fury": "Melee hits make targets bleed, poison and burn them. Fortifying: +2 Strength and Endurance. Sprinter's: faster. Powered: faster action points. Spiked plating. +35 lb.",
+    "Warmonger": "Hits with any weapon set the target on fire. Fortifying: +2 Strength and Endurance. Punishing: reflects melee damage. Duelist's: may disarm attackers. Spiked plating, wide back. +35 lb.",
 }
 # vanilla legendary armor mods whose effect properties (enchantments, effect keywords, actor values) the options copy: key -> (plugin, mod EDID)
 EFFECTS = {"bolstering": ("Fallout4.esm", "mod_Legendary_Armor_ResistancesInverseHealth"), "sprinter": ("Fallout4.esm", "mod_Legendary_Armor_Speed"),
@@ -758,8 +758,8 @@ HIT_COMBOS = {("bleed", "poison"): 0x20, ("bleed", "poison", "fire"): 0x50}
 FIRE_EFFECT = ("Scorching", 0x0003F488)                  # fire joins the melee hit perk (a second perk beside it crowded bleed and poison out in game, 2026-12-05); its id is not a slot of HIT_EFFECTS so the energy ids stay put
 HIT_ORDER = ("bleed", "poison", "fire")
 # Riders that apply on a hit with ANY weapon (no weapon-type condition on the perk entry), one perk each, separate from the melee perk (proposed 2026-12-05: fire and poison only refresh their duration, so they cannot stack like bleed). key, name, description, vanilla enchantment, id offset
-ANY_EFFECTS = (("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
-EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
+ANY_EFFECTS = (("fireany", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30), ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
+EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0, ("Warmonger", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
 OWN_ENCH = {}                                            # key -> our enchantment id, filled by own_effect_records()
 
 
