@@ -6,7 +6,7 @@ Assaultron frames for Fallout 4, worn as underarmor on the Assaultron's own meta
 
 ## Start here
 
-- The handoff (in-flight state, next steps): [`docs/handoff.md`](docs/handoff.md). The spec, edited by the owner: [`docs/tiers.md`](docs/tiers.md).
+- The handoff (in-flight state, next steps): [`docs/handoff.md`](docs/handoff.md). The spec, edited by the owner: [`docs/tiers.md`](docs/tiers.md). Ideas for after v0.8 (not scheduled): [`docs/post-v0.8.md`](docs/post-v0.8.md).
 - Build and install: `build/build.sh`, then `build/install-mo2.sh` with the game closed. Papyrus: `build/compile.sh`, sources in `papyrus/`. Output goes to `~/Games/assault-build/`, outside git.
 - `work/` is git-ignored: renders in `work/renders/<topic>/`, proofs in `work/proofs/`, throwaway scripts in `work/scripts/`. Pictures go there, not to `~/Downloads`.
 
