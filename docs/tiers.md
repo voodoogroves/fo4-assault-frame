@@ -144,3 +144,14 @@ Other effect pieces we have or can build:
 - **Gorgon dropped (your call, 2026-12-04):** it looked too much like Fury. Its legs stay in Fury; the plugin keeps its slot reserved.
 - **Merciless raised to 100 (2026-12-04)** after dropping Gorgon: it matches Invader, and the step up to Fury is 50.
 - **Ranged-friendly additions (2026-12-04):** the on-hit riders stay melee-only; instead Devil gets Cunning, Merciless gets Titan's, and Fury swaps Fortifying for Powered.
+- **Rough-frame rebalance, PROPOSED (2026-12-05, not built; table above unchanged until you agree).** Idea: weight buys offense, not armor. Strength is 5% melee damage and 5 lb carry a point, so +1 STR roughly pays for 39 lb. Infiltrator stays 145 / 145 / 18 lb (utility is not combat power).
+
+  | Option | DR / ER | Weight | Adds |
+  |---|---|---|---|
+  | Grim | 60 | 28 | none (poison, Hunter's as now) |
+  | Devil | 75 | 32 | fire on every weapon (`dtFireEnchFlameChanceAlways`: 5 a second for 3 s, no roll), +1 STR |
+  | Merciless | 90 | 36 | Kneecapper at about 10%, any weapon (own roll; vanilla cripple is a script, untested) |
+  | Fury | 140 | 45 | poison on every weapon (bleed stays melee-only) |
+  | Warmonger | 165 | 48 | Staggering: 20% melee, 10% ranged (vanilla: melee 50%, other 30%, automatic 5%, strength 4) |
+
+  Reasoning: bleed stacks, so it stays melee-only; fire and poison only refresh their duration, so they are safe on every weapon. Grognak's axe, for scale: stagger 0.5 on every hit and bleed 2 a second for 5 s (not on robots). Risk to test first: an all-weapon perk beside the melee perk on one item may apply only one rider per hit (the 2026-12-04 finding), so fire may eat bleed or the reverse. Weight rule would change from +2 / +3 / +5 lb a piece to about +1.5 / +2.5 / +4.
