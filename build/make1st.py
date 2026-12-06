@@ -17,7 +17,8 @@ MODELS = [kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "Assa
 
 
 # Warmonger's first person was still too busy after the forearm rule (owner, 2026-12-05: blocking and swinging): drop its larger forearm spikes too. (shape name, triangle count at or above which a part of that shape is dropped)
-THIN = {"AssaultRough10ArmLeft": ("AssaultForearmSpike", 90), "AssaultRough10ArmRight": ("AssaultForearmSpike", 90)}
+# TEST 2026-12-05: "*" drops every part (the trimmer keeps the smallest), to learn whether the slab in the camera is from this model at all
+THIN = {"AssaultRough10ArmLeft": ("*", 0), "AssaultRough10ArmRight": ("*", 0)}
 
 
 def parts(path):
@@ -48,7 +49,7 @@ def main():
             continue
         info = parts(src)
         drop = THIN.get(name)
-        keep = [i for i, share, shape, tris in info if share >= 50.0 and not (drop and shape == drop[0] and tris >= drop[1])]
+        keep = [i for i, share, shape, tris in info if share >= 50.0 and not (drop and (drop[0] == "*" or shape == drop[0]) and tris >= drop[1])]
         dst = os.path.join(folder, name + "_1st.nif")
         if not keep:                                   # nothing near the forearm: an empty arm in first person (the trimmer needs one part: keep the smallest)
             keep = [info[-1][0]]               # parts are listed biggest first: the last is the smallest
