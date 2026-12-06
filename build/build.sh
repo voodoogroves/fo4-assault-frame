@@ -30,7 +30,7 @@ python3 -I "$HERE/writebody.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 01
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 09
-for T in w10 w09 w08 w06 w05 w04 w02 w01 kdevil kraider kgorgon kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
+for T in w10 w09 w08 w07 w06 w05 w04 w03 w02 w01 kdevil kraider kgorgon kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
 # vanilla names and descriptions for the cloned lining mods (the plugin reads them at build time)
 (cd "$EXTRACT" && "$BAUNPACK" "$FO4/Data/Fallout4 - Interface.ba2" -- strings/fallout4_en >/dev/null)
 ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/Assault.esp"

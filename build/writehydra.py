@@ -30,7 +30,7 @@ TIERS = {"10": ("AssaultHydra", ("frontarmor", "reararmor", "waistarmor")), "09"
 
 # The Wasteland plate tiers (the rough frames): "wNN" keys, parts `assaultronwasteland<slot>armor_NN.nif`. A slot a tier lacks is left out.
 WASTE_ROOT = "meshes/actors/dlc01/robot/parts/assaultron/"
-for _t in ("10", "09", "08", "06", "05", "04", "02", "01"):
+for _t in ("10", "09", "08", "07", "06", "05", "04", "03", "02", "01"):
     TIERS["w" + _t] = ("AssaultRough" + _t, ("frontarmor", "reararmor"))
 TIERS["w01"] = ("AssaultRough01", ("frontarmor", "reararmor", "waistarmor"))      # only Primal (Wasteland 01) has a waist plate ("Mid Primal Plate"); owner 2026-12-04: add it
 
@@ -66,7 +66,7 @@ def part_path(nm, tier):
 EXTRA = {"kfury": {"armleftarmor": "02", "armrightarmor": "02"}}
 # The forearm piece per frame (owner, 2026-12-03: "put some of the options on different models, I can look at the various ones and say which looks best"):
 # ("plate", scale): the Raider arm piece (tier 02) shrunk onto the forearm; ("metal", "lite" | "mid" | "heavy"): the vanilla metal armor's forearm (no elbow piece).
-CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
+CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w03": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"), "w07": ("metal", "heavy"), "w08": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
                 "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kgorgon": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
                "w01": ("metal", "lite"), "kdevil": ("metal", "lite"), "kraider": ("metal", "lite")}                                  # the lower-end frames
 GLOW = True                 # Voltaic's electric glow: the part's animated effect shape, copied with its shader and UV-scroll controllers
@@ -77,7 +77,8 @@ EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder j
 
 
 # v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
-WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}}
+WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Front", "ArmLeft", "ArmRight", "Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"},
+          "w03": {"Front", "ArmLeft", "ArmRight", "Back"}, "w07": {"ArmLeft", "ArmRight", "Back"}}
 
 
 def models(tier):

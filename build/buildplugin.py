@@ -311,7 +311,7 @@ def rough_records():
 
 # First-person arm models (2026-12-05): vanilla arm addons name them in MOD4 (male) and MOD5 (female); ours had neither, so the game never used our trimmed `_1st` files (Warmonger's shoulder
 # plates swung across the camera even with its `_1st` files emptied). The models make1st.py writes are listed here.
-FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm", "AssaultHydraArm", "AssaultActuatedArm", "AssaultRough01Arm", "AssaultPlateArm", "AssaultRough02Arm", "AssaultRough04Arm", "AssaultRough05Arm", "AssaultRough06Arm") for side in ("Left", "Right")}
+FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm", "AssaultHydraArm", "AssaultActuatedArm", "AssaultRough01Arm", "AssaultPlateArm", "AssaultRough02Arm", "AssaultRough04Arm", "AssaultRough05Arm", "AssaultRough06Arm", "AssaultRough03Arm", "AssaultRough07Arm", "AssaultRough08Arm") for side in ("Left", "Right")}
 
 
 def frame_records(armo_id, arma_id, pieces, tag, name, desc, stats, systems):
@@ -901,10 +901,12 @@ KITS = (("plates", "AssaultPlate", PLATE_ARMA, ("Factory Armor", "Factory Armor"
         ("c10", "AssaultHydra", 0x03000851, ("Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame")),
         ("w01", "AssaultRough01", 0x030008A1, ("Primal Plate", "Primal Plate", "Primal Plate", "Primal Plate", "Primal Plate")),
         ("w02", "AssaultRough02", None, (None, "Grim Plate", "Grim Plate", None, None)),
+        ("w03", "AssaultRough03", None, ("Cruel Spiked Plate", "Cruel Spiked Plate", None, "Cruel Spiked Plate", None)),
         ("w04", "AssaultRough04", None, ("Wicked Spiked Plate", "Wicked Noxious Plate", None, "Wicked Noxious Plate", None)),
-        ("w05", "AssaultRough05", None, ("Sinister Plate", "Sinister Plate", "Sinister Plate", None, None)),
-        ("w06", "AssaultRough06", None, (None, "Savage Plate", "Savage Plate", None, None)),
-        ("w08", "AssaultRough08", None, (None, None, None, "Barbaric Serrated Plate", None)),
+        ("w05", "AssaultRough05", None, ("Sinister Plate", "Sinister Plate", "Sinister Plate", "Sinister Plate", None)),
+        ("w06", "AssaultRough06", None, (None, "Savage Plate", "Savage Plate", "Savage Plate", None)),
+        ("w07", "AssaultRough07", None, (None, "Brutal Plate", None, "Brutal Spiked Plate", None)),
+        ("w08", "AssaultRough08", None, ("Barbaric Toxic Plate", "Barbaric Spiked Plate", None, "Barbaric Serrated Plate", None)),
         ("w09", "AssaultRough09", 0x03000891, ("Merciless Serrated Plate", "Merciless Toxic Plate", "Merciless Serrated Plate", "Merciless Toxic Plate", None)),
         ("fury", "AssaultFury", 0x030008E1, (None, "Fury Plate", None, "Fury Plate", None)),
         ("w10", "AssaultRough10", 0x03000881, ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Toxic Plate", None)))
@@ -980,6 +982,8 @@ def piece_records(limb, side):
     assert ma == PIECE_MA[(limb, side)]
     kws = [keyword(ap, "ap_Assault_Piece" + short, 2, "%s Model" % label), keyword(ma, "ma_Assault_Piece" + short, 5)]
     styles = [(name, a, i + 1) for i, (name, a) in enumerate(PIECE_ADDONS[(limb, side)].items())]
+    if len(styles) > 15:
+        raise SystemExit("FAIL: %s has %d models; a piece's id block holds 15 (the recipe takes +0x3F): widen PIECE_BLOCK spacing" % (label, len(styles)))
     models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for _, a, g in styles)
     ikw = (OBJECT_TYPE_ARMOR, ma)
     armo = record("ARMO", armo_id, b"".join([
