@@ -20,7 +20,7 @@ MODELS.append("AssaultChassis")
 
 
 # Warmonger's first person was still too busy after the forearm rule (owner, 2026-12-05: blocking and swinging): drop its larger forearm spikes too. (shape name, triangle count at or above which a part of that shape is dropped)
-# TEST 2026-12-05: "*" drops every part (the trimmer keeps the smallest), to learn whether the slab in the camera is from this model at all
+# Warmonger's arms are emptied in first person ("*" drops every part; the trimmer keeps the smallest): its shoulder plates filled the camera (owner, 2026-12-05, confirmed clean in game). Spikes-only variant: ("AssaultForearmSpike", 90).
 THIN = {"AssaultRough10ArmLeft": ("*", 0), "AssaultRough10ArmRight": ("*", 0)}
 
 
