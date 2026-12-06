@@ -6,20 +6,22 @@ and ids are derived from it, so append new kits at the end and never reorder** (
 
 This module has no dependencies, so any script can import it."""
 
-# the pieces, in id order: (limb, side), body slot, model-file suffix, label (for slot and mod names), the item's own name (owner, 2026-12-06: limb first, side in brackets, so a pair sorts together), part (the index into a kit's names)
+# the pieces, in id order: (limb, side), body slot, model-file suffix, label (for slot and mod names), the item's own name, part (the index into a kit's names).
+# The item names are plain, as other armor's ("Left Arm"), and the installed model's name goes in front of them ("Voltaic Left Arm", one naming rule; prefix only). The owner tried bracketed names
+# ("Arm (left)", commit 464ba2d) to fix the Pip-Boy sort and gave that up: "let the game do its thing" (2026-12-06). The prefix itself stays.
 PIECES = (
     (("Chest", ""), 41, "Front", "Chest", "Chest", 0),
-    (("Arm", "Left"), 42, "ArmLeft", "Left Arm", "Arm (left)", 1),
-    (("Arm", "Right"), 43, "ArmRight", "Right Arm", "Arm (right)", 1),
-    (("Leg", "Left"), 44, "LegLeft", "Left Leg", "Leg (left)", 2),
-    (("Leg", "Right"), 45, "LegRight", "Right Leg", "Leg (right)", 2),
+    (("Arm", "Left"), 42, "ArmLeft", "Left Arm", "Left Arm", 1),
+    (("Arm", "Right"), 43, "ArmRight", "Right Arm", "Right Arm", 1),
+    (("Leg", "Left"), 44, "LegLeft", "Left Leg", "Left Leg", 2),
+    (("Leg", "Right"), 45, "LegRight", "Right Leg", "Right Leg", 2),
     (("Back", ""), 56, "Back", "Back", "Back", 3),
     (("Waist", ""), 57, "Waist", "Waist", "Waist", 4),
 )
 
 # key (the writehydra tier, or "plates" for the factory plates made by writebody.py), model-file prefix, and the model's name for (front, arm, leg, back, waist): None = the kit has no such part in our set.
-# **The name is the robot workbench's, minus the side, the piece and the filler words (Armor, Plate, Frame)** (owner, 2026-12-06): it becomes the prefix of the item's name ("Voltaic Arm (left)"), and the
-# variant word the workbench gives a part stays (Spiked, Noxious, Serrated, Toxic). The Warmonger storage waist is the workbench's second "Mid Factory Storage Armor", whose plate is Primal's waist: named for its geometry.
+# **The name is the robot workbench's, minus the side, the piece and the filler words (Armor, Plate, Frame)** (owner, 2026-12-06), and the variant word the workbench gives a part stays
+# (Spiked, Noxious, Serrated, Toxic). The Warmonger storage waist is the workbench's second "Mid Factory Storage Armor", whose plate is Primal's waist: named for its geometry.
 # Light up to Sinister (05), heavy from Savage (06) up: the right-arm metal forearm (writehydra.CUFF_BY_KIT). "fury" is the owner's one kept mix: the Merciless arm with the Grim shoulder cap, and the Barbaric back pulled in.
 KITS = (
     ("plates", "AssaultPlate", ("Factory", "Factory", "Factory", "Factory", None)),
@@ -40,8 +42,8 @@ KITS = (
     ("sf", "AssaultStoreFactory", ("Factory Storage", None, None, "Factory Storage", "Factory Storage")),
     ("sw", "AssaultStoreWarmonger", ("Warmonger Serrated Storage", None, None, "Warmonger Storage", "Primal Storage")),
 )
-# a crafted piece starts with the factory model installed (owner, 2026-12-06); the waist has no factory plate, so it starts with the factory storage waist
-DEFAULT_KIT = {"Waist": "sf"}
+# a crafted piece starts with the Factory model installed (owner, 2026-12-06). The waist has none: the game has no plain factory waist (the Assaultron's waist choices are the two storage waists, Hydraulic,
+# Primal and "No Mid Armor"; the storage waist is pouches and straps only), and a mesh-less addon as a bare default misbehaved in game, so a crafted waist starts with no model and shows nothing until one is installed.
 DEFAULT_KEY = "plates"
 MAX_KITS = 24
 
@@ -61,12 +63,6 @@ def arm_models():
     return [m[7] for m in models() if m[2] == "Arm"]
 
 
-def default_kit(limb):
-    """The kit index a crafted piece of this limb starts with."""
-    key = DEFAULT_KIT.get(limb, DEFAULT_KEY)
-    return next(k for k, row in enumerate(KITS) if row[0] == key)
-
-
 def prefixes():
     """The distinct model names in a stable order (first appearance across the kits, then the parts): each is a naming-rule prefix with a marker keyword."""
     out = []
@@ -75,6 +71,11 @@ def prefixes():
             if n is not None and n not in out:
                 out.append(n)
     return out
+
+
+def default_kit():
+    """The kit index a crafted piece starts with."""
+    return next(k for k, row in enumerate(KITS) if row[0] == DEFAULT_KEY)
 
 
 if len(KITS) > MAX_KITS:

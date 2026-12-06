@@ -229,7 +229,7 @@ def base_recipe():
         sub("FNAM", struct.pack("<I", RECIPE_UTILITY)), sub("INTV", struct.pack("<HH", 1, 0))]))
 
 
-# ---- naming (owner, 2026-12-06): the installed model's name goes in front of the piece's own name ("Voltaic Arm (left)") ----
+# ---- naming (owner, 2026-12-06): the installed model's name goes in front of the piece's own name ("Voltaic Left Arm") ----
 def marker_id(name):
     i = kits.prefixes().index(name)
     if i >= 64:
@@ -286,7 +286,8 @@ def piece_records():
             sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
             sub("DAMA", struct.pack("<II", ENERGY, 20)),
             sub("APPR", struct.pack("<%dI" % len(aps), *aps)),
-            default_template(armo_id + 0x08 + kits.default_kit(limb), next(n for k2, n, m2 in models if k2 == kits.default_kit(limb)))])))
+            # a crafted piece starts with the Factory model installed; the waist has none (no factory waist exists), so it starts empty
+            (default_template(armo_id + 0x08 + kits.default_kit(), next(n for k2, n, m2 in models if k2 == kits.default_kit())) if any(k2 == kits.default_kit() for k2, _, _ in models) else b"")])))
         cobjs.append(record("COBJ", recipe, b"".join([
             text("EDID", "co_AssaultPiece" + short), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
             text("DESC", "Build an Assaultron %s piece." % label.lower()),
