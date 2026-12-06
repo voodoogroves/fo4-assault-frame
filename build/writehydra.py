@@ -36,13 +36,7 @@ TIERS["w01"] = ("AssaultRough01", ("frontarmor", "reararmor", "waistarmor"))    
 
 
 # Kits: the Rust Devils' patchworks, a Wasteland tier per slot (read from the actors' object templates, Alexandria fo4-parts-index). Key "kNAME".
-KITS = {"kdevil": ("AssaultDevil", {"frontarmor": "04", "reararmor": "01",         # the Devil kit with Primal's flat rear (the true Devil rear, 03, is an open spiked frame)
-                                    "armleftarmor": "01", "armrightarmor": "04", "leftlegarmor": "02", "rightlegarmor": "05"}),
-        "kdevil03": ("AssaultDevil03", {"frontarmor": "04", "reararmor": "03", "armleftarmor": "01", "armrightarmor": "04", "leftlegarmor": "02", "rightlegarmor": "05"}),
-        "kraider": ("AssaultRaider", {"frontarmor": "05", "reararmor": "04", "armleftarmor": "02", "armrightarmor": "02", "leftlegarmor": "06", "rightlegarmor": "06"}),
-        "kgorgon": ("AssaultGorgon", {"frontarmor": "09", "reararmor": "08", "armleftarmor": "10", "armrightarmor": "09", "leftlegarmor": "10", "rightlegarmor": "10"}),
-        "kfury": ("AssaultFury", {"frontarmor": "04", "reararmor": "08", "armleftarmor": "09", "armrightarmor": "09", "leftlegarmor": "10", "rightlegarmor": "10"}),
-        "ksuccubus": ("AssaultSuccubus", {"frontarmor": "08", "reararmor": "07", "armleftarmor": "06", "armrightarmor": "08", "leftlegarmor": "01", "rightlegarmor": "06"})}
+KITS = {"kfury": ("AssaultFury", {"frontarmor": "04", "reararmor": "08", "armleftarmor": "09", "armrightarmor": "09", "leftlegarmor": "10", "rightlegarmor": "10"})}      # the owner's one kept mix (the arms and the back are used)
 for _k, (_pre, _) in KITS.items():
     TIERS[_k] = (_pre, ("frontarmor", "reararmor"))
 
@@ -77,8 +71,8 @@ EXTRA = {"kfury": {"armleftarmor": "02", "armrightarmor": "02"}}
 # The forearm piece per frame (owner, 2026-12-03: "put some of the options on different models, I can look at the various ones and say which looks best"):
 # ("plate", scale): the Raider arm piece (tier 02) shrunk onto the forearm; ("metal", "lite" | "mid" | "heavy"): the vanilla metal armor's forearm (no elbow piece).
 CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w03": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"), "w07": ("metal", "heavy"), "w08": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
-                "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kgorgon": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
-               "w01": ("metal", "lite"), "kdevil": ("metal", "lite"), "kraider": ("metal", "lite")}                                  # the lower-end frames
+                "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
+               "w01": ("metal", "lite")}                                  # the lower-end frames
 GLOW = True                 # Voltaic's electric glow: the part's animated effect shape, copied with its shader and UV-scroll controllers
 CUFF_MODE = "plate"                 # "plate": the Raider arm piece (tier 02) shrunk onto the right forearm; "ring": the generated band (makecuff.py), too smooth and plain (owner, 2026-12-03)
 PLATE_TIER = "02"
@@ -89,28 +83,19 @@ EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder j
 # v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
 WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Front", "ArmLeft", "ArmRight", "Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"},
           "w03": {"Front", "ArmLeft", "ArmRight", "Back"}, "w07": {"ArmLeft", "ArmRight", "Back"},
-          "sf": {"Front", "Back", "Waist"}, "sw": {"Front", "Back", "Waist"}}
+          "sf": {"Front", "Back", "Waist"}, "sw": {"Front", "Back", "Waist"}, "kfury": {"ArmLeft", "ArmRight", "Back"}}
 
 
 def models(tier):
-    out = all_models(tier)
-    if tier in KITS and tier != "kfury":                  # the old mixed kits give no back or waist of their own (their parts are the kits' own); the Fury back is kept (squashed rear)
-        out = tuple(m for m in out if not m[0].endswith(("Back", "Waist")))
-    want = WANTED.get(tier)
-    return tuple(m for m in out if m[0][len(TIERS[tier][0]):] in want) if want else out
-
-
-def all_models(tier):
-    pre, chest = TIERS[tier]
-    # every rough frame (a Wasteland tier or a kit) carries Primal's waist plate: it is the only Wasteland waist piece the robot workbench has (owner, 2026-12-04)
-    if (tier.startswith("w") or tier in KITS) and tier != "w01" and "waistarmor" not in chest:
-        chest = chest + (("waistarmor", "w01"),)
+    """The models this kit writes: (model name, parts). One model per piece (kits.PIECES): the front plate, the back, the waist ring (a kit without one writes nothing: its part file is
+    missing), the two arms, the two legs. WANTED limits a kit to the parts our set offers."""
+    pre = TIERS[tier][0]
     extra = EXTRA.get(tier, {})
     arm = lambda nm: (nm,) + (((nm, "w" + extra[nm]),) if nm in extra else ())
-    # v0.9: the chest piece is the front plate alone (back and waist become their own pieces); the full "Chest" model stays for the old frames' addons until they are cleaned out
-    # the back and the waist are their own pieces (owner, 2026-12-06): "Back" is the rear plate, "Waist" the waist ring (only Hydraulic and Primal have one)
-    return ((pre + "Front", ("frontarmor",)), (pre + "Back", ("reararmor",)), (pre + "Waist", ("waistarmor",)), (pre + "Chest", chest), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
-            (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
+    out = ((pre + "Front", ("frontarmor",)), (pre + "Back", ("reararmor",)), (pre + "Waist", ("waistarmor",)), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
+           (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
+    want = WANTED.get(tier)
+    return tuple(m for m in out if m[0][len(pre):] in want) if want else out
 
 
 LEG_AXIS_X = 9.3            # the leg's middle line, as the leg fit has it (fitlib.HX)

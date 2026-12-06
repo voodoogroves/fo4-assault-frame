@@ -187,7 +187,8 @@ def arm_fit(root, body_nif):
 
 
 SLEEVE_FROM, SLEEVE_TO = 0.84, 1.16       # the wetsuit's forearm, from just past the robot arm's end (0.89) to the wrist, along the arm (0 shoulder, 1 wrist)
-PLATES = (("AssaultPlateChest", (("frontarmorassaultron.nif",), ("reararmorassaultron.nif",))), ("AssaultPlateFront", (("frontarmorassaultron.nif",),)), ("AssaultPlateBack", (("reararmorassaultron.nif",),)),      # Front: the v0.9 chest piece, the front plate alone
+PLATES = (("AssaultPlateChest", (("frontarmorassaultron.nif",), ("reararmorassaultron.nif",))),      # Chest: front and rear in one model, only the source of the frame's ground model (make_ground.py)
+          ("AssaultPlateFront", (("frontarmorassaultron.nif",),)), ("AssaultPlateBack", (("reararmorassaultron.nif",),)),      # Front: the v0.9 chest piece, the front plate alone
           ("AssaultPlateArmLeft", (("armleftassaultronarmor.nif",),)), ("AssaultPlateArmRight", (("armrightassaultronarmor.nif",),)),
           ("AssaultPlateLegLeft", (("legleftarmorassaultronupper.nif", "legleftarmorassaultronlow.nif"),)),
           ("AssaultPlateLegRight", (("legrightarmorassaultronupper.nif", "legrightarmorassaultronlow.nif"),)))
