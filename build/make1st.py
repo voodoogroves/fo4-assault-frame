@@ -16,20 +16,27 @@ MODELS = [kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "Assa
           for side in ("Left", "Right")]
 
 
+# Warmonger's first person was still too busy after the forearm rule (owner, 2026-12-05: blocking and swinging): drop its larger forearm spikes too. (shape name, triangle count at or above which a part of that shape is dropped)
+THIN = {"AssaultRough10ArmLeft": ("AssaultForearmSpike", 90), "AssaultRough10ArmRight": ("AssaultForearmSpike", 90)}
+
+
 def parts(path):
     """[(part number, forearm or hand share of its weights)] from nifpreview's info."""
     out = subprocess.run([sys.executable, "-I", os.path.join(NIF, "nifpreview.py"), "info", path], capture_output=True, text=True, check=True).stdout
-    result, number = [], 0
+    result, number, shape, tris = [], 0, "", 0
     for line in out.splitlines():
         if line.startswith("part "):
             number = int(line.split()[1])
+            shape = line.split(" of ", 1)[1].strip()
+        elif line.strip().endswith(" tris") or " tris  " in line:
+            tris = int(line.split()[0])
         elif line.strip().startswith("bones:"):
             share = 0.0
             for item in line.split("bones:")[1].split(","):
                 name, pct = item.split()
                 if "ForeArm" in name or "Hand" in name:
                     share += float(pct.rstrip("%"))
-            result.append((number, share))
+            result.append((number, share, shape, tris))
     return result
 
 
@@ -40,7 +47,8 @@ def main():
         if not os.path.exists(src):
             continue
         info = parts(src)
-        keep = [i for i, share in info if share >= 50.0]
+        drop = THIN.get(name)
+        keep = [i for i, share, shape, tris in info if share >= 50.0 and not (drop and shape == drop[0] and tris >= drop[1])]
         dst = os.path.join(folder, name + "_1st.nif")
         if not keep:                                   # nothing near the forearm: an empty arm in first person (the trimmer needs one part: keep the smallest)
             keep = [info[-1][0]]               # parts are listed biggest first: the last is the smallest
