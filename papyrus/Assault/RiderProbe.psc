@@ -4,12 +4,12 @@ ScriptName Assault:RiderProbe
 ; Run from the console with the game running (the compiled script must be in the mod, see build/build.sh):
 ;
 ;   cgf "Assault:RiderProbe.Show"         one popup with your five rider values
-;   cgf "Assault:RiderProbe.Run" 12       finds the nearest living feral ghoul within 800 units (you place it with the console), waits for your first hit, then watches it
+;   cgf "Assault:RiderProbe.Run" 12       takes whoever is fighting you (else the nearest hostile actor within 800 units), waits for your first hit, then watches it
 ;                                         for 12 seconds and shows one popup: your values, the damage of the hit, the damage over time second by second, how long damage kept
 ;                                         arriving, radiation gained
 ;
-; Setup: stand somewhere quiet, place a ghoul with  player.placeatme 0022B62D  (a settler or robot nearby will attack it and spoil the numbers), freeze every actor with  tai
-; (run it again afterwards to restore), then run the probe and swing exactly once. Leftover ghoul: kill it with the console. (A target spawned by this script came out invisible, twice.)
+; Setup (owner's way, 2026-12-06): go far from any settlement (a settler or robot nearby will attack the target and spoil the numbers), turn on god mode (tgm), place a ghoul with
+;   player.placeatme 0022B62D , let it come to you, run the probe and swing exactly once. (A target spawned by this script came out invisible, twice; a keyword search for ghouls found none.)
 ; The dummy cannot show the scale of a damage-over-time effect; this reads the target's health directly. Compare runs with 1, 2, 4 and 6 bleed points to see whether the bleed rungs add up
 ; or only the highest applies. Hit once with the same weapon each time. Values below are ids in Fallout4.esm and DLCRobot.esm (the robot's own rider values).
 
@@ -42,14 +42,13 @@ Function Run(int aiSeconds = 12) global
 	endif
 	ActorValue hp = Av(0x2D4, "Fallout4.esm")
 	ActorValue rads = Av(0x2E1, "Fallout4.esm")
-	; the nearest living feral ghoul (placed by you with the console)
-	Keyword kGhoul = Game.GetFormFromFile(0x0EAFB7, "Fallout4.esm") as Keyword
-	ObjectReference[] found = pl.FindAllReferencesWithKeyword(kGhoul, 800.0)
+	; the target: whoever is fighting you (nearest first), else the nearest hostile actor. (A search by the ghoul keyword found nothing: that keyword is on the race, not on the actor.)
 	Actor t = None
 	float best = 100000.0
+	Actor[] foes = pl.GetAllCombatTargets()
 	int i = 0
-	while i < found.Length
-		Actor a = found[i] as Actor
+	while foes != None && i < foes.Length
+		Actor a = foes[i]
 		if a != None && a != pl && !a.IsDead()
 			float d = pl.GetDistance(a)
 			if d < best
@@ -60,7 +59,13 @@ Function Run(int aiSeconds = 12) global
 		i += 1
 	endwhile
 	if t == None
-		Debug.MessageBox("Rider probe: no living feral ghoul within 800 units. Place one with: player.placeatme 0022B62D")
+		Actor near = Game.FindClosestActorFromRef(pl, 800.0)
+		if near != None && near != pl && !near.IsDead() && near.IsHostileToActor(pl)
+			t = near
+		endif
+	endif
+	if t == None
+		Debug.MessageBox("Rider probe: nothing is fighting you and no hostile actor is within 800 units. Place a ghoul with: player.placeatme 0022B62D")
 		return
 	endif
 	Utility.Wait(0.5)
