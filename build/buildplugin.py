@@ -667,9 +667,9 @@ LINING_SLOTS = (("Chest", "Chest", AP_CHEST, ("Torso_",)), ("Left Arm", "LArm", 
 # v0.9 (owner, 2026-12-05): lining slots live on the piece that covers the limb, not on the frame. The frame keeps Paint only; each arm piece
 # carries its own arm lining slot. A lining slot with no host yet (the legs, until their pieces exist) is not built. attach point -> the mod-association keyword of its host item.
 FRAME_LINING_APS = ()                  # owner, 2026-12-05 (second thought): the frame keeps Paint only; the chest lining goes to the chest piece, not built yet
-PIECE_MA = {"Right": 0x03000E02, "Left": 0x03000E42}         # the arm pieces' own keywords (piece_records: block base + 2)
-PIECE_LINING_AP = {"Right": AP_RARM, "Left": AP_LARM}
-LINING_HOST = {AP_LARM: PIECE_MA["Left"], AP_RARM: PIECE_MA["Right"]}
+PIECE_MA = {("Arm", "Right"): 0x03000E02, ("Arm", "Left"): 0x03000E42, ("Leg", "Right"): 0x03000E82, ("Leg", "Left"): 0x03000EC2}         # the pieces' own keywords (piece_records: block base + 2)
+PIECE_LINING_AP = {("Arm", "Right"): AP_RARM, ("Arm", "Left"): AP_LARM, ("Leg", "Right"): AP_RLEG, ("Leg", "Left"): AP_LLEG}
+LINING_HOST = {PIECE_LINING_AP[k]: v for k, v in PIECE_MA.items()}
 LINING_EXCLUDE = {"LimbLeg_ReducedFallingDamage"}       # the Hydraulic option already carries a falling damage effect: no overlap between the armor option and the linings
 
 
@@ -893,7 +893,11 @@ def naming_record():
 ARM_ADDONS = {"Right": {"Warmonger": 0x03000883, "Voltaic": 0x03000903, "Hydraulic": 0x03000853},
               "Left": {"Warmonger": 0x03000882, "Voltaic": 0x03000902, "Hydraulic": 0x03000852}}
 ARM_STYLES = ("Warmonger", "Voltaic", "Hydraulic")         # group = position + 1
-ARM_PIECES = {"Right": (43, 0), "Left": (42, 1)}
+# (limb, side) -> (body slot, block index). The legs' addons follow the same pattern as the arms' (chest, left arm, right arm, left leg, right leg after each frame's first id).
+LEG_ADDONS = {"Right": {"Warmonger": 0x03000885, "Voltaic": 0x03000905, "Hydraulic": 0x03000855},
+              "Left": {"Warmonger": 0x03000884, "Voltaic": 0x03000904, "Hydraulic": 0x03000854}}
+PIECE_ADDONS = {("Arm", "Right"): ARM_ADDONS["Right"], ("Arm", "Left"): ARM_ADDONS["Left"], ("Leg", "Right"): LEG_ADDONS["Right"], ("Leg", "Left"): LEG_ADDONS["Left"]}
+ARM_PIECES = {("Arm", "Right"): (43, 0), ("Arm", "Left"): (42, 1), ("Leg", "Right"): (45, 2), ("Leg", "Left"): (44, 3)}
 PIECE_BLOCK = 0x03000E00
 
 
@@ -918,36 +922,37 @@ def check_first_person(armas, wanted):
                 raise SystemExit("FAIL: arm addon %08X (%s) has no first-person model in %s" % (a, subs.get("MOD2"), tag))
 
 
-def piece_records(side):
-    """(keywords, armo, omods, miscs, cobjs) of one arm piece (43 right, 42 left): its own slot, attach point and model list."""
-    slot, n = ARM_PIECES[side]
+def piece_records(limb, side):
+    """(keywords, armo, omods, miscs, cobjs) of one limb piece (arms 43 right and 42 left, legs 45 right and 44 left): its own slot, attach point and model list."""
+    slot, n = ARM_PIECES[(limb, side)]
+    short = side[0] + limb
     base = PIECE_BLOCK + 0x40 * n
     armo_id, ap, ma = base, base + 1, base + 2
-    assert ma == PIECE_MA[side]
-    kws = [keyword(ap, "ap_Assault_Piece%sArm" % side[0], 2, "%s Arm Model" % side), keyword(ma, "ma_Assault_Piece%sArm" % side[0], 5)]
-    styles = [(name, ARM_ADDONS[side][name], i + 1) for i, name in enumerate(ARM_STYLES)]
+    assert ma == PIECE_MA[(limb, side)]
+    kws = [keyword(ap, "ap_Assault_Piece" + short, 2, "%s %s Model" % (side, limb)), keyword(ma, "ma_Assault_Piece" + short, 5)]
+    styles = [(name, PIECE_ADDONS[(limb, side)][name], i + 1) for i, name in enumerate(ARM_STYLES)]
     models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for _, a, g in styles)
     ikw = (OBJECT_TYPE_ARMOR, ma)
     armo = record("ARMO", armo_id, b"".join([
-        text("EDID", "AssaultPiece%sArm" % side), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault %s Arm" % side),
+        text("EDID", "AssaultPiece%s%s" % (side, limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault %s %s" % (side, limb)),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("KSIZ", struct.pack("<I", len(ikw))), sub("KWDA", struct.pack("<%dI" % len(ikw), *ikw)),
-        text("DESC", "Prototype: a %s arm worn over the Assault Frame. Pick its model at the armor workbench." % side.lower()), models,
+        text("DESC", "Prototype: a %s %s worn over the Assault Frame. Pick its model at the armor workbench." % (side.lower(), limb.lower())), models,
         sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
         sub("DAMA", struct.pack("<II", ENERGY, 20)),
-        sub("APPR", struct.pack("<II", ap, PIECE_LINING_AP[side]))]))
+        sub("APPR", struct.pack("<II", ap, PIECE_LINING_AP[(limb, side)]))]))
     omods, miscs, cobjs = [], [], []
     for i, (name, arma_id, g) in enumerate(styles):
         omods.append(record("OMOD", base + 0x10 + i, b"".join([
-            text("EDID", "AssaultPiece%sArm_%s" % (side[0], name)), text("FULL", name), text("DESC", "The %s %s arm model." % (name, side.lower())),
+            text("EDID", "AssaultPiece%s_%s" % (short, name)), text("FULL", name), text("DESC", "The %s %s %s model." % (name, side.lower(), limb.lower())),
             sub("DATA", omod_data(ap, [p_int(7, 0, g)])), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + i))])))
-        miscs.append(loose_mod(base + 0x20 + i, "AssaultPiece%sArm_%s" % (side[0], name), "%s Arm Model: %s" % (side, name)))
+        miscs.append(loose_mod(base + 0x20 + i, "AssaultPiece%s_%s" % (short, name), "%s %s Model: %s" % (side, limb, name)))
         cobjs.append(record("COBJ", base + 0x30 + i, b"".join([      # a one-steel recipe: the workbench lists a piece only if its style mods have a recipe
-            text("EDID", "co_AssaultPiece%sArm_%s" % (side[0], name)), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
+            text("EDID", "co_AssaultPiece%s_%s" % (short, name)), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
             sub("CNAM", struct.pack("<I", base + 0x10 + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
     cobjs.append(record("COBJ", base + 0x3F, b"".join([      # placeholder (owner, 2026-12-05): one steel per recipe, so nothing needs the console (it lists about 8 lines); the base frame's station and category
-        text("EDID", "co_AssaultPiece%sArm" % side[0]), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
-        text("DESC", "Build an Assaultron %s arm piece." % side.lower()),
+        text("EDID", "co_AssaultPiece" + short), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
+        text("DESC", "Build an Assaultron %s %s piece." % (side.lower(), limb.lower())),
         sub("CNAM", struct.pack("<I", armo_id)), sub("BNAM", struct.pack("<I", WORKBENCH_CHEMLAB)),
         sub("FNAM", struct.pack("<I", RECIPE_UTILITY)), sub("INTV", struct.pack("<HH", 1, 0))])))
     return kws, armo, omods, miscs, cobjs
@@ -1087,8 +1092,8 @@ def build():
     o_spells, o_perks, o_mgefs, o_enchs = own_effect_records()
     m_kws, m_armo, m_omods, m_cobjs, m_miscs = modular_records()
     armos.append(m_armo)
-    for side in ("Right", "Left"):
-        pc_kws, pc_armo, pc_omods, pc_miscs, pc_cobjs = piece_records(side)
+    for limb, side in ARM_PIECES:
+        pc_kws, pc_armo, pc_omods, pc_miscs, pc_cobjs = piece_records(limb, side)
         m_kws, m_omods, m_miscs, m_cobjs = m_kws + pc_kws, m_omods + pc_omods, m_miscs + pc_miscs, m_cobjs + pc_cobjs
         armos.append(pc_armo)
     check_first_person(armas, [a for side in ARM_ADDONS.values() for a in side.values()])
