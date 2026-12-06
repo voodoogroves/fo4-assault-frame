@@ -878,6 +878,36 @@ def naming_record():
         + [vnam(0), vnam(1), sub("WNAM", b"*\0"), sub("YNAM", struct.pack("<H", BASE_RULE_INDEX))] + [vnam(0)] * 7))
 
 
+# Right Arm piece prototype (2026-12-05, build with ASSAULT_PIECE_TEST=1; off by default): the frame is the body and underarmor layer (it stops claiming slots 41 to 45), and a separate armor item
+# takes slot 43. It has its own Armor mod slot with three looks (the Warmonger, Voltaic and Hydraulic right arms). Test it on a bare frame (no Armor option): an option still draws its own
+# 41 to 45 pieces. No recipes: the item and its three loose mods come by console. IDs 0x03000E00 and up.
+PIECE_TEST = os.environ.get("ASSAULT_PIECE_TEST", "0") == "1"
+PIECE_ARMO, PIECE_AP, PIECE_MA = 0x03000E00, 0x03000E01, 0x03000E02
+PIECE_LOOKS = (("Warmonger", 0x03000883, 1), ("Voltaic", 0x03000903, 2), ("Hydraulic", 0x03000853, 3))       # name, right-arm addon, group (the base item shows the Hydraulic arm until modded)
+
+
+def piece_records():
+    """(keywords, armo, omods, miscs) of the Right Arm prototype."""
+    kws = [keyword(PIECE_AP, "ap_Assault_PieceRArm", 2, "Right Arm Look"), keyword(PIECE_MA, "ma_Assault_PieceRArm", 5)]
+    models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, a in [(0, PIECE_LOOKS[2][1])] + [(g, a) for _, a, g in PIECE_LOOKS])
+    ikw = (OBJECT_TYPE_ARMOR, PIECE_MA)
+    armo = record("ARMO", PIECE_ARMO, b"".join([
+        text("EDID", "AssaultPieceRightArm"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Right Arm"),
+        text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (43 - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
+        sub("KSIZ", struct.pack("<I", len(ikw))), sub("KWDA", struct.pack("<%dI" % len(ikw), *ikw)),
+        text("DESC", "Prototype: a right arm worn over the Assault Frame. Pick its look at the armor workbench."), models,
+        sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
+        sub("DAMA", struct.pack("<II", ENERGY, 20)),
+        sub("APPR", struct.pack("<I", PIECE_AP))]))
+    omods, miscs = [], []
+    for i, (name, arma_id, g) in enumerate(PIECE_LOOKS):
+        omods.append(record("OMOD", 0x03000E10 + i, b"".join([
+            text("EDID", "AssaultPieceRArm_" + name), text("FULL", name), text("DESC", "The %s right arm." % name),
+            sub("DATA", omod_data(PIECE_AP, [p_int(7, 0, g)])), sub("MNAM", struct.pack("<I", PIECE_MA)), sub("LNAM", struct.pack("<I", 0x03000E20 + i))])))
+        miscs.append(loose_mod(0x03000E20 + i, "AssaultPieceRArm_" + name, "Right Arm Look: " + name))
+    return kws, armo, omods, miscs
+
+
 def modular_records():
     """(keywords, armo, omods, cobjs, miscs) of the modular frame."""
     keywords = [keyword(MARKER_BASE + i, "Assault_Option_" + o[1], 0) for i, o in enumerate(OPTIONS)] + [keyword(AP_ARMOR, "ap_Assault_Armor", 2, "Armor")] + [keyword(ap, "ap_Assault_" + e, 2, n + " Lining") for n, e, ap, _ in LINING_SLOTS] + [keyword(MA_FRAME, "ma_Assault_Frame", 5)]
@@ -887,7 +917,7 @@ def modular_records():
     models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, extra in groups for a in [body, gloves] + extra)
     value, weight, rating, rad = MODF_STATS
     mask = wetsuit_slots()
-    for slot in (41, 42, 43, 44, 45):
+    for slot in (() if PIECE_TEST else (41, 42, 43, 44, 45)):      # the piece prototype leaves 41 to 45 to separate items
         mask |= 1 << (slot - 30)
     kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_FRAME)
     # slot order: reversing this list (2026-12-05 test) scrambled the workbench list instead of putting Armor first, so it is back to the original; the game's rule for the order is not known
@@ -1011,6 +1041,10 @@ def build():
     o_spells, o_perks, o_mgefs, o_enchs = own_effect_records()
     m_kws, m_armo, m_omods, m_cobjs, m_miscs = modular_records()
     armos.append(m_armo)
+    if PIECE_TEST:
+        pc_kws, pc_armo, pc_omods, pc_miscs = piece_records()
+        m_kws, m_omods, m_miscs = m_kws + pc_kws, m_omods + pc_omods, m_miscs + pc_miscs
+        armos.append(pc_armo)
     groups = [("KYWD", [keyword_ap()] + p_kws + m_kws), ("MGEF", [mgef_jump()] + o_mgefs),
               ("ENCH", [ench(ENCH_JUMP, "AssaultHydraulicJump", "Hydraulic Jump Assist", MGEF_JUMP, JUMP_MAGNITUDE),
                         ench(ENCH_FALL, "AssaultHydraulicFall", "Hydraulic Shock Absorbers", MGEF_FALLING, 100.0)] + o_enchs),
