@@ -668,9 +668,9 @@ LINING_SLOTS = (("Chest", "Chest", AP_CHEST, ("Torso_",)), ("Left Arm", "LArm", 
 # v0.9 (owner, 2026-12-05): lining slots live on the piece that covers the limb, not on the frame. The frame keeps Paint only; each arm piece
 # carries its own arm lining slot. A lining slot with no host yet (the legs, until their pieces exist) is not built. attach point -> the mod-association keyword of its host item.
 FRAME_LINING_APS = ()                  # owner, 2026-12-05 (second thought): the frame keeps Paint only; the chest lining goes to the chest piece, not built yet
-PIECE_MA = {("Chest", ""): 0x03000F02, ("Arm", "Right"): 0x03000E02, ("Arm", "Left"): 0x03000E42, ("Leg", "Right"): 0x03000E82, ("Leg", "Left"): 0x03000EC2}         # the pieces' own keywords (piece_records: block base + 2)
+PIECE_MA = {("Back", ""): 0x03000F42, ("Waist", ""): 0x03000FC2, ("Chest", ""): 0x03000F02, ("Arm", "Right"): 0x03000E02, ("Arm", "Left"): 0x03000E42, ("Leg", "Right"): 0x03000E82, ("Leg", "Left"): 0x03000EC2}         # the pieces' own keywords (piece_records: block base + 2)
 PIECE_LINING_AP = {("Chest", ""): AP_CHEST, ("Arm", "Right"): AP_RARM, ("Arm", "Left"): AP_LARM, ("Leg", "Right"): AP_RLEG, ("Leg", "Left"): AP_LLEG}
-LINING_HOST = {PIECE_LINING_AP[k]: v for k, v in PIECE_MA.items()}
+LINING_HOST = {ap: PIECE_MA[k] for k, ap in PIECE_LINING_AP.items()}          # the back and the waist have no lining slot
 LINING_EXCLUDE = {"LimbLeg_ReducedFallingDamage"}       # the Hydraulic option already carries a falling damage effect: no overlap between the armor option and the linings
 
 
@@ -895,23 +895,25 @@ def naming_record():
 # the exception is the Fury arm, the owner's one kept mix (the Merciless arm with the Grim shoulder cap). One row per kit, in the workbench's order: key, model-file prefix, the chest addon id of
 # the old frame whose limb addons are reused (None: new addons are written for it), the workbench names for (front, arm, leg) (None: the kit has no such part in our set), and the writehydra tier key.
 # The other limb addons of a reused frame follow the chest in order (arm left, arm right, leg left, leg right).
-KITS = (("plates", "AssaultPlate", PLATE_ARMA, ("Factory Armor", "Factory Armor", "Factory Armor")),
-        ("c01", "AssaultActuated", 0x03000871, ("Actuated Frame", "Actuated Frame", "Actuated Frame")),
-        ("c09", "AssaultVoltaic", 0x03000901, ("Voltaic Frame", "Voltaic Frame", "Voltaic Frame")),
-        ("c10", "AssaultHydra", 0x03000851, ("Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame")),
-        ("w01", "AssaultRough01", 0x030008A1, ("Primal Plate", "Primal Plate", "Primal Plate")),
-        ("w02", "AssaultRough02", None, (None, "Grim Plate", "Grim Plate")),
-        ("w04", "AssaultRough04", None, ("Wicked Spiked Plate", "Wicked Noxious Plate", None)),
-        ("w05", "AssaultRough05", None, ("Sinister Plate", "Sinister Plate", "Sinister Plate")),
-        ("w06", "AssaultRough06", None, (None, "Savage Plate", "Savage Plate")),
-        ("w09", "AssaultRough09", 0x03000891, ("Merciless Serrated Plate", "Merciless Toxic Plate", "Merciless Serrated Plate")),
-        ("fury", "AssaultFury", 0x030008E1, (None, "Fury Plate", None)),
-        ("w10", "AssaultRough10", 0x03000881, ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate")))
-NEW_ADDON_BASE = 0x03000F80          # addons written for the chest piece and for kits with no old frame (slot by piece): front plates first, then the others in order
-_PART = {"Chest": 0, "Arm": 1, "Leg": 2}
-_OFFSET = {("Chest", ""): 0, ("Arm", "Left"): 1, ("Arm", "Right"): 2, ("Leg", "Left"): 3, ("Leg", "Right"): 4}
-_SUFFIX = {("Chest", ""): "Front", ("Arm", "Left"): "ArmLeft", ("Arm", "Right"): "ArmRight", ("Leg", "Left"): "LegLeft", ("Leg", "Right"): "LegRight"}
-ADDON_PLAN = []              # (addon id, slot, model file stem, writes its own record): the new addons front_addon_records() writes
+KITS = (("plates", "AssaultPlate", PLATE_ARMA, ("Factory Armor", "Factory Armor", "Factory Armor", "Factory Armor", None)),
+        ("c01", "AssaultActuated", 0x03000871, ("Actuated Frame", "Actuated Frame", "Actuated Frame", "Actuated Frame", None)),
+        ("c09", "AssaultVoltaic", 0x03000901, ("Voltaic Frame", "Voltaic Frame", "Voltaic Frame", "Voltaic Frame", None)),
+        ("c10", "AssaultHydra", 0x03000851, ("Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame")),
+        ("w01", "AssaultRough01", 0x030008A1, ("Primal Plate", "Primal Plate", "Primal Plate", "Primal Plate", "Primal Plate")),
+        ("w02", "AssaultRough02", None, (None, "Grim Plate", "Grim Plate", None, None)),
+        ("w04", "AssaultRough04", None, ("Wicked Spiked Plate", "Wicked Noxious Plate", None, "Wicked Noxious Plate", None)),
+        ("w05", "AssaultRough05", None, ("Sinister Plate", "Sinister Plate", "Sinister Plate", None, None)),
+        ("w06", "AssaultRough06", None, (None, "Savage Plate", "Savage Plate", None, None)),
+        ("w08", "AssaultRough08", None, (None, None, None, "Barbaric Serrated Plate", None)),
+        ("w09", "AssaultRough09", 0x03000891, ("Merciless Serrated Plate", "Merciless Toxic Plate", "Merciless Serrated Plate", "Merciless Toxic Plate", None)),
+        ("fury", "AssaultFury", 0x030008E1, (None, "Fury Plate", None, "Fury Plate", None)),
+        ("w10", "AssaultRough10", 0x03000881, ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Toxic Plate", None)))
+NEW_ADDON_BASE = 0x03000F80          # addons written for the pieces with no old frame addon (the chest, back and waist, and kits that had no frame); ids up to 0x03000FBF
+_PART = {"Chest": 0, "Arm": 1, "Leg": 2, "Back": 3, "Waist": 4}
+_OFFSET = {("Chest", ""): 0, ("Arm", "Left"): 1, ("Arm", "Right"): 2, ("Leg", "Left"): 3, ("Leg", "Right"): 4, ("Back", ""): None, ("Waist", ""): None}
+_SUFFIX = {("Chest", ""): "Front", ("Arm", "Left"): "ArmLeft", ("Arm", "Right"): "ArmRight", ("Leg", "Left"): "LegLeft", ("Leg", "Right"): "LegRight", ("Back", ""): "Back", ("Waist", ""): "Waist"}
+_SLOT = {("Chest", ""): 41, ("Arm", "Left"): 42, ("Arm", "Right"): 43, ("Leg", "Left"): 44, ("Leg", "Right"): 45, ("Back", ""): 56, ("Waist", ""): 57}      # back 56 and waist 57 (owner, 2026-12-06)
+ADDON_PLAN = []              # (addon id, slot, model file stem): the new addons front_addon_records() writes
 PIECE_ADDONS = {key: {} for key in _OFFSET}
 _n = 0
 for _key, _off in _OFFSET.items():
@@ -919,17 +921,17 @@ for _key, _off in _OFFSET.items():
         _name = _names[_PART[_key[0]]]
         if _name is None:
             continue
-        if _first is not None and _key[0] != "Chest":
+        if _first is not None and _off:
             PIECE_ADDONS[_key][_name] = _first + _off
         else:
             _id = NEW_ADDON_BASE + _n
             _n += 1
             PIECE_ADDONS[_key][_name] = _id
-            ADDON_PLAN.append((_id, {"Chest": 41, "Arm": 42 if _key[1] == "Left" else 43, "Leg": 44 if _key[1] == "Left" else 45}[_key[0]], _prefix + _SUFFIX[_key]))
-if NEW_ADDON_BASE + _n > 0x03000FFF:
-    raise SystemExit("FAIL: more new addons than the light plugin's ids hold")
+            ADDON_PLAN.append((_id, _SLOT[_key], _prefix + _SUFFIX[_key]))
+if NEW_ADDON_BASE + _n > 0x03000FC0:
+    raise SystemExit("FAIL: more new addons than the ids set aside (0x03000F80 to 0x03000FBF)")
 # (limb, side) -> (body slot, block index)
-ARM_PIECES = {("Chest", ""): (41, 4), ("Arm", "Right"): (43, 0), ("Arm", "Left"): (42, 1), ("Leg", "Right"): (45, 2), ("Leg", "Left"): (44, 3)}
+ARM_PIECES = {("Back", ""): (56, 5), ("Waist", ""): (57, 7), ("Chest", ""): (41, 4), ("Arm", "Right"): (43, 0), ("Arm", "Left"): (42, 1), ("Leg", "Right"): (45, 2), ("Leg", "Left"): (44, 3)}
 PIECE_BLOCK = 0x03000E00
 
 
@@ -987,7 +989,7 @@ def piece_records(limb, side):
         text("DESC", "Prototype: a %s worn over the Assault Frame. Pick its model at the armor workbench." % label.lower()), models,
         sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
         sub("DAMA", struct.pack("<II", ENERGY, 20)),
-        sub("APPR", struct.pack("<II", ap, PIECE_LINING_AP[(limb, side)]))]))
+        sub("APPR", struct.pack("<%dI" % (1 + ((limb, side) in PIECE_LINING_AP)), ap, *([PIECE_LINING_AP[(limb, side)]] if (limb, side) in PIECE_LINING_AP else [])))]))
     omods, miscs, cobjs = [], [], []
     for i, (name, arma_id, g) in enumerate(styles):
         omods.append(record("OMOD", base + 0x10 + i, b"".join([

@@ -30,7 +30,7 @@ TIERS = {"10": ("AssaultHydra", ("frontarmor", "reararmor", "waistarmor")), "09"
 
 # The Wasteland plate tiers (the rough frames): "wNN" keys, parts `assaultronwasteland<slot>armor_NN.nif`. A slot a tier lacks is left out.
 WASTE_ROOT = "meshes/actors/dlc01/robot/parts/assaultron/"
-for _t in ("10", "09", "06", "05", "04", "02", "01"):
+for _t in ("10", "09", "08", "06", "05", "04", "02", "01"):
     TIERS["w" + _t] = ("AssaultRough" + _t, ("frontarmor", "reararmor"))
 TIERS["w01"] = ("AssaultRough01", ("frontarmor", "reararmor", "waistarmor"))      # only Primal (Wasteland 01) has a waist plate ("Mid Primal Plate"); owner 2026-12-04: add it
 
@@ -54,6 +54,8 @@ REAR_SQUASH = {"kfury": 0.5}
 
 def part_path(nm, tier):
     if tier in KITS:
+        if nm not in KITS[tier][1]:
+            return "/nonexistent/%s" % nm                 # a mixed kit has no such part (the waist): the writer skips a missing part
         return part_path(nm, "w" + KITS[tier][1][nm])
     if tier.startswith("w"):
         return os.path.expanduser("~/Games/assault-build/extracted/wasteland-all/" + WASTE_ROOT + "assaultronwasteland%s_%s.nif" % (nm, tier[1:]))
@@ -75,11 +77,13 @@ EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder j
 
 
 # v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
-WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}}
+WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}}
 
 
 def models(tier):
     out = all_models(tier)
+    if tier in KITS and tier != "kfury":                  # the old mixed kits give no back or waist of their own (their parts are the kits' own); the Fury back is kept (squashed rear)
+        out = tuple(m for m in out if not m[0].endswith(("Back", "Waist")))
     want = WANTED.get(tier)
     return tuple(m for m in out if m[0][len(TIERS[tier][0]):] in want) if want else out
 
@@ -92,7 +96,8 @@ def all_models(tier):
     extra = EXTRA.get(tier, {})
     arm = lambda nm: (nm,) + (((nm, "w" + extra[nm]),) if nm in extra else ())
     # v0.9: the chest piece is the front plate alone (back and waist become their own pieces); the full "Chest" model stays for the old frames' addons until they are cleaned out
-    return ((pre + "Front", ("frontarmor",)), (pre + "Chest", chest), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
+    # the back and the waist are their own pieces (owner, 2026-12-06): "Back" is the rear plate, "Waist" the waist ring (only Hydraulic and Primal have one)
+    return ((pre + "Front", ("frontarmor",)), (pre + "Back", ("reararmor",)), (pre + "Waist", ("waistarmor",)), (pre + "Chest", chest), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
             (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
 
 
