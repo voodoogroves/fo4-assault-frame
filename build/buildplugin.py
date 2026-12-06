@@ -214,7 +214,7 @@ def frame_records():
     value, weight, rating, rad = FRAME_STATS
     kws = (OBJECT_TYPE_ARMOR, MA_PAINT)
     armo = record("ARMO", FRAME_ARMO, b"".join([
-        text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Frame"),
+        text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assaultron Frame"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("KSIZ", struct.pack("<I", len(kws))), sub("KWDA", struct.pack("<%dI" % len(kws), *kws)),
         text("DESC", FRAME_DESCRIPTION),
@@ -309,7 +309,7 @@ def piece_records():
             text("EDID", "AssaultPiece" + (side + limb if side else limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", piece_name),
             text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
             sub("KSIZ", struct.pack("<I", len(ikw))), sub("KWDA", struct.pack("<%dI" % len(ikw), *ikw)),
-            text("DESC", "A %s worn over the Assault Frame. Pick its armor model at the armor workbench." % label.lower()),
+            text("DESC", "An Assaultron %s worn over the Assaultron Frame. Pick its armor model at the armor workbench." % label.lower()),
             sub("INRD", struct.pack("<I", NAMING_ID)),          # as vanilla orders it: right after the description
             entries,                 # no group 0: it is always drawn, so with no model installed the piece shows nothing
             sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),

@@ -45,6 +45,9 @@ mkdir -p "$EXTRACT/coast" && (cd "$EXTRACT/coast" && "$BAUNPACK" "$FO4/Data/DLCC
 python3 -I "$HERE/make_ground.py" "$MOD" "$EXTRACT/coast/meshes/dlc03/armor/combatunderarmor/outfitgo.nif"
 # first-person arm models without the Voltaic hose and the Warmonger shoulder plates
 python3 -I "$HERE/make1st.py" "$MOD"
+# the rider probe (a console test tool, not part of the mod): compiled beforehand with build/compile.sh Assault:RiderProbe; shipped only with the rider test build
+PEX="$HOME/Games/papyrus/out/Assault/RiderProbe.pex"
+if [ "${ASSAULT_RIDER_TEST:-0}" = "1" ] && [ -f "$PEX" ]; then mkdir -p "$MOD/Scripts/Assault" && cp "$PEX" "$MOD/Scripts/Assault/RiderProbe.pex"; fi
 # every model and first-person file the plugin names must exist
 python3 -I "$HERE/check_build.py" "$MOD"
 echo "built $MOD"

@@ -7,16 +7,17 @@ and ids are derived from it, so append new kits at the end and never reorder** (
 This module has no dependencies, so any script can import it."""
 
 # the pieces, in id order: (limb, side), body slot, model-file suffix, label (for slot and mod names), the item's own name, part (the index into a kit's names).
-# The item names are plain, as other armor's ("Left Arm"), and the installed model's name goes in front of them ("Voltaic Left Arm", one naming rule; prefix only). The owner tried bracketed names
-# ("Arm (left)", commit 464ba2d) to fix the Pip-Boy sort and gave that up: "let the game do its thing" (2026-12-06). The prefix itself stays.
+# The item names are plain, as other armor's, with "Assaultron" in front ("Assaultron Left Arm": the crafting menu shows only the base name and scatters bare "Left Arm" entries through the list, owner
+# 2026-12-06), and the installed model's name goes in front of that ("Voltaic Assaultron Left Arm", one naming rule; prefix only). The owner tried bracketed names ("Arm (left)", commit 464ba2d) to fix
+# the Pip-Boy sort and gave that up: "let the game do its thing". The frame is "Assaultron Frame" (buildplugin.py).
 PIECES = (
-    (("Chest", ""), 41, "Front", "Chest", "Chest", 0),
-    (("Arm", "Left"), 42, "ArmLeft", "Left Arm", "Left Arm", 1),
-    (("Arm", "Right"), 43, "ArmRight", "Right Arm", "Right Arm", 1),
-    (("Leg", "Left"), 44, "LegLeft", "Left Leg", "Left Leg", 2),
-    (("Leg", "Right"), 45, "LegRight", "Right Leg", "Right Leg", 2),
-    (("Back", ""), 56, "Back", "Back", "Back", 3),
-    (("Waist", ""), 57, "Waist", "Waist", "Waist", 4),
+    (("Chest", ""), 41, "Front", "Chest", "Assaultron Chest", 0),
+    (("Arm", "Left"), 42, "ArmLeft", "Left Arm", "Assaultron Left Arm", 1),
+    (("Arm", "Right"), 43, "ArmRight", "Right Arm", "Assaultron Right Arm", 1),
+    (("Leg", "Left"), 44, "LegLeft", "Left Leg", "Assaultron Left Leg", 2),
+    (("Leg", "Right"), 45, "LegRight", "Right Leg", "Assaultron Right Leg", 2),
+    (("Back", ""), 56, "Back", "Back", "Assaultron Back", 3),
+    (("Waist", ""), 57, "Waist", "Waist", "Assaultron Waist", 4),
 )
 
 # key (the writehydra tier, or "plates" for the factory plates made by writebody.py), model-file prefix, and the model's name for (front, arm, leg, back, waist): None = the kit has no such part in our set.
