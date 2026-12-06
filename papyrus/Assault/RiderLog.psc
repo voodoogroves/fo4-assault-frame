@@ -12,6 +12,8 @@ bool inFight
 bool seenBleed
 bool seenPoison
 bool seenRadiation
+bool seenFire
+bool seenKneecap
 
 ; ids are the plugin's own, as local ids (the low 24 bits): perks 0xD01 bleed, 0xD09 poison, 0xD21 bleed + poison combined; the robot's energy perk and value are in DLCRobot.esm.
 Event OnEffectStart(Actor akTarget, Actor akCaster)
@@ -69,12 +71,29 @@ EndFunction
 bool Function Expects(string effect)
 	; the riders each option should deliver on a melee hit (tiers.md)
 	If effect == "bleed"
-		return currentOption == "Devil" || currentOption == "Merciless" || currentOption == "Gorgon" || currentOption == "Fury" || currentOption == "Warmonger"
+		return currentOption == "Merciless" || currentOption == "Fury"
 	EndIf
-	return currentOption == "Grim" || currentOption == "Devil" || currentOption == "Fury"      ; poison
+	return currentOption == "Grim" || currentOption == "Fury"      ; poison
+EndFunction
+
+bool Function ExpectsMore(string effect)
+	If effect == "fire"
+		return currentOption == "Devil" || currentOption == "Fury" || currentOption == "Warmonger"
+	EndIf
+	return currentOption == "Merciless"      ; kneecap (20% a hit)
 EndFunction
 
 string Function Verdict(string effect, bool seen)
+	If effect == "fire" || effect == "kneecap"
+		If seen && ExpectsMore(effect)
+			return effect + ": SEEN (expected)\n"
+		ElseIf seen
+			return effect + ": seen, NOT expected for " + currentOption + "\n"
+		ElseIf ExpectsMore(effect)
+			return effect + ": NOT SEEN (expected)\n"
+		EndIf
+		return effect + ": not seen (not expected)\n"
+	EndIf
 	If seen && Expects(effect)
 		return effect + ": SEEN (expected)\n"
 	ElseIf seen
@@ -87,24 +106,35 @@ EndFunction
 
 Function Summary()
 	string text = "Fight over (" + currentOption + ")\n" + Verdict("bleed", seenBleed) + Verdict("poison", seenPoison) \
-		+ "Only melee hits carry these."
+		+ Verdict("fire", seenFire) + Verdict("kneecap", seenKneecap) + "Stagger is not tracked."
 	Debug.Trace("AssaultLog: " + text)
 	Debug.MessageBox(text)
 	seenBleed = false
 	seenPoison = false
 	seenRadiation = false
+	seenFire = false
+	seenKneecap = false
 EndFunction
 
 Function Report()
 	Armor frame = Game.GetFormFromFile(0x0920, "Assault.esp") as Armor
 	bool worn = frame && wearer.IsEquipped(frame)
 	string perks = ""
-	bool both = wearer.HasPerk(Game.GetFormFromFile(0x0D21, "Assault.esp") as Perk)      ; the combined bleed + poison perk
-	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D01, "Assault.esp") as Perk)
+	bool both = wearer.HasPerk(Game.GetFormFromFile(0x0D21, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D51, "Assault.esp") as Perk)      ; the combined perks holding bleed and poison
+	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D01, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D59, "Assault.esp") as Perk)
 		perks += " bleed"
 	EndIf
 	If both || wearer.HasPerk(Game.GetFormFromFile(0x0D09, "Assault.esp") as Perk)
 		perks += " poison"
+	EndIf
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D51, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D31, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D69, "Assault.esp") as Perk)
+		perks += " fire"
+	EndIf
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D59, "Assault.esp") as Perk)
+		perks += " kneecap"
+	EndIf
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D69, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D79, "Assault.esp") as Perk)
+		perks += " stagger"
 	EndIf
 	If wearer.HasPerk(Game.GetFormFromFile(0x1291, "DLCRobot.esm") as Perk)
 		perks += " energy"
@@ -147,6 +177,13 @@ Event OnTimer(int aiTimerID)
 			EndIf
 			If t.HasMagicEffect(Game.GetFormFromFile(0xDCDFA, "Fallout4.esm") as MagicEffect)
 				found += " radiation"
+			EndIf
+			If t.HasMagicEffect(Game.GetFormFromFile(0x84A4F, "Fallout4.esm") as MagicEffect)
+				seenFire = true
+			EndIf
+			If t.GetValue(Game.GetFormFromFile(0x370, "Fallout4.esm") as ActorValue) <= 0.0 || t.GetValue(Game.GetFormFromFile(0x371, "Fallout4.esm") as ActorValue) <= 0.0
+				seenKneecap = true
+				found += " leg crippled"
 			EndIf
 			If t.HasMagicEffect(Game.GetFormFromFile(0x2387E2, "Fallout4.esm") as MagicEffect)
 				seenBleed = true
