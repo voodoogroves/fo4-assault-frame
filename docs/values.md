@@ -116,6 +116,45 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Waist | Factory Storage | 4 | 2 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
 | Waist | Primal Storage | 5 | 0 | | | | Improves Damage Resistance. Increases carrying capacity. | | 2 steel, 1 screws, 2 copper, 3 cloth | none | Wasteland | 15 | assumed: Primal's |
 
+## Compared with the standard Assaultron (2026-12-06; read from `Fallout4.esm` and `DLCRobot.esm`)
+
+**The bare body matches.** A robot built at the robot workbench with no armor (`DLC01RobotCompanionAssaultronDummy`) has damage resistance 10 and energy resistance 10, which is exactly the frame's own base. What the robot has that the frame does not:
+
+| | Standard Assaultron | Player in the frame |
+|---|---|---|
+| Damage / energy resistance, bare | 10 / 10 | 10 / 10 |
+| Radiation | **immune**: the race perk `ImmuneToRadiation` | radiation resistance 60 |
+| Poison | **immune**: the race perk `ImmuneToPoison`, and `PoisonResist` 488 on the race | poison resistance 25 |
+| Strength, Agility | 10, 10 (the owner has seen Strength 12 from a robot workbench build) | the player's own |
+| Health, action points | 100 on the bare dummy (300 on a mid-level enemy Assaultron), 50 AP | the player's own |
+| Limb features | torso "improved health", legs "superior movement speed", arms "superior melee damage, reduced carrying capacity" | none: the frame is the look |
+
+**The two immunities are plain perks, not tied to being a robot**: each is an entry-point perk that sets incoming damage of one damage type (radiation, poison) to 0, with a condition on the damage type only. So the frame could grant the same perks to the player with the method proven in 0.8 (a constant enchantment that adds a perk), making the player immune the way the robot is. Untested on a player; it also changes how radiation areas play.
+
+**A whole robot against our outfit**, per kit (robot totals count every part the kit has, head and hands included; ours count the pieces we offer, so **head and hands are the difference**; both include the 10 / 10 base). "Takes" is the share of a 60-damage hit that gets through, from the game's formula `(0.15 x damage / resistance) ^ 0.365`:
+
+| Kit | Robot parts (with head / hands) | Our pieces | Robot DR / ER | Ours DR / ER | Takes (robot / ours) |
+|---|---|---|---|---|---|
+| Factory | 8 (2 / 0) | 6 | 42 / 26 | 34 / 22 | 57% / 62% |
+| Actuated | 6 | 6 | 106 / 106 | 106 / 106 | 41% / 41% |
+| Voltaic | 6 | 6 | 130 / 130 | 130 / 130 | 38% / 38% |
+| Hydraulic | 10 (1 / 2) | 7 | 260 / 260 | 185 / 185 | 29% / 33% |
+| Primal | 10 (1 / 2) | 7 | 60 / 10 | 45 / 10 | 50% / 56% |
+| Sinister | 7 (1 / 0) | 6 | 73 / 10 | 64 / 10 | 47% / 49% |
+| Savage | 5 | 5 | 60 / 10 | 60 / 10 | 50% / 50% |
+| Merciless | 6 | 6 | 88 / 10 | 88 / 10 | 44% / 44% |
+| Warmonger | 8 (0 / 2) | 6 | 122 / 10 | 94 / 10 | 39% / 42% |
+
+For scale: the 0.8 calibration targets were 200 (Hydraulic) and 170 (Warmonger), and vanilla's heaviest sets (max Ballistic Weave plus five heavy pieces) reach 221 to 246, which take about 30%.
+
+**What this says**
+- **Physical resistance is closer to the robot than it looks.** The formula is flat: doubling resistance only cuts damage taken by about 22%. Our Hydraulic (185) takes 33% of a 60-damage hit where the robot (260) takes 29%, and where vanilla's best (246) takes 30%. A flat 1.25 multiplier on the Wasteland kits would change damage taken by only 8%.
+- **The real gap is energy.** The robot's Wasteland plates give **0** energy resistance, so a Wasteland outfit sits at 10 and takes about **96%** of energy damage (lasers, plasma, fire is separate). The robot lives with this because it cannot be poisoned or irradiated; a player does not get that trade unless the frame gives it.
+- **Head and hands cost Hydraulic the most** (75 of 260), then Warmonger (28) and Factory (8). The rest are within a few points, or equal.
+- **The immunity is what the lower numbers were balanced against.** The frame has 60 radiation and 25 poison resistance; the robot has neither damage type at all. That is the "feels frail" point.
+
+**Do bleed, poison and radiation stack on a robot? Yes, additively.** Each part carries an enchantment that adds **+1** to one shared value per effect (`DLC01Bot_BleedDamage_AV`, `..._PoisonDamage_AV`, `..._RadsDamage_AV`; Voltaic's energy adds +2 a part to `..._EnergyDamage_AV`, and the robot's perk turns that into 1% of each hit a point). Four bleed parts make a bleed worth four points, not four separate bleeds. Melee damage parts are the same kind of sum: "Fortify melee damage" of +5%, +10% or +50% a part. **Our 0.8 riders did not do this**: they were separate on-hit perks, and only one applied per hit. To stack on the player, the shared-value approach is the one that does (each piece adds points to one value of ours, and one effect reads it); whether the game lets us read such a value in a hit effect needs testing.
+
 ## To settle (for the owner; nothing here is decided)
 
 1. **Scale.** The robot's numbers are small next to the 0.8 player totals, which came out near 1.25 times the robot's per-piece sums: a full Hydraulic outfit is 175 here (185 with the frame's 10), against 200 in 0.8; a full Warmonger is 84 (94 with the frame), against 170. Wasteland kits are the low end by design in the robot's own list; do you want a flat multiplier (about 1.25 to 2), a per-tier one, or the raw numbers?
@@ -126,3 +165,11 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 6. **Gates.** The *Perks* and *Earliest level* columns are the robot recipes'; our pieces would be gated by the robot workbench being craftable (as the frame is) plus these perks. 0.8 asked for Armorer plus one of Science, Blacksmith or Robotics Expert; the robot asks for Armorer alone on most parts. Which?
 7. **Assumed rows.** The storage parts' DR / ER are the plate's (the game does not list them separately here); check one in game before relying on it. **Fury** is a mix and has no robot number: it takes the Merciless arm's and the Barbaric rear's.
 8. **Materials.** The robot's costs are for a robot (one or two steel per part) and tiny next to our one-steel placeholders; use them as they are, or scale?
+
+### Owner's answers (2026-12-06)
+
+1. **Scale:** perhaps a body upgrade on the frame (ballistic weave or another upgrade, with level gates) that raises resistance without changing the frame's look. To be looked at; not decided.
+2. **Energy resistance on the Wasteland plates:** same: look at it together with the body upgrade.
+3. **Carry weight:** to be looked at. **Inclined to turn every "increases melee damage" into a Strength bonus.**
+4. **Riders:** do they stack on a robot? (Answered above: yes, additively.) To be worked through after the resistances.
+5. **Gates:** use what the robot workbench uses (the *Perks* and *Earliest level* columns). Anything we create ourselves (an advanced body, say) gets gates we choose.
