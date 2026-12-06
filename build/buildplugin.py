@@ -89,6 +89,8 @@ LINING_MAX = 0x100
 NAMING_MARKER_BASE, NAMING_ID = OWN + 0xF30, OWN + 0xF70
 # The rider prototype (owner, 2026-12-06; build with ASSAULT_RIDER_TEST=1, off by default): the frame adds the robot's own common perk (one perk, one spell with a ladder of effects each gated by
 # GetValue(<value>) >= N) and the robot's energy perk, and each model adds the points the robot's part adds to the shared values. Our ids: effects from 0x880.
+# Round 1 put the add-perk enchantment on the frame item (EITM): the points landed (the value read 10 with six Voltaic pieces) but the perk did not act. The frame has mod slots, so it has instance data
+# and its built-in enchantment is probably ignored. Round 2: every model that adds points also carries the enchantment through its mod's Enchantments property, as 0.8 did and as the robot's parts do.
 RIDER_TEST = os.environ.get("ASSAULT_RIDER_TEST", "0") == "1"
 RIDER_AV = {"bleed": 0x02001254, "poison": 0x02001257, "rads": 0x02001256, "energy": 0x02001292, "stagger": 0x020012A3}      # DLC01Bot_*_AV in DLCRobot.esm (our third master)
 RIDER_PERKS = (0x0200128C, 0x02001291)                    # DLC01Bot_CommonArmorPerk and DLC01Bot_EnergyDamagePerk
@@ -213,7 +215,6 @@ def frame_records():
     kws = (OBJECT_TYPE_ARMOR, MA_PAINT)
     armo = record("ARMO", FRAME_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Frame"),
-        (sub("EITM", struct.pack("<I", RIDER_ENCH)) if RIDER_TEST else b""),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("KSIZ", struct.pack("<I", len(kws))), sub("KWDA", struct.pack("<%dI" % len(kws), *kws)),
         text("DESC", FRAME_DESCRIPTION),
@@ -325,7 +326,7 @@ def piece_records():
         for k, name, model in models:
             omods.append(record("OMOD", base + 0x08 + k, b"".join([
                 text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", "The %s armor model of the %s." % (name, label.lower())),
-                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS.get((p, k), ())] if RIDER_TEST else []))), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
+                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)]] if RIDER_TEST and (p, k) in kits.RIDERS else []))), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
             miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s (%s Armor Model)" % (name, label)))
             cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe
                 text("EDID", "co_AssaultPiece%s_%s" % (short, model)), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
