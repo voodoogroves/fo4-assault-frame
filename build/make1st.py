@@ -14,6 +14,9 @@ NIF = os.path.expanduser("~/Repos/Rhodes/scripts/nif")
 # skinned mostly to the forearm or hand, drop everything on the shoulder and upper arm. A left arm that is all upper arm becomes empty. Hydraulic and Actuated stay as they were.
 MODELS = [kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm")
           for side in ("Left", "Right")]
+# The robot body every frame wears (body slot 33) has no first-person model of its own, so the game drew all of it at the camera: with the Pip-Boy up or while sneaking, the upper arm and
+# collarbone swung into view on every frame (owner, 2026-12-05). Its first-person copy keeps only the forearm and sleeve parts.
+MODELS.append("AssaultChassis")
 
 
 # Warmonger's first person was still too busy after the forearm rule (owner, 2026-12-05: blocking and swinging): drop its larger forearm spikes too. (shape name, triangle count at or above which a part of that shape is dropped)

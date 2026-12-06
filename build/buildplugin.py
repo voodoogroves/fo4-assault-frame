@@ -242,6 +242,7 @@ def chassis_records(arma_id=CHASSIS_ARMA, armo_id=CHASSIS_ARMO, model="AssaultCh
         text("EDID", edid_ + "Addon"), sub("BOD2", struct.pack("<I", 1 << 3)), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("DNAM", bytes.fromhex("000000000200001700000000")),
         text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES),
+        text("MOD4", path[:-4] + "_1st.nif"), sub("MO4T", NO_HASHES), text("MOD5", path[:-4] + "_1st.nif"), sub("MO5T", NO_HASHES),     # the body's first-person model (make1st.py): forearms only
         b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)]))
     value, weight, rating, rad = stats
     mask = wetsuit_slots()
