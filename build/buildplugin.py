@@ -845,6 +845,26 @@ def own_effect_records():
     return spells, perks, mgefs, enchs
 
 
+NAMING_ID = 0x03000D70
+INNR_ARMOR = 0x1D                                        # UNAM: the naming rules are for armor (value read from vanilla dn_Clothes, dn_CommonArmor and dn_PowerArmor)
+BASE_RULE_INDEX = 0x2710                                 # YNAM of the rule for the item's own name, as in vanilla
+
+
+def naming_record():
+    """Our naming rules for the frame (2026-12-05): the installed Armor option's name goes in front of the item's own name ('Fury Assault Frame'). One rule per option, keyed on the option's marker keyword;
+    the layout is vanilla dn_Clothes: ten rulesets (counts of rules), the first holding the keyword rules and the third the plain name rule '*'. The plugin is not localized, so words are text."""
+    rules = []
+    for i, o in enumerate(OPTIONS):
+        if o[0] in DROPPED:
+            continue
+        rules += [sub("WNAM", o[0].encode("cp1252") + b"\0"), sub("KSIZ", struct.pack("<I", 1)), sub("KWDA", struct.pack("<I", MARKER_BASE + i)), sub("YNAM", struct.pack("<H", BASE_RULE_INDEX))]
+    count = sum(1 for o in OPTIONS if o[0] not in DROPPED)
+    vnam = lambda n: sub("VNAM", struct.pack("<I", n))
+    return record("INNR", NAMING_ID, b"".join([
+        text("EDID", "AssaultFrameNaming"), sub("UNAM", struct.pack("<I", INNR_ARMOR)), vnam(count)] + rules
+        + [vnam(0), vnam(1), sub("WNAM", b"*\0"), sub("YNAM", struct.pack("<H", BASE_RULE_INDEX))] + [vnam(0)] * 7))
+
+
 def modular_records():
     """(keywords, armo, omods, cobjs, miscs) of the modular frame."""
     keywords = [keyword(MARKER_BASE + i, "Assault_Option_" + o[1], 0) for i, o in enumerate(OPTIONS)] + [keyword(AP_ARMOR, "ap_Assault_Armor", 2, "Armor")] + [keyword(ap, "ap_Assault_" + e, 2, n + " Lining") for n, e, ap, _ in LINING_SLOTS] + [keyword(MA_FRAME, "ma_Assault_Frame", 5)]
@@ -857,8 +877,8 @@ def modular_records():
     for slot in (41, 42, 43, 44, 45):
         mask |= 1 << (slot - 30)
     kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_FRAME)
-    # slot order test (2026-12-05): the workbench listed the slots in the reverse of this list (linings, Armor, Paint), so it is written reversed to show Armor, Paint, then the linings
-    aps = tuple(ap for _, _, ap, _ in reversed(LINING_SLOTS)) + (AP_PAINT, AP_ARMOR)
+    # slot order: reversing this list (2026-12-05 test) scrambled the workbench list instead of putting Armor first, so it is back to the original; the game's rule for the order is not known
+    aps = (AP_PAINT, AP_ARMOR) + tuple(ap for _, _, ap, _ in LINING_SLOTS)
     armo = record("ARMO", MODF_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Frame"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", mask)), sub("RNAM", struct.pack("<I", HUMAN)),
@@ -866,7 +886,7 @@ def modular_records():
         text("DESC", MODF_DESCRIPTION), models,
         sub("DATA", struct.pack("<ifi", value, weight, 0)), sub("FNAM", struct.pack("<HHI", rating, 0, 0)),
         sub("DAMA", struct.pack("<IIIIII", ENERGY, rating, RADIATION, rad, POISON_DT, POISON_RESIST)),
-        sub("APPR", struct.pack("<%dI" % len(aps), *aps))]))
+        sub("APPR", struct.pack("<%dI" % len(aps), *aps)), sub("INRD", struct.pack("<I", NAMING_ID))]))
     omods, cobjs, miscs = [], [], []
     effects = vanilla_effects()
     for i, (name, edid_, group, addons, dr, er, rr, wt, val, fx, (enchs, kwl, avs), desc, comps, perks) in enumerate(OPTIONS):
@@ -982,7 +1002,7 @@ def build():
               ("ENCH", [ench(ENCH_JUMP, "AssaultHydraulicJump", "Hydraulic Jump Assist", MGEF_JUMP, JUMP_MAGNITUDE),
                         ench(ENCH_FALL, "AssaultHydraulicFall", "Hydraulic Shock Absorbers", MGEF_FALLING, 100.0)] + o_enchs),
               ("SPEL", o_spells), ("PERK", o_perks),
-              ("ARMO", armos), ("ARMA", armas), ("OMOD", p_omods + m_omods), ("MISC", m_miscs), ("COBJ", [recipe_base()] + p_cobjs + m_cobjs)]
+              ("INNR", [naming_record()]), ("ARMO", armos), ("ARMA", armas), ("OMOD", p_omods + m_omods), ("MISC", m_miscs), ("COBJ", [recipe_base()] + p_cobjs + m_cobjs)]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
