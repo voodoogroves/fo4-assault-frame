@@ -133,7 +133,7 @@ Function Report()
 	If wearer.HasPerk(Game.GetFormFromFile(0x0D59, "Assault.esp") as Perk)
 		perks += " kneecap"
 	EndIf
-	If wearer.HasPerk(Game.GetFormFromFile(0x0D69, "Assault.esp") as Perk)
+	If wearer.HasPerk(Game.GetFormFromFile(0x0D69, "Assault.esp") as Perk) || wearer.HasPerk(Game.GetFormFromFile(0x0D79, "Assault.esp") as Perk)
 		perks += " stagger"
 	EndIf
 	If wearer.HasPerk(Game.GetFormFromFile(0x1291, "DLCRobot.esm") as Perk)

@@ -572,7 +572,7 @@ OPTIONS = (
      "The Assaultron's factory plating, bound in: close-fitting plates. More resistance the lower your health, and 15% less damage from robots.", ACTU_COMPONENTS, (("A", 1), ("S", 1))),
     ("Actuated", "Actuated", 2, [ACTU_ARMA + k for k in range(5)], 120, 120, 75, 20.0, 400, ("sprinter", "fortifying"), ([], [], []),
      "The lightest construction frame: a back pack, shoulder pads and leg panels. Faster, and +1 Strength and Endurance.", FACTORY_COMPS, (("A", 2), ("R", 2))),
-    ("Hydraulic", "Hydraulic", 3, [HYDRA_ARMA + k for k in range(5)], 200, 200, 75, 40.0, 550, (), ([ENCH_JUMP, ENCH_FALL], [], [(STRENGTH, 2.0), (ENDURANCE, 2.0), (FALLING_DAMAGE_MOD, 100.0)]),
+    ("Hydraulic", "Hydraulic", 3, [HYDRA_ARMA + k for k in range(5)], 200, 200, 75, 40.0, 550, ("staggerany",), ([ENCH_JUMP, ENCH_FALL], [], [(STRENGTH, 2.0), (ENDURANCE, 2.0), (FALLING_DAMAGE_MOD, 100.0)]),
      "Pistons, hoses and motor discs: Strength and Endurance +2, no falling damage, higher jumps.", ((C_STEEL, 56), (C_RUBBER, 56), (C_CERAMIC, 56), (C_ADHESIVE, 28)), (("A", 4), ("R", 2))),
     ("Voltaic", "Voltaic", 4, [VOLT_ARMA + k for k in range(5)], 155, 195, 90, 32.0, 550, ("energy", "emp", "powered", "sharp", "vats",), ([], [], []),
      "Coils, discs and a big back unit. Faster action points, +1 Charisma and Intelligence, cheaper VATS.", VOLT_COMPS, (("A", 3), ("S", 3))),
@@ -590,7 +590,7 @@ OPTIONS = (
      "A serrated front, a wide spiked fan on the back, heavy arms and legs (+21 lb of frame). Reflects melee damage, and melee attackers may be frozen.", ((C_STEEL, 14), (C_SCREWS, 11), (C_COPPER, 14), (C_ADHESIVE, 16), (C_RUBBER, 4), (C_ALUMINUM, 10)), (("A", 3), ("B", 1))),
     ("Fury", "Fury", 8, rough_arma(0x030008E0), 140, 140, 75, 45.0, 550, ("bleed", "poison", "fire", "fortifying", "powered", "sprinter",), ([], [], []),
      "Gorgon legs, Merciless arms, a close spiked front and the fan back pulled in (+35 lb of frame). Faster, +1 Strength and Endurance.", ((C_STEEL, 12), (C_SCREWS, 12), (C_COPPER, 14), (C_ADHESIVE, 20), (C_RUBBER, 2), (C_ALUMINUM, 15)), (("A", 3), ("B", 3))),
-    ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("fireany", "stagger", "fortifying", "punishing", "duelist", "titan",), ([], [], []),
+    ("Warmonger", "Warmonger", 9, rough_arma(0x03000880), 170, 170, 90, 53.0, 550, ("fireany", "stagger", "burn", "fortifying", "punishing", "punishing2", "titan",), ([], [], []),
      "Spikes, a wide back drum and long wrapped legs (+35 lb of frame). Reflects melee damage, may disarm and burn attackers.", ((C_STEEL, 2), (C_SCREWS, 13), (C_COPPER, 14), (C_ALUMINUM, 30), (C_ADHESIVE, 24)), (("A", 4), ("B", 3))),
 )
 ARMOR_OPTIONS = OPTIONS
@@ -599,7 +599,7 @@ DROPPED = {"Gorgon"}          # owner, 2026-12-04: too close to the Fury. Its sl
 DESCRIPTIONS = {
     "Stealth": "Bolstering: more resistance the lower your health. Troubleshooter's: 15% less damage from robots. The factory plating.",
     "Actuated": "Sprinter's: faster movement. Fortifying: +1 Strength and Endurance. Lean plating with a back pack.",
-    "Hydraulic": "+2 Strength and Endurance, higher jumps, no falling damage. Pistons and hoses.",
+    "Hydraulic": "+2 Strength and Endurance, higher jumps, no falling damage. Hits with any weapon may stagger the target. Pistons and hoses.",
     "Voltaic": "Every hit adds 10% energy damage. An EMP field shocks everything nearby. Powered: faster action points. Sharp: +1 Charisma and Intelligence. Cheaper VATS. Coils and a glowing back unit.",
     "Invader": "Chameleon: harder to see sneaking and standing still. Cunning: +1 Agility and Perception. Cloaking: may turn invisible when hit in melee. The factory plating.",
     "Infiltrator": "Stealth field: 50% Chameleon while sneaking (drains 2 action points while moving). Powered, Sprinter's, Cunning. The factory plating.",
@@ -607,7 +607,7 @@ DESCRIPTIONS = {
     "Merciless": "Melee hits make targets bleed and may cripple a leg. Fortifying: +2 Strength and Endurance. Titan's: 15% less damage standing still. Ribbed plating, boxy back. +18 lb.",
     "Devil": "Hits with any weapon set the target on fire, and melee attackers may be set on fire. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +14 lb.",
     "Fury": "Melee hits make targets bleed, poison and burn them. Fortifying: +2 Strength and Endurance. Sprinter's: faster. Powered: faster action points. Spiked plating. +27 lb.",
-    "Warmonger": "Hits with any weapon set the target on fire and may stagger it. Fortifying: +2 Strength and Endurance. Punishing: reflects melee damage. Duelist's: may disarm attackers. Titan's: 15% less damage standing still. Spiked plating, wide back. +35 lb.",
+    "Warmonger": "Hits with any weapon set the target on fire and may stagger it, and melee attackers may be set on fire. Fortifying: +2 Strength and Endurance. Punishing, twice: reflects melee damage. Titan's: 15% less damage standing still. Spiked plating, wide back. +35 lb.",
 }
 # vanilla legendary armor mods whose effect properties (enchantments, effect keywords, actor values) the options copy: key -> (plugin, mod EDID)
 EFFECTS = {"bolstering": ("Fallout4.esm", "mod_Legendary_Armor_ResistancesInverseHealth"), "sprinter": ("Fallout4.esm", "mod_Legendary_Armor_Speed"),
@@ -743,6 +743,7 @@ KW_UNARMED, KW_MELEE_1H, KW_MELEE_2H = 0x0005240E, 0x0004A0A4, 0x0004A0A5
 HAS_KEYWORD = 560                                        # condition function
 ROBOT_ENERGY_PERK, ROBOT_ENERGY_AV = 0x02001291, 0x02001292       # DLCRobot.esm's own: the perk (entry reads the actor value) and the value
 ENERGY_AV_AMOUNT = 10.0                                  # the perk reads 1% of each hit per point: 10 is +10% (owner)
+PUNISH2_ENCH, REFLECT_EFFECT = 0x03000D80, 0x00097343      # our second Punishing, and vanilla's Reflect Damage effect
 STEALTH_ENCH = 0x03000D28                            # the Infiltrator's stealth enchantment
 # The test logger (Assault:RiderLog, papyrus/Assault): a script effect on every Armor option that reports what is worn and which riders land (owner, 2026-12-04). Build with ASSAULT_TEST_LOG=0 to leave it out.
 TEST_LOG = os.environ.get("ASSAULT_TEST_LOG", "1") != "0"
@@ -764,7 +765,7 @@ HIT_ORDER = ("bleed", "poison", "fire", "kneecap")        # melee perk members, 
 ANY_ORDER = ("fireany", "stagger")                       # all-weapon perk members
 ANY_COMBOS = {("fireany", "stagger"): 0x68}
 # Riders that apply on a hit with ANY weapon (no weapon-type condition on the perk entry), one perk each, separate from the melee perk (proposed 2026-12-05: fire and poison only refresh their duration, so they cannot stack like bleed). key, name, description, vanilla enchantment, id offset
-ANY_EFFECTS = (("fireany", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30), ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
+ANY_EFFECTS = (("staggerany", "Staggering", "Hits with any weapon may stagger the target.", 0x0023AD16, 0x78), ("fireany", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30), ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
 EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0, ("Warmonger", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
 OWN_ENCH = {}                                            # key -> our enchantment id, filled by own_effect_records()
 
@@ -831,6 +832,11 @@ def own_effect_records():
         sub("EFID", struct.pack("<I", 0x000976E0)), sub("EFIT", struct.pack("<fII", 50.0, 0, 0)), cond(14, 0x2D5, 0x40), cond(286, 0),
         sub("EFID", struct.pack("<I", 0x0003E060)), sub("EFIT", struct.pack("<fII", 2.0, 0, 0)), cond(25, 0), cond(286, 0)])))
     OWN_ENCH["stealth"] = STEALTH_ENCH
+    # A second Punishing (2026-12-05): our own constant enchantment holding vanilla's Reflect Damage effect (the one in the legendary armor mod, magnitude 10) beside the vanilla copy.
+    enchs.append(record("ENCH", PUNISH2_ENCH, b"".join([
+        text("EDID", "AssaultPunishingII"), sub("OBND", bytes(12)), text("FULL", "Punishing II"), sub("ENIT", add_ench["ENIT"]),
+        sub("EFID", struct.pack("<I", REFLECT_EFFECT)), sub("EFIT", struct.pack("<fII", 10.0, 0, 0))])))
+    OWN_ENCH["punishing2"] = PUNISH2_ENCH
     if TEST_LOG:
         medic, medic_ench = vanilla[MEDIC_EFFECT], vanilla[MEDIC_ENCH]
         if not medic["VMAD"].startswith(struct.pack("<hhH", 6, 2, 1)):
