@@ -614,7 +614,7 @@ DESCRIPTIONS = {
     "Merciless": "Melee hits make targets bleed and may cripple a leg. Fortifying: +2 Strength and Endurance. Titan's: 15% less damage standing still. Ribbed plating, boxy back. +18 lb.",
     "Devil": "Hits with any weapon set the target on fire, and melee attackers may be set on fire. Assassin's: 15% less damage from humans. Cunning: +1 Agility and Perception. Scrap patchwork. +14 lb.",
     "Fury": "Melee hits make targets bleed, poison and burn them. Fortifying: +2 Strength and Endurance. Sprinter's: faster. Powered: faster action points. Spiked plating. +27 lb.",
-    "Warmonger": "Hits with any weapon set the target on fire and may stagger it, and melee attackers may be set on fire. Fortifying: +2 Strength and Endurance. Punishing, twice: reflects melee damage. Titan's: 15% less damage standing still. Spiked plating, wide back. +35 lb.",
+    "Warmonger": "Hits with any weapon set the target on fire and may stagger it, and melee attackers may be set on fire. Fortifying: +3 Strength and Endurance. Punishing, twice: reflects melee damage. Titan's: 15% less damage standing still. Spiked plating, wide back. +35 lb.",
 }
 # vanilla legendary armor mods whose effect properties (enchantments, effect keywords, actor values) the options copy: key -> (plugin, mod EDID)
 EFFECTS = {"bolstering": ("Fallout4.esm", "mod_Legendary_Armor_ResistancesInverseHealth"), "sprinter": ("Fallout4.esm", "mod_Legendary_Armor_Speed"),
@@ -773,7 +773,7 @@ ANY_ORDER = ("fireany", "stagger")                       # all-weapon perk membe
 ANY_COMBOS = {("fireany", "stagger"): 0x68}
 # Riders that apply on a hit with ANY weapon (no weapon-type condition on the perk entry), one perk each, separate from the melee perk (proposed 2026-12-05: fire and poison only refresh their duration, so they cannot stack like bleed). key, name, description, vanilla enchantment, id offset
 ANY_EFFECTS = (("staggerany", "Staggering", "Hits with any weapon may stagger the target.", 0x0023AD16, 0x78), ("fireany", "Scorching", "Hits with any weapon set the target on fire.", 0x0003F488, 0x30), ("poisonany", "Venomous", "Hits with any weapon poison the target.", 0x00085700, 0x38),)
-EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0, ("Warmonger", "fortifying"): 2.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
+EFFECT_SCALE = {("Merciless", "fortifying"): 2.0, ("Fury", "fortifying"): 2.0, ("Warmonger", "fortifying"): 3.0}       # Merciless: Fortifying at +2 Strength and Endurance (owner, 2026-12-04), to stand in for the radiation rider it lost
 OWN_ENCH = {}                                            # key -> our enchantment id, filled by own_effect_records()
 
 
