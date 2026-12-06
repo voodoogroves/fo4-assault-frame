@@ -889,7 +889,7 @@ PIECE_STYLES = (("Warmonger", 0x03000883, 1), ("Voltaic", 0x03000903, 2), ("Hydr
 def piece_records():
     """(keywords, armo, omods, miscs, cobjs) of the Right Arm prototype."""
     kws = [keyword(PIECE_AP, "ap_Assault_PieceRArm", 2, "Right Arm Style"), keyword(PIECE_MA, "ma_Assault_PieceRArm", 5)]
-    models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, a in [(0, PIECE_STYLES[2][1])] + [(g, a) for _, a, g in PIECE_STYLES])
+    models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, a in [(g, a) for _, a, g in PIECE_STYLES])      # no group 0: with no style installed the piece shows nothing (2026-12-05 experiment: is the Hydraulic arm the piece, or the body?)
     ikw = (OBJECT_TYPE_ARMOR, PIECE_MA)
     armo = record("ARMO", PIECE_ARMO, b"".join([
         text("EDID", "AssaultPieceRightArm"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Right Arm"),
