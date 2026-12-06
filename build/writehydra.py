@@ -80,7 +80,8 @@ def models(tier):
         chest = chest + (("waistarmor", "w01"),)
     extra = EXTRA.get(tier, {})
     arm = lambda nm: (nm,) + (((nm, "w" + extra[nm]),) if nm in extra else ())
-    return ((pre + "Chest", chest), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
+    # v0.9: the chest piece is the front plate alone (back and waist become their own pieces); the full "Chest" model stays for the old frames' addons until they are cleaned out
+    return ((pre + "Front", ("frontarmor",)), (pre + "Chest", chest), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
             (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
 
 
