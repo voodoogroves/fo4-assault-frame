@@ -879,32 +879,32 @@ def naming_record():
 
 
 # Right Arm piece prototype (2026-12-05, build with ASSAULT_PIECE_TEST=1; off by default): the frame is the body and underarmor layer (it stops claiming slots 41 to 45), and a separate armor item
-# takes slot 43. It has its own Armor mod slot with three looks (the Warmonger, Voltaic and Hydraulic right arms). Test it on a bare frame (no Armor option): an option still draws its own
+# takes slot 43. It has its own Armor mod slot with three styles (the Warmonger, Voltaic and Hydraulic right arms). Test it on a bare frame (no Armor option): an option still draws its own
 # 41 to 45 pieces. No recipes: the item and its three loose mods come by console. IDs 0x03000E00 and up.
 PIECE_TEST = os.environ.get("ASSAULT_PIECE_TEST", "0") == "1"
 PIECE_ARMO, PIECE_AP, PIECE_MA = 0x03000E00, 0x03000E01, 0x03000E02
-PIECE_LOOKS = (("Warmonger", 0x03000883, 1), ("Voltaic", 0x03000903, 2), ("Hydraulic", 0x03000853, 3))       # name, right-arm addon, group (the base item shows the Hydraulic arm until modded)
+PIECE_STYLES = (("Warmonger", 0x03000883, 1), ("Voltaic", 0x03000903, 2), ("Hydraulic", 0x03000853, 3))       # name, right-arm addon, group (the base item shows the Hydraulic arm until modded)
 
 
 def piece_records():
     """(keywords, armo, omods, miscs, cobjs) of the Right Arm prototype."""
-    kws = [keyword(PIECE_AP, "ap_Assault_PieceRArm", 2, "Right Arm Look"), keyword(PIECE_MA, "ma_Assault_PieceRArm", 5)]
-    models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, a in [(0, PIECE_LOOKS[2][1])] + [(g, a) for _, a, g in PIECE_LOOKS])
+    kws = [keyword(PIECE_AP, "ap_Assault_PieceRArm", 2, "Right Arm Style"), keyword(PIECE_MA, "ma_Assault_PieceRArm", 5)]
+    models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, a in [(0, PIECE_STYLES[2][1])] + [(g, a) for _, a, g in PIECE_STYLES])
     ikw = (OBJECT_TYPE_ARMOR, PIECE_MA)
     armo = record("ARMO", PIECE_ARMO, b"".join([
         text("EDID", "AssaultPieceRightArm"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Right Arm"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (43 - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("KSIZ", struct.pack("<I", len(ikw))), sub("KWDA", struct.pack("<%dI" % len(ikw), *ikw)),
-        text("DESC", "Prototype: a right arm worn over the Assault Frame. Pick its look at the armor workbench."), models,
+        text("DESC", "Prototype: a right arm worn over the Assault Frame. Pick its style at the armor workbench."), models,
         sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
         sub("DAMA", struct.pack("<II", ENERGY, 20)),
         sub("APPR", struct.pack("<I", PIECE_AP))]))
     omods, miscs, cobjs = [], [], []
-    for i, (name, arma_id, g) in enumerate(PIECE_LOOKS):
+    for i, (name, arma_id, g) in enumerate(PIECE_STYLES):
         omods.append(record("OMOD", 0x03000E10 + i, b"".join([
-            text("EDID", "AssaultPieceRArm_" + name), text("FULL", name), text("DESC", "The %s right arm." % name),
+            text("EDID", "AssaultPieceRArm_" + name), text("FULL", name), text("DESC", "The %s right arm style." % name),
             sub("DATA", omod_data(PIECE_AP, [p_int(7, 0, g)])), sub("MNAM", struct.pack("<I", PIECE_MA)), sub("LNAM", struct.pack("<I", 0x03000E20 + i))])))
-        miscs.append(loose_mod(0x03000E20 + i, "AssaultPieceRArm_" + name, "Right Arm Look: " + name))
+        miscs.append(loose_mod(0x03000E20 + i, "AssaultPieceRArm_" + name, "Right Arm Style: " + name))
         cobjs.append(record("COBJ", 0x03000E30 + i, b"".join([      # a one-steel recipe: the frame's mods all have one, and the workbench may need it to list the item
             text("EDID", "co_AssaultPieceRArm_" + name), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
             sub("CNAM", struct.pack("<I", 0x03000E10 + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
