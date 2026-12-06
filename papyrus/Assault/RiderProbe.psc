@@ -5,7 +5,7 @@ ScriptName Assault:RiderProbe
 ;
 ;   cgf "Assault:RiderProbe.Show"         one popup with your five rider values
 ;   cgf "Assault:RiderProbe.Run" 12       spawns a still feral ghoul (AI off, extra health) in front of you, waits for your first hit, then watches it for 12 seconds
-;                                         and shows one popup: your values, the damage of the hit, the damage over time second by second, which effects were seen, radiation gained
+;                                         and shows one popup: your values, the damage of the hit, the damage over time second by second, how long damage kept arriving, radiation gained
 ;
 ; The dummy cannot show the scale of a damage-over-time effect; this reads the target's health directly. Compare runs with 1, 2, 4 and 6 bleed points to see whether the bleed rungs add up
 ; or only the highest applies. Hit once with the same weapon each time. Values below are ids in Fallout4.esm and DLCRobot.esm (the robot's own rider values).
@@ -39,13 +39,6 @@ Function Run(int aiSeconds = 12) global
 	endif
 	ActorValue hp = Av(0x2D4, "Fallout4.esm")
 	ActorValue rads = Av(0x2E1, "Fallout4.esm")
-	MagicEffect mBleed = Game.GetFormFromFile(0x1A03FD, "Fallout4.esm") as MagicEffect
-	MagicEffect mPoison = Game.GetFormFromFile(0x0856FA, "Fallout4.esm") as MagicEffect
-	MagicEffect mRads = Game.GetFormFromFile(0x0DCDFA, "Fallout4.esm") as MagicEffect
-	MagicEffect mStagger = Game.GetFormFromFile(0x1E81A8, "Fallout4.esm") as MagicEffect
-	MagicEffect mKnock = Game.GetFormFromFile(0x12A1, "DLCRobot.esm") as MagicEffect
-
-	; the feral ghoul list the console notes used in game (player.placeatme 0022B62D); a super mutant id taken from the game files spawned an invisible target
 	Form base = Game.GetFormFromFile(0x22B62D, "Fallout4.esm")
 	ObjectReference r = pl.PlaceAtMe(base, 1, False, False, True)
 	Actor t = r as Actor
@@ -95,41 +88,23 @@ Function Run(int aiSeconds = 12) global
 	string mine = Values()
 	float afterHit = cur
 	float prev = cur
-	bool sawBleed = False
-	bool sawPoison = False
-	bool sawRads = False
-	bool sawStagger = False
-	bool sawKnock = False
 	string windows = ""
 	float peak = 0.0
 	int sec = 0
+	int lastHurt = 0
+	int hurtSeconds = 0
 	while sec < aiSeconds
-		int q = 0
-		while q < 4
-			Utility.Wait(0.25)
-			if t.HasMagicEffect(mBleed)
-				sawBleed = True
-			endif
-			if t.HasMagicEffect(mPoison)
-				sawPoison = True
-			endif
-			if t.HasMagicEffect(mRads)
-				sawRads = True
-			endif
-			if t.HasMagicEffect(mStagger)
-				sawStagger = True
-			endif
-			if t.HasMagicEffect(mKnock)
-				sawKnock = True
-			endif
-			q += 1
-		endwhile
+		Utility.Wait(1.0)
 		cur = t.GetValue(hp)
 		float lost = prev - cur
 		if lost > peak
 			peak = lost
 		endif
 		sec += 1
+		if lost > 0.5
+			lastHurt = sec
+			hurtSeconds += 1
+		endif
 		windows += (lost as int) + " "
 		prev = cur
 	endwhile
@@ -140,7 +115,7 @@ Function Run(int aiSeconds = 12) global
 	report += "Hit: " + ((startHp - afterHit) as int) + " damage (health " + (startHp as int) + " to " + (afterHit as int) + ")\n"
 	report += "Damage in each second after: " + windows + "\n"
 	report += "Total after the hit: " + (total as int) + ", the worst second: " + (peak as int) + "\n"
-	report += "Effects seen: bleed " + sawBleed + ", poison " + sawPoison + ", radiation " + sawRads + ", stagger " + sawStagger + ", knockdown " + sawKnock + "\n"
+	report += "Damage arrived in " + hurtSeconds + " of " + aiSeconds + " seconds; the last was second " + lastHurt + " (a single hit's bleed ends within 3 s, poison within 5 s)\n"
 	report += "Radiation gained by the target: " + (radsGained as int)
 	Debug.Trace("Assault:RiderProbe " + report)
 	Debug.MessageBox(report)
