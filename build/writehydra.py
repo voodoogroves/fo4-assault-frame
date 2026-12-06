@@ -30,7 +30,7 @@ TIERS = {"10": ("AssaultHydra", ("frontarmor", "reararmor", "waistarmor")), "09"
 
 # The Wasteland plate tiers (the rough frames): "wNN" keys, parts `assaultronwasteland<slot>armor_NN.nif`. A slot a tier lacks is left out.
 WASTE_ROOT = "meshes/actors/dlc01/robot/parts/assaultron/"
-for _t in ("10", "09", "05", "01"):
+for _t in ("10", "09", "06", "05", "04", "02", "01"):
     TIERS["w" + _t] = ("AssaultRough" + _t, ("frontarmor", "reararmor"))
 TIERS["w01"] = ("AssaultRough01", ("frontarmor", "reararmor", "waistarmor"))      # only Primal (Wasteland 01) has a waist plate ("Mid Primal Plate"); owner 2026-12-04: add it
 
@@ -64,7 +64,8 @@ def part_path(nm, tier):
 EXTRA = {"kfury": {"armleftarmor": "02", "armrightarmor": "02"}}
 # The forearm piece per frame (owner, 2026-12-03: "put some of the options on different models, I can look at the various ones and say which looks best"):
 # ("plate", scale): the Raider arm piece (tier 02) shrunk onto the forearm; ("metal", "lite" | "mid" | "heavy"): the vanilla metal armor's forearm (no elbow piece).
-CUFF_BY_KIT = {"w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kgorgon": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
+CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
+                "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kgorgon": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
                "w01": ("metal", "lite"), "kdevil": ("metal", "lite"), "kraider": ("metal", "lite")}                                  # the lower-end frames
 GLOW = True                 # Voltaic's electric glow: the part's animated effect shape, copied with its shader and UV-scroll controllers
 CUFF_MODE = "plate"                 # "plate": the Raider arm piece (tier 02) shrunk onto the right forearm; "ring": the generated band (makecuff.py), too smooth and plain (owner, 2026-12-03)
@@ -73,7 +74,17 @@ PLATE_SCALE = 0.6                   # fixed (None: sized so its inner surface si
 EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder joint (owner, 2026-12-03: "a shade", about 15%, so it clears the 09 arm's spikes)
 
 
+# v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
+WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}}
+
+
 def models(tier):
+    out = all_models(tier)
+    want = WANTED.get(tier)
+    return tuple(m for m in out if m[0][len(TIERS[tier][0]):] in want) if want else out
+
+
+def all_models(tier):
     pre, chest = TIERS[tier]
     # every rough frame (a Wasteland tier or a kit) carries Primal's waist plate: it is the only Wasteland waist piece the robot workbench has (owner, 2026-12-04)
     if (tier.startswith("w") or tier in KITS) and tier != "w01" and "waistarmor" not in chest:

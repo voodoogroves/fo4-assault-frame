@@ -311,7 +311,7 @@ def rough_records():
 
 # First-person arm models (2026-12-05): vanilla arm addons name them in MOD4 (male) and MOD5 (female); ours had neither, so the game never used our trimmed `_1st` files (Warmonger's shoulder
 # plates swung across the camera even with its `_1st` files emptied). The models make1st.py writes are listed here.
-FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm", "AssaultHydraArm", "AssaultActuatedArm", "AssaultRough01Arm", "AssaultPlateArm") for side in ("Left", "Right")}
+FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm", "AssaultHydraArm", "AssaultActuatedArm", "AssaultRough01Arm", "AssaultPlateArm", "AssaultRough02Arm", "AssaultRough04Arm", "AssaultRough05Arm", "AssaultRough06Arm") for side in ("Left", "Right")}
 
 
 def frame_records(armo_id, arma_id, pieces, tag, name, desc, stats, systems):
@@ -891,18 +891,43 @@ def naming_record():
 # 41 to 45 pieces. No recipes: the item and its three loose mods come by console. IDs 0x03000E00 and up.
 # One block of ids per piece, 0x40 apart from 0x03000E00: ARMO +0, attach point +1, mod keyword +2, style OMODs +0x10, loose mods +0x20, recipes +0x30 (up to 16 styles). The right arm keeps the prototype's ids.
 # side -> (slot, block index, name, edid stem, {style: (addon id, group)}). The base item shows nothing until a style is installed (group 0 is always drawn, so it is left out).
-# The models every piece offers, one row per whole kit (owner, 2026-12-05: "the full sets first, the outliers after"): name, the kit's addon id for the chest, then the left arm, right arm, left leg
-# and right leg follow in order (each frame's addons were written chest, arm left, arm right, leg left, leg right), and the front-only model the chest piece wears. Group number = position + 1.
-KITS = (("Factory Plates", PLATE_ARMA, "AssaultPlateFront"), ("Actuated", 0x03000871, "AssaultActuatedFront"), ("Voltaic", 0x03000901, "AssaultVoltaicFront"),
-        ("Hydraulic", 0x03000851, "AssaultHydraFront"), ("Primal", 0x030008A1, "AssaultRough01Front"), ("Merciless", 0x03000891, "AssaultRough09Front"),
-        ("Warmonger", 0x03000881, "AssaultRough10Front"))
-ARM_STYLES = tuple(k[0] for k in KITS)
-FRONT_ADDON_BASE = 0x03000F80          # the chest piece's own addons (slot 41, the front plate alone), one per kit
-FRONT_MODELS = tuple((k[0], k[2]) for k in KITS)
-_OFFSET = {("Arm", "Left"): 1, ("Arm", "Right"): 2, ("Leg", "Left"): 3, ("Leg", "Right"): 4}
-PIECE_ADDONS = {("Chest", ""): {name: FRONT_ADDON_BASE + i for i, (name, _) in enumerate(FRONT_MODELS)}}
+# The models every piece offers (owner, 2026-12-05): named as the robot workbench names them, minus the side and piece ("Front Wicked Spiked Plate" is "Wicked Spiked Plate" on the chest piece);
+# the exception is the Fury arm, the owner's one kept mix (the Merciless arm with the Grim shoulder cap). One row per kit, in the workbench's order: key, model-file prefix, the chest addon id of
+# the old frame whose limb addons are reused (None: new addons are written for it), the workbench names for (front, arm, leg) (None: the kit has no such part in our set), and the writehydra tier key.
+# The other limb addons of a reused frame follow the chest in order (arm left, arm right, leg left, leg right).
+KITS = (("plates", "AssaultPlate", PLATE_ARMA, ("Factory Armor", "Factory Armor", "Factory Armor")),
+        ("c01", "AssaultActuated", 0x03000871, ("Actuated Frame", "Actuated Frame", "Actuated Frame")),
+        ("c09", "AssaultVoltaic", 0x03000901, ("Voltaic Frame", "Voltaic Frame", "Voltaic Frame")),
+        ("c10", "AssaultHydra", 0x03000851, ("Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame")),
+        ("w01", "AssaultRough01", 0x030008A1, ("Primal Plate", "Primal Plate", "Primal Plate")),
+        ("w02", "AssaultRough02", None, (None, "Grim Plate", "Grim Plate")),
+        ("w04", "AssaultRough04", None, ("Wicked Spiked Plate", "Wicked Noxious Plate", None)),
+        ("w05", "AssaultRough05", None, ("Sinister Plate", "Sinister Plate", "Sinister Plate")),
+        ("w06", "AssaultRough06", None, (None, "Savage Plate", "Savage Plate")),
+        ("w09", "AssaultRough09", 0x03000891, ("Merciless Serrated Plate", "Merciless Toxic Plate", "Merciless Serrated Plate")),
+        ("fury", "AssaultFury", 0x030008E1, (None, "Fury Plate", None)),
+        ("w10", "AssaultRough10", 0x03000881, ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate")))
+NEW_ADDON_BASE = 0x03000F80          # addons written for the chest piece and for kits with no old frame (slot by piece): front plates first, then the others in order
+_PART = {"Chest": 0, "Arm": 1, "Leg": 2}
+_OFFSET = {("Chest", ""): 0, ("Arm", "Left"): 1, ("Arm", "Right"): 2, ("Leg", "Left"): 3, ("Leg", "Right"): 4}
+_SUFFIX = {("Chest", ""): "Front", ("Arm", "Left"): "ArmLeft", ("Arm", "Right"): "ArmRight", ("Leg", "Left"): "LegLeft", ("Leg", "Right"): "LegRight"}
+ADDON_PLAN = []              # (addon id, slot, model file stem, writes its own record): the new addons front_addon_records() writes
+PIECE_ADDONS = {key: {} for key in _OFFSET}
+_n = 0
 for _key, _off in _OFFSET.items():
-    PIECE_ADDONS[_key] = {name: first + _off for name, first, _ in KITS}
+    for _kit, _prefix, _first, _names in KITS:
+        _name = _names[_PART[_key[0]]]
+        if _name is None:
+            continue
+        if _first is not None and _key[0] != "Chest":
+            PIECE_ADDONS[_key][_name] = _first + _off
+        else:
+            _id = NEW_ADDON_BASE + _n
+            _n += 1
+            PIECE_ADDONS[_key][_name] = _id
+            ADDON_PLAN.append((_id, {"Chest": 41, "Arm": 42 if _key[1] == "Left" else 43, "Leg": 44 if _key[1] == "Left" else 45}[_key[0]], _prefix + _SUFFIX[_key]))
+if NEW_ADDON_BASE + _n > 0x03000FFF:
+    raise SystemExit("FAIL: more new addons than the light plugin's ids hold")
 # (limb, side) -> (body slot, block index)
 ARM_PIECES = {("Chest", ""): (41, 4), ("Arm", "Right"): (43, 0), ("Arm", "Left"): (42, 1), ("Leg", "Right"): (45, 2), ("Leg", "Left"): (44, 3)}
 PIECE_BLOCK = 0x03000E00
@@ -930,15 +955,16 @@ def check_first_person(armas, wanted):
 
 
 def front_addon_records():
-    """The chest piece's addons: one per model, body slot 41, each naming a front-plate-only model (writehydra.models)."""
+    """The addons written for the pieces: the chest piece's front plates and the limb models of kits with no old frame (ADDON_PLAN); an arm names its first-person model."""
     out = []
-    for i, (name, model) in enumerate(FRONT_MODELS):
+    for i, (addon, slot, model) in enumerate(ADDON_PLAN):
         path = "Assault\\Armor\\%s.nif" % model
-        out.append(record("ARMA", FRONT_ADDON_BASE + i, b"".join([
-            text("EDID", "AssaultFront" + name), sub("BOD2", struct.pack("<I", 1 << (41 - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
+        out.append(record("ARMA", addon, b"".join([
+            text("EDID", "Assault" + model + "Addon"), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
             sub("DNAM", bytes.fromhex("000000000200001700000000")),
-            text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES),
-            b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)])))
+            text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES)]
+            + ([text("MOD4", path[:-4] + "_1st.nif"), sub("MO4T", NO_HASHES), text("MOD5", path[:-4] + "_1st.nif"), sub("MO5T", NO_HASHES)] if model in FIRST_PERSON else [])
+            + [b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)])))
     return out
 
 
@@ -951,7 +977,7 @@ def piece_records(limb, side):
     armo_id, ap, ma = base, base + 1, base + 2
     assert ma == PIECE_MA[(limb, side)]
     kws = [keyword(ap, "ap_Assault_Piece" + short, 2, "%s Model" % label), keyword(ma, "ma_Assault_Piece" + short, 5)]
-    styles = [(name, PIECE_ADDONS[(limb, side)][name], i + 1) for i, name in enumerate(ARM_STYLES)]
+    styles = [(name, a, i + 1) for i, (name, a) in enumerate(PIECE_ADDONS[(limb, side)].items())]
     models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for _, a, g in styles)
     ikw = (OBJECT_TYPE_ARMOR, ma)
     armo = record("ARMO", armo_id, b"".join([
