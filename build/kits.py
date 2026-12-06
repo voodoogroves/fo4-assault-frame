@@ -6,46 +6,50 @@ and ids are derived from it, so append new kits at the end and never reorder** (
 
 This module has no dependencies, so any script can import it."""
 
-# the pieces, in id order: (limb, side), body slot, model-file suffix, label, part (the index into a kit's names)
+# the pieces, in id order: (limb, side), body slot, model-file suffix, label (for slot and mod names), the item's own name (owner, 2026-12-06: limb first, side in brackets, so a pair sorts together), part (the index into a kit's names)
 PIECES = (
-    (("Chest", ""), 41, "Front", "Chest", 0),
-    (("Arm", "Left"), 42, "ArmLeft", "Left Arm", 1),
-    (("Arm", "Right"), 43, "ArmRight", "Right Arm", 1),
-    (("Leg", "Left"), 44, "LegLeft", "Left Leg", 2),
-    (("Leg", "Right"), 45, "LegRight", "Right Leg", 2),
-    (("Back", ""), 56, "Back", "Back", 3),
-    (("Waist", ""), 57, "Waist", "Waist", 4),
+    (("Chest", ""), 41, "Front", "Chest", "Chest", 0),
+    (("Arm", "Left"), 42, "ArmLeft", "Left Arm", "Arm (left)", 1),
+    (("Arm", "Right"), 43, "ArmRight", "Right Arm", "Arm (right)", 1),
+    (("Leg", "Left"), 44, "LegLeft", "Left Leg", "Leg (left)", 2),
+    (("Leg", "Right"), 45, "LegRight", "Right Leg", "Leg (right)", 2),
+    (("Back", ""), 56, "Back", "Back", "Back", 3),
+    (("Waist", ""), 57, "Waist", "Waist", "Waist", 4),
 )
 
-# key (the writehydra tier, or "plates" for the factory plates made by writebody.py), model-file prefix, and the workbench name for (front, arm, leg, back, waist): None = the kit has no such part in our set.
+# key (the writehydra tier, or "plates" for the factory plates made by writebody.py), model-file prefix, and the model's name for (front, arm, leg, back, waist): None = the kit has no such part in our set.
+# **The name is the robot workbench's, minus the side, the piece and the filler words (Armor, Plate, Frame)** (owner, 2026-12-06): it becomes the prefix of the item's name ("Voltaic Arm (left)"), and the
+# variant word the workbench gives a part stays (Spiked, Noxious, Serrated, Toxic). The Warmonger storage waist is the workbench's second "Mid Factory Storage Armor", whose plate is Primal's waist: named for its geometry.
 # Light up to Sinister (05), heavy from Savage (06) up: the right-arm metal forearm (writehydra.CUFF_BY_KIT). "fury" is the owner's one kept mix: the Merciless arm with the Grim shoulder cap, and the Barbaric back pulled in.
 KITS = (
-    ("plates", "AssaultPlate", ("Factory Armor", "Factory Armor", "Factory Armor", "Factory Armor", None)),
-    ("c01", "AssaultActuated", ("Actuated Frame", "Actuated Frame", "Actuated Frame", "Actuated Frame", None)),
-    ("c09", "AssaultVoltaic", ("Voltaic Frame", "Voltaic Frame", "Voltaic Frame", "Voltaic Frame", None)),
-    ("c10", "AssaultHydra", ("Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame", "Hydraulic Frame")),
-    ("w01", "AssaultRough01", ("Primal Plate", "Primal Plate", "Primal Plate", "Primal Plate", "Primal Plate")),
-    ("w02", "AssaultRough02", (None, "Grim Plate", "Grim Plate", None, None)),
-    ("w03", "AssaultRough03", ("Cruel Spiked Plate", "Cruel Spiked Plate", None, "Cruel Spiked Plate", None)),
-    ("w04", "AssaultRough04", ("Wicked Spiked Plate", "Wicked Noxious Plate", None, "Wicked Noxious Plate", None)),
-    ("w05", "AssaultRough05", ("Sinister Plate", "Sinister Plate", "Sinister Plate", "Sinister Plate", None)),
-    ("w06", "AssaultRough06", (None, "Savage Plate", "Savage Plate", "Savage Plate", None)),
-    ("w07", "AssaultRough07", (None, "Brutal Plate", None, "Brutal Spiked Plate", None)),
-    ("w08", "AssaultRough08", ("Barbaric Toxic Plate", "Barbaric Spiked Plate", None, "Barbaric Serrated Plate", None)),
-    ("w09", "AssaultRough09", ("Merciless Serrated Plate", "Merciless Toxic Plate", "Merciless Serrated Plate", "Merciless Toxic Plate", None)),
-    ("fury", "AssaultFury", (None, "Fury Plate", None, "Fury Plate", None)),
-    ("w10", "AssaultRough10", ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Toxic Plate", None)),
-    # the storage parts: "Front/Rear/Mid Factory Storage Armor", then the Warmonger ones; the Warmonger waist is the workbench's second "Mid Factory Storage Armor" (the Wasteland model; the suffix tells them apart)
-    ("sf", "AssaultStoreFactory", ("Factory Storage Armor", None, None, "Factory Storage Armor", "Factory Storage Armor")),
-    ("sw", "AssaultStoreWarmonger", ("Warmonger Serrated Storage Plate", None, None, "Warmonger Storage Plate", "Factory Storage Armor (Wasteland)")),
+    ("plates", "AssaultPlate", ("Factory", "Factory", "Factory", "Factory", None)),
+    ("c01", "AssaultActuated", ("Actuated", "Actuated", "Actuated", "Actuated", None)),
+    ("c09", "AssaultVoltaic", ("Voltaic", "Voltaic", "Voltaic", "Voltaic", None)),
+    ("c10", "AssaultHydra", ("Hydraulic", "Hydraulic", "Hydraulic", "Hydraulic", "Hydraulic")),
+    ("w01", "AssaultRough01", ("Primal", "Primal", "Primal", "Primal", "Primal")),
+    ("w02", "AssaultRough02", (None, "Grim", "Grim", None, None)),
+    ("w03", "AssaultRough03", ("Cruel Spiked", "Cruel Spiked", None, "Cruel Spiked", None)),
+    ("w04", "AssaultRough04", ("Wicked Spiked", "Wicked Noxious", None, "Wicked Noxious", None)),
+    ("w05", "AssaultRough05", ("Sinister", "Sinister", "Sinister", "Sinister", None)),
+    ("w06", "AssaultRough06", (None, "Savage", "Savage", "Savage", None)),
+    ("w07", "AssaultRough07", (None, "Brutal", None, "Brutal Spiked", None)),
+    ("w08", "AssaultRough08", ("Barbaric Toxic", "Barbaric Spiked", None, "Barbaric Serrated", None)),
+    ("w09", "AssaultRough09", ("Merciless Serrated", "Merciless Toxic", "Merciless Serrated", "Merciless Toxic", None)),
+    ("fury", "AssaultFury", (None, "Fury", None, "Fury", None)),
+    ("w10", "AssaultRough10", ("Warmonger Serrated", "Warmonger Serrated", "Warmonger Serrated", "Warmonger Toxic", None)),
+    ("sf", "AssaultStoreFactory", ("Factory Storage", None, None, "Factory Storage", "Factory Storage")),
+    ("sw", "AssaultStoreWarmonger", ("Warmonger Serrated Storage", None, None, "Warmonger Storage", "Primal Storage")),
 )
+# a crafted piece starts with the factory model installed (owner, 2026-12-06); the waist has no factory plate, so it starts with the factory storage waist
+DEFAULT_KIT = {"Waist": "sf"}
+DEFAULT_KEY = "plates"
 MAX_KITS = 24
 
 
 def models():
     """Every (piece index, kit index, limb, side, slot, label, workbench name, model file stem)."""
     out = []
-    for p, ((limb, side), slot, suffix, label, part) in enumerate(PIECES):
+    for p, ((limb, side), slot, suffix, label, name, part) in enumerate(PIECES):
         for k, (key, prefix, names) in enumerate(KITS):
             if names[part] is not None:
                 out.append((p, k, limb, side, slot, label, names[part], prefix + suffix))
@@ -55,6 +59,22 @@ def models():
 def arm_models():
     """The model-file stems of every arm model: each needs a trimmed first-person file `<stem>_1st.nif` (owner, 2026-12-05)."""
     return [m[7] for m in models() if m[2] == "Arm"]
+
+
+def default_kit(limb):
+    """The kit index a crafted piece of this limb starts with."""
+    key = DEFAULT_KIT.get(limb, DEFAULT_KEY)
+    return next(k for k, row in enumerate(KITS) if row[0] == key)
+
+
+def prefixes():
+    """The distinct model names in a stable order (first appearance across the kits, then the parts): each is a naming-rule prefix with a marker keyword."""
+    out = []
+    for key, prefix, names in KITS:
+        for n in names:
+            if n is not None and n not in out:
+                out.append(n)
+    return out
 
 
 if len(KITS) > MAX_KITS:

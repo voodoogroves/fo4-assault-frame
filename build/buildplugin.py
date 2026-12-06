@@ -22,7 +22,8 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x03000800 a
   0xA00..0xAFF  lining mods,  0xB00..0xBFF their loose mods,  0xC00..0xCFF their recipes (52 of 256 each)
   0xD00..0xF2F  pieces: 0x50 per piece (piece p at 0xD00 + 0x50 * p): +0 ARMO, +1 model attach point, +2 model mod keyword, +3 piece recipe,
                 +0x08 + k model mod (OMOD), +0x20 + k its loose mod (MISC), +0x38 + k its recipe (COBJ)
-  0xF30..0xFFF  free
+  0xF30..0xF6F  naming-rule marker keywords (one per distinct model name, 64 of them),  0xF70  the naming rule (INNR)
+  0xF71..0xFFF  free
 """
 import os
 import struct
@@ -85,6 +86,9 @@ ADDON_BASE, PIECE_BASE = OWN + 0x900, OWN + 0xD00
 OMOD_LINING, MISC_LINING, COBJ_LINING = OWN + 0xA00, OWN + 0xB00, OWN + 0xC00
 ADDON_BLOCK, PIECE_BLOCK = 0x20, 0x50
 LINING_MAX = 0x100
+NAMING_MARKER_BASE, NAMING_ID = OWN + 0xF30, OWN + 0xF70
+INNR_ARMOR = 0x1D                                        # UNAM: the naming rules are for armor (value read from vanilla dn_Clothes, dn_CommonArmor and dn_PowerArmor)
+BASE_RULE_INDEX = 0x2710                                 # YNAM of the rule for the item's own name, as in vanilla
 
 # the lining slots: (slot name, edid part, attach point, which vanilla metal armor linings fit it, the piece that hosts it)
 LINING_SLOTS = (("Chest", "Chest", AP_CHEST, ("Torso_",), ("Chest", "")),
@@ -131,6 +135,10 @@ def omod_data(attach, props):
 
 def p_int(index, func, value):
     return struct.pack("<III", 0, func, index) + struct.pack("<II", value, 0) + bytes(4)
+
+
+def p_form(index, formid):
+    return struct.pack("<III", 4, 2, index) + struct.pack("<II", formid, 0x1B8) + bytes(4)
 
 
 def loose_mod(formid, edid_, name):
@@ -221,6 +229,32 @@ def base_recipe():
         sub("FNAM", struct.pack("<I", RECIPE_UTILITY)), sub("INTV", struct.pack("<HH", 1, 0))]))
 
 
+# ---- naming (owner, 2026-12-06): the installed model's name goes in front of the piece's own name ("Voltaic Arm (left)") ----
+def marker_id(name):
+    i = kits.prefixes().index(name)
+    if i >= 64:
+        raise SystemExit("FAIL: more distinct model names than marker keywords (64)")
+    return NAMING_MARKER_BASE + i
+
+
+def naming_records():
+    """(keywords, innr): one marker keyword per distinct model name (a model mod adds its own), and one naming rule for every piece: the marker's name as a prefix, as vanilla's dn_Clothes is laid out
+    (ten rulesets, the first holding the keyword rules and the third the plain name rule '*'). Prefix only: the game cannot put a word after the name. The plugin is not localized, so the words are text."""
+    names = kits.prefixes()
+    keywords = [keyword(marker_id(n), "Assault_Model_" + n.replace(" ", ""), 0) for n in names]
+    rules = [sub("WNAM", n.encode("cp1252") + b"\0") + sub("KSIZ", struct.pack("<I", 1)) + sub("KWDA", struct.pack("<I", marker_id(n))) + sub("YNAM", struct.pack("<H", BASE_RULE_INDEX)) for n in names]
+    vnam = lambda n: sub("VNAM", struct.pack("<I", n))
+    innr = record("INNR", NAMING_ID, b"".join([text("EDID", "AssaultPieceNaming"), sub("UNAM", struct.pack("<I", INNR_ARMOR)), vnam(len(names))] + rules
+                                              + [vnam(0), vnam(1), sub("WNAM", b"*\0"), sub("YNAM", struct.pack("<H", BASE_RULE_INDEX))] + [vnam(0)] * 7))
+    return keywords, innr
+
+
+def default_template(omod, name):
+    """The default object template (as the 0.8 Hydraulic frame had it, played in game): a crafted piece comes with this model mod already installed."""
+    return (sub("OBTE", struct.pack("<I", 1)) + sub("OBTF", b"") + text("FULL", name)
+            + sub("OBTS", struct.pack("<II", 1, 0) + bytes(4) + bytes.fromhex("ffff01000000") + struct.pack("<IBBB", omod, 0, 0, 1)) + sub("STOP", b""))
+
+
 # ---- the pieces ----
 def piece_records():
     """Every piece: (keywords, armos, armas, omods, miscs, cobjs). One ARMO per piece; one addon, model mod, loose mod and recipe per model."""
@@ -229,11 +263,11 @@ def piece_records():
     for p, k, limb, side, slot, label, name, model in kits.models():
         by_piece.setdefault(p, []).append((k, name, model))
     lining_ap = {host: ap for _, _, ap, _, host in LINING_SLOTS}
-    for p, (key, slot, suffix, label, part) in enumerate(kits.PIECES):
+    for p, (key, slot, suffix, label, piece_name, part) in enumerate(kits.PIECES):
         limb, side = key
         armo_id, ap, ma, recipe = piece_ids(p)
         short = side[:1] + limb
-        kw += [keyword(ap, "ap_Assault_Piece" + short, 2, label + " Model"), keyword(ma, "ma_Assault_Piece" + short, 5)]
+        kw += [keyword(ap, "ap_Assault_Piece" + short, 2, "Armor Model"), keyword(ma, "ma_Assault_Piece" + short, 5)]
         models = by_piece[p]
         entries, items = b"", []
         for k, name, model in models:
@@ -243,14 +277,16 @@ def piece_records():
         ikw = (OBJECT_TYPE_ARMOR, ma)
         aps = [ap] + ([lining_ap[key]] if key in lining_ap else [])
         armos.append(record("ARMO", armo_id, b"".join([
-            text("EDID", "AssaultPiece" + (side + limb if side else limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault " + label),
+            text("EDID", "AssaultPiece" + (side + limb if side else limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", piece_name),
             text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
             sub("KSIZ", struct.pack("<I", len(ikw))), sub("KWDA", struct.pack("<%dI" % len(ikw), *ikw)),
-            text("DESC", "A %s worn over the Assault Frame. Pick its model at the armor workbench." % label.lower()),
+            text("DESC", "A %s worn over the Assault Frame. Pick its armor model at the armor workbench." % label.lower()),
+            sub("INRD", struct.pack("<I", NAMING_ID)),          # as vanilla orders it: right after the description
             entries,                 # no group 0: it is always drawn, so with no model installed the piece shows nothing
             sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
             sub("DAMA", struct.pack("<II", ENERGY, 20)),
-            sub("APPR", struct.pack("<%dI" % len(aps), *aps))])))
+            sub("APPR", struct.pack("<%dI" % len(aps), *aps)),
+            default_template(armo_id + 0x08 + kits.default_kit(limb), next(n for k2, n, m2 in models if k2 == kits.default_kit(limb)))])))
         cobjs.append(record("COBJ", recipe, b"".join([
             text("EDID", "co_AssaultPiece" + short), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
             text("DESC", "Build an Assaultron %s piece." % label.lower()),
@@ -259,9 +295,9 @@ def piece_records():
         base = armo_id
         for k, name, model in models:
             omods.append(record("OMOD", base + 0x08 + k, b"".join([
-                text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", "The %s %s model." % (name, label.lower())),
-                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1)])), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
-            miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s Model: %s" % (label, name)))
+                text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", "The %s armor model of the %s." % (name, label.lower())),
+                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))])), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
+            miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s (%s Armor Model)" % (name, label)))
             cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe
                 text("EDID", "co_AssaultPiece%s_%s" % (short, model)), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
                 sub("CNAM", struct.pack("<I", base + 0x08 + k)), sub("INTV", struct.pack("<HH", 1, 0))])))
@@ -352,7 +388,8 @@ def build():
     p_kws, p_armos, p_armas, p_omods, p_miscs, p_cobjs = piece_records()
     l_kws, l_omods, l_miscs, l_cobjs = lining_records()
     pa_kws, pa_omods, pa_cobjs = paint_records()
-    groups = [("KYWD", pa_kws + l_kws + p_kws), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
+    n_kws, n_innr = naming_records()
+    groups = [("KYWD", pa_kws + l_kws + p_kws + n_kws), ("INNR", [n_innr]), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
               ("OMOD", pa_omods + l_omods + p_omods), ("MISC", l_miscs + p_miscs), ("COBJ", [base_recipe()] + pa_cobjs + l_cobjs + p_cobjs)]
     # one id, one record: a collision would silently overwrite a record in game
     seen = {}
