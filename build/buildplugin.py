@@ -310,7 +310,7 @@ def rough_records():
 
 # First-person arm models (2026-12-05): vanilla arm addons name them in MOD4 (male) and MOD5 (female); ours had neither, so the game never used our trimmed `_1st` files (Warmonger's shoulder
 # plates swung across the camera even with its `_1st` files emptied). The models make1st.py writes are listed here.
-FIRST_PERSON = {kit + side for kit in ("AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm") for side in ("Left", "Right")}
+FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm") for side in ("Left", "Right")}
 
 
 def frame_records(armo_id, arma_id, pieces, tag, name, desc, stats, systems):
