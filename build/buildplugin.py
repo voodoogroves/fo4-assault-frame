@@ -308,6 +308,11 @@ def rough_records():
     return armas, armos
 
 
+# First-person arm models (2026-12-05): vanilla arm addons name them in MOD4 (male) and MOD5 (female); ours had neither, so the game never used our trimmed `_1st` files (Warmonger's shoulder
+# plates swung across the camera even with its `_1st` files emptied). The models make1st.py writes are listed here.
+FIRST_PERSON = {kit + side for kit in ("AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm") for side in ("Left", "Right")}
+
+
 def frame_records(armo_id, arma_id, pieces, tag, name, desc, stats, systems):
     """A frame on the robot body: one ARMA per piece model, the body's own addon last, and the bound ARMO."""
     armas = []
@@ -316,8 +321,9 @@ def frame_records(armo_id, arma_id, pieces, tag, name, desc, stats, systems):
         armas.append(record("ARMA", arma_id + i, b"".join([
             text("EDID", "Assault%sAddon%d" % (tag, i)), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
             sub("DNAM", bytes.fromhex("000000000200001700000000")),
-            text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES),
-            b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)])))
+            text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES)]
+            + ([text("MOD4", path[:-4] + "_1st.nif"), sub("MO4T", NO_HASHES), text("MOD5", path[:-4] + "_1st.nif"), sub("MO5T", NO_HASHES)] if model in FIRST_PERSON else [])
+            + [b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)])))
     body_arma, armo = chassis_records(arma_id + len(pieces), armo_id, "AssaultChassis", "Assault%sFrame" % tag, name, desc, 0, False, stats,
                                       [arma_id + i for i in range(len(pieces))], [sl for sl, _ in pieces], None, systems)
     armas.append(body_arma)             # this frame's own body addon, the same robot body model
