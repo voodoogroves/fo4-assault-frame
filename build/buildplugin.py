@@ -887,7 +887,7 @@ PIECE_LOOKS = (("Warmonger", 0x03000883, 1), ("Voltaic", 0x03000903, 2), ("Hydra
 
 
 def piece_records():
-    """(keywords, armo, omods, miscs) of the Right Arm prototype."""
+    """(keywords, armo, omods, miscs, cobjs) of the Right Arm prototype."""
     kws = [keyword(PIECE_AP, "ap_Assault_PieceRArm", 2, "Right Arm Look"), keyword(PIECE_MA, "ma_Assault_PieceRArm", 5)]
     models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for g, a in [(0, PIECE_LOOKS[2][1])] + [(g, a) for _, a, g in PIECE_LOOKS])
     ikw = (OBJECT_TYPE_ARMOR, PIECE_MA)
@@ -899,13 +899,16 @@ def piece_records():
         sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
         sub("DAMA", struct.pack("<II", ENERGY, 20)),
         sub("APPR", struct.pack("<I", PIECE_AP))]))
-    omods, miscs = [], []
+    omods, miscs, cobjs = [], [], []
     for i, (name, arma_id, g) in enumerate(PIECE_LOOKS):
         omods.append(record("OMOD", 0x03000E10 + i, b"".join([
             text("EDID", "AssaultPieceRArm_" + name), text("FULL", name), text("DESC", "The %s right arm." % name),
             sub("DATA", omod_data(PIECE_AP, [p_int(7, 0, g)])), sub("MNAM", struct.pack("<I", PIECE_MA)), sub("LNAM", struct.pack("<I", 0x03000E20 + i))])))
         miscs.append(loose_mod(0x03000E20 + i, "AssaultPieceRArm_" + name, "Right Arm Look: " + name))
-    return kws, armo, omods, miscs
+        cobjs.append(record("COBJ", 0x03000E30 + i, b"".join([      # a one-steel recipe: the frame's mods all have one, and the workbench may need it to list the item
+            text("EDID", "co_AssaultPieceRArm_" + name), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
+            sub("CNAM", struct.pack("<I", 0x03000E10 + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
+    return kws, armo, omods, miscs, cobjs
 
 
 def modular_records():
@@ -1042,8 +1045,8 @@ def build():
     m_kws, m_armo, m_omods, m_cobjs, m_miscs = modular_records()
     armos.append(m_armo)
     if PIECE_TEST:
-        pc_kws, pc_armo, pc_omods, pc_miscs = piece_records()
-        m_kws, m_omods, m_miscs = m_kws + pc_kws, m_omods + pc_omods, m_miscs + pc_miscs
+        pc_kws, pc_armo, pc_omods, pc_miscs, pc_cobjs = piece_records()
+        m_kws, m_omods, m_miscs, m_cobjs = m_kws + pc_kws, m_omods + pc_omods, m_miscs + pc_miscs, m_cobjs + pc_cobjs
         armos.append(pc_armo)
     groups = [("KYWD", [keyword_ap()] + p_kws + m_kws), ("MGEF", [mgef_jump()] + o_mgefs),
               ("ENCH", [ench(ENCH_JUMP, "AssaultHydraulicJump", "Hydraulic Jump Assist", MGEF_JUMP, JUMP_MAGNITUDE),
