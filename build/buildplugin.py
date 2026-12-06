@@ -857,7 +857,8 @@ def modular_records():
     for slot in (41, 42, 43, 44, 45):
         mask |= 1 << (slot - 30)
     kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_FRAME)
-    aps = (AP_PAINT, AP_ARMOR) + tuple(ap for _, _, ap, _ in LINING_SLOTS)
+    # slot order test (2026-12-05): the workbench listed the slots in the reverse of this list (linings, Armor, Paint), so it is written reversed to show Armor, Paint, then the linings
+    aps = tuple(ap for _, _, ap, _ in reversed(LINING_SLOTS)) + (AP_PAINT, AP_ARMOR)
     armo = record("ARMO", MODF_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Frame"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", mask)), sub("RNAM", struct.pack("<I", HUMAN)),
