@@ -17,7 +17,7 @@ Working name **FO4-Assault**. Repo: `~/Repos/fo4-assault-frame` (everything live
 - **Frame name:** a naming rule (`AssaultFrameNaming`, `03000D70`) puts the Armor option in front: "Fury Assault Frame". Prefix only; a suffix is not possible.
 - **Slot order** in the workbench list (linings, Armor, Paint) is odd; reversing the slot list scrambled it, so it is back to the original. The game's rule for the order is unknown.
 - **Logger** now tallies fire and crippled legs (kneecap); stagger is not tracked; a crippled leg from a pistol can read as a false kneecap.
-- New ids: any-weapon fire `D30`, poison `D38` (unused), bleed + poison + fire `D50`, bleed + kneecap `D58`, fire + stagger `D60`... **`D68`** (the logger keeps `D60` / `D61`); perk = chain id + 1.
+- New ids: any-weapon fire `D30`, poison `D38` (unused), bleed + poison + fire `D50`, bleed + kneecap `D58`, fire + stagger **`D68`** (the logger keeps `D60` / `D61`); perk = chain id + 1.
 - **Open:** Warmonger's stagger by weapon type (axe against an automatic); Warmonger's offense is the thinnest of the tier 3 rough frames; Hydraulic / Voltaic weights unplayed at 40 / 32; Nukatron; release prep.
 
 ## What it is: ONE frame, everything is a mod
