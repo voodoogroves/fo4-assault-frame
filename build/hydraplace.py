@@ -55,10 +55,27 @@ def node_world(nf, name):
     return o, m
 
 
-def skin_bones(nf):
-    """Each skin bone's skin-to-bone transform from the model's skin data: bone-local = s * R * skin + T (R rows)."""
+def skin_blocks(nf):
+    """The skin instance block of each shape, in the order nf.shapes() yields them (a shape without vertex data is skipped, as there)."""
+    out = []
+    for i, (kind, _, _) in enumerate(nf.blocks):
+        if kind not in n.SHAPES:
+            continue
+        nf.av_object(i)
+        nf._u("4f")
+        skin = nf._u("i")
+        nf._u("i"), nf._u("i"), nf._u("Q"), nf._u("I"), nf._u("H")
+        if not nf._u("I"):
+            continue
+        out.append(skin)
+    return out
+
+
+def skin_bones(nf, nth=None):
+    """Each skin bone's skin-to-bone transform from the model's skin data: bone-local = s * R * skin + T (R rows). `nth`: that shape's own skin instance
+    (a model with several shapes has one each, and they can differ: the storage parts' pouches); None: the first one."""
     kinds = [k for k, _, _ in nf.blocks]
-    o = nf.blocks[kinds.index("BSSkin::Instance")][1]
+    o = nf.blocks[kinds.index("BSSkin::Instance") if nth is None else skin_blocks(nf)[nth]][1]
     _, data, cnt = struct.unpack_from("<iiI", nf.d, o)
     names = [nf.av_object(r)[0] for r in struct.unpack_from("<%di" % cnt, nf.d, o + 12)]
     p = nf.blocks[data][1] + 4
@@ -101,11 +118,11 @@ def point_world(body_nif, point_name, qorder="wxyz"):
     raise KeyError(point_name)
 
 
-def to_assembled(part_nif, base_nifs):
+def to_assembled(part_nif, base_nifs, nth=None):
     """Map the part's skin space into the assembled robot space (the space the robot body's own mesh is in) through a bone both are bound to: the part's skin
     -> that bone's frame (its skin data) -> the base's skin space (the base's skin data, inverted). Returns the function, the base used, and how
     far the shared bones disagree with each other (they should not)."""
-    sp = skin_bones(part_nif)
+    sp = skin_bones(part_nif, nth)
     for base in base_nifs:
         sb = skin_bones(base)
         shared = [b for b in sp if b in sb]

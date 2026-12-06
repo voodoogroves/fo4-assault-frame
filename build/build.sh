@@ -25,12 +25,13 @@ mkdir -p "$EXTRACT/robot" "$EXTRACT/wet" "$EXTRACT/stealth-dominator" "$MOD/Mesh
 (cd "$EXTRACT/stealth-dominator" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- actors/robot/parts/legleftarmorassaultronlow actors/robot/parts/legrightarmorassaultronlow actors/robot/parts/frontarmorassaultron actors/robot/parts/reararmorassaultron actors/robot/parts/armleftassaultronarmor actors/robot/parts/armrightassaultronarmor >/dev/null)
 # the Wasteland plate tiers (the rough frames), in their own folder
 rm -rf "${EXTRACT:?}/wasteland-all"; mkdir -p "$EXTRACT/wasteland-all"
+mkdir -p "$EXTRACT/satchel" && (cd "$EXTRACT/satchel" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronsatchel frontsatchelarmorassaultron rearsatchelarmorassaultron >/dev/null)
 (cd "$EXTRACT/wasteland-all" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronwasteland >/dev/null)
 python3 -I "$HERE/writebody.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 01
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 09
-for T in w10 w09 w08 w07 w06 w05 w04 w03 w02 w01 kdevil kraider kgorgon kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
+for T in sf sw w10 w09 w08 w07 w06 w05 w04 w03 w02 w01 kdevil kraider kgorgon kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
 # vanilla names and descriptions for the cloned lining mods (the plugin reads them at build time)
 (cd "$EXTRACT" && "$BAUNPACK" "$FO4/Data/Fallout4 - Interface.ba2" -- strings/fallout4_en >/dev/null)
 ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/Assault.esp"

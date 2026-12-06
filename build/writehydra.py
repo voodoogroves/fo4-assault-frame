@@ -52,7 +52,17 @@ REAR_EDGE = -7.0
 REAR_SQUASH = {"kfury": 0.5}
 
 
+# v0.9: the storage parts (the robot workbench's Factory Storage and Warmonger Storage front, rear and waist): the plate plus pouch shapes, each shape with its own skin data.
+STORE_ROOT = os.path.expanduser("~/Games/assault-build/extracted/satchel/meshes/actors/dlc01/robot/parts/assaultron/")
+STORAGE = {"sf": ("AssaultStoreFactory", {"frontarmor": "frontsatchelarmorassaultron10", "reararmor": "rearsatchelarmorassaultron10", "waistarmor": "assaultronsatchelwaistarmor_01"}),
+           "sw": ("AssaultStoreWarmonger", {"frontarmor": "assaultronsatchelwastelandfrontarmor10", "reararmor": "assaultronsatchelwastelandreararmor10", "waistarmor": "assaultronsatchelwastelandwaistarmor_01"})}
+for _k, (_pre, _files) in STORAGE.items():
+    TIERS[_k] = (_pre, ("frontarmor", "reararmor", "waistarmor"))
+
+
 def part_path(nm, tier):
+    if tier in STORAGE:
+        return STORE_ROOT + STORAGE[tier][1][nm] + ".nif"
     if tier in KITS:
         if nm not in KITS[tier][1]:
             return "/nonexistent/%s" % nm                 # a mixed kit has no such part (the waist): the writer skips a missing part
@@ -78,7 +88,8 @@ EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder j
 
 # v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
 WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Front", "ArmLeft", "ArmRight", "Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"},
-          "w03": {"Front", "ArmLeft", "ArmRight", "Back"}, "w07": {"ArmLeft", "ArmRight", "Back"}}
+          "w03": {"Front", "ArmLeft", "ArmRight", "Back"}, "w07": {"ArmLeft", "ArmRight", "Back"},
+          "sf": {"Front", "Back", "Waist"}, "sw": {"Front", "Back", "Waist"}}
 
 
 def models(tier):
@@ -282,6 +293,7 @@ def main():
                 continue
             pn = n.Nif(path)
             f_ass, shared, spread = H.to_assembled(pn, bases)
+            cell = {"f": f_ass}                  # the placement of the shape being built: each shape has its own skin data (set in the shape loop below)
 
             shrink = EXTRA_SCALE.get(tier) if isinstance(entry, tuple) and nm in ("armleftarmor", "armrightarmor") else None      # only the added arm cap is scaled
             Hs = arm_info["Hs"]
@@ -292,22 +304,23 @@ def main():
                 c = Hs if side < 0 else [-Hs[0], Hs[1], Hs[2]]          # the shoulder joint, on this side
                 return ([c[a] + shrink * (res[0][a] - c[a]) for a in range(3)], res[1])
 
-            def plan(kk, mid, tris, pts=None, nm=nm, f_ass=f_ass):
+            def plan(kk, mid, tris, pts=None, nm=nm):
                 if nm == "armleftarmor":
-                    return (lambda v: scaled(left_arm(f_ass(v)), -1)), None
+                    return (lambda v: scaled(left_arm(cell["f"](v)), -1)), None
                 if nm == "armrightarmor":
-                    return (lambda v: scaled(right_arm(f_ass(v)), 1)), None
+                    return (lambda v: scaled(right_arm(cell["f"](v)), 1)), None
                 sq = REAR_SQUASH.get(tier) if nm == "reararmor" else None
                 if sq:
-                    def pulled(v, f_ass=f_ass, sq=sq):
-                        p = f_ass(v)
+                    def pulled(v, sq=sq):
+                        p = cell["f"](v)
                         y = REAR_EDGE + (p[1] - REAR_EDGE) * sq if p[1] < REAR_EDGE else p[1]
                         return ([p[0], y, p[2] * WB.ZS + WB.ZT], 0)
                     return pulled, None
-                return (lambda v: ([f_ass(v)[0], f_ass(v)[1], f_ass(v)[2] * WB.ZS + WB.ZT], 0)), None
+                return (lambda v: ([cell["f"](v)[0], cell["f"](v)[1], cell["f"](v)[2] * WB.ZS + WB.ZT], 0)), None
 
             for sn in range(len(list(pn.shapes()))):      # a part may hold several shapes (Voltaic has two), each with its own material
                 rs0 = WF.raw_shape(pn, nth=sn)
+                cell["f"], shared, _ = H.to_assembled(pn, bases, nth=sn)
                 kind = pn.blocks[rs0["shader"]][0]
                 if kind == "BSEffectShaderProperty" and GLOW:      # Voltaic's first shape is an animated glow (effect shader, UV-scroll controllers): copied as an effect item
                     gv, gt, _ = WF.build_geometry([(path, plan)], bi, sn, True)

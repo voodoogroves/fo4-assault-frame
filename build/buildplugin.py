@@ -909,7 +909,10 @@ KITS = (("plates", "AssaultPlate", PLATE_ARMA, ("Factory Armor", "Factory Armor"
         ("w08", "AssaultRough08", None, ("Barbaric Toxic Plate", "Barbaric Spiked Plate", None, "Barbaric Serrated Plate", None)),
         ("w09", "AssaultRough09", 0x03000891, ("Merciless Serrated Plate", "Merciless Toxic Plate", "Merciless Serrated Plate", "Merciless Toxic Plate", None)),
         ("fury", "AssaultFury", 0x030008E1, (None, "Fury Plate", None, "Fury Plate", None)),
-        ("w10", "AssaultRough10", 0x03000881, ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Toxic Plate", None)))
+        ("w10", "AssaultRough10", 0x03000881, ("Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Serrated Plate", "Warmonger Toxic Plate", None)),
+        # the storage parts: "Front Factory Storage Armor", "Rear Factory Storage Armor", "Mid Factory Storage Armor"; and the Warmonger ones, whose waist is the workbench's second "Mid Factory Storage Armor" (the Wasteland model; the suffix tells them apart)
+        ("sf", "AssaultStoreFactory", None, ("Factory Storage Armor", None, None, "Factory Storage Armor", "Factory Storage Armor")),
+        ("sw", "AssaultStoreWarmonger", None, ("Warmonger Serrated Storage Plate", None, None, "Warmonger Storage Plate", "Factory Storage Armor (Wasteland)")))
 NEW_ADDON_BASE = 0x03000F80          # addons written for the pieces with no old frame addon (the chest, back and waist, and kits that had no frame); ids up to 0x03000FBF
 _PART = {"Chest": 0, "Arm": 1, "Leg": 2, "Back": 3, "Waist": 4}
 _OFFSET = {("Chest", ""): 0, ("Arm", "Left"): 1, ("Arm", "Right"): 2, ("Leg", "Left"): 3, ("Leg", "Right"): 4, ("Back", ""): None, ("Waist", ""): None}
@@ -982,8 +985,8 @@ def piece_records(limb, side):
     assert ma == PIECE_MA[(limb, side)]
     kws = [keyword(ap, "ap_Assault_Piece" + short, 2, "%s Model" % label), keyword(ma, "ma_Assault_Piece" + short, 5)]
     styles = [(name, a, i + 1) for i, (name, a) in enumerate(PIECE_ADDONS[(limb, side)].items())]
-    if len(styles) > 15:
-        raise SystemExit("FAIL: %s has %d models; a piece's id block holds 15 (the recipe takes +0x3F): widen PIECE_BLOCK spacing" % (label, len(styles)))
+    if len(styles) > 16:
+        raise SystemExit("FAIL: %s has %d models; a piece's id block holds 16 (+0x10 to +0x3F in threes): widen the block spacing" % (label, len(styles)))
     models = b"".join(sub("INDX", struct.pack("<H", g)) + sub("MODL", struct.pack("<I", a)) for _, a, g in styles)
     ikw = (OBJECT_TYPE_ARMOR, ma)
     armo = record("ARMO", armo_id, b"".join([
@@ -1003,7 +1006,7 @@ def piece_records(limb, side):
         cobjs.append(record("COBJ", base + 0x30 + i, b"".join([      # a one-steel recipe: the workbench lists a piece only if its style mods have a recipe
             text("EDID", "co_AssaultPiece%s_%s" % (short, name)), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
             sub("CNAM", struct.pack("<I", base + 0x10 + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
-    cobjs.append(record("COBJ", base + 0x3F, b"".join([      # placeholder (owner, 2026-12-05): one steel per recipe, so nothing needs the console (it lists about 8 lines); the base frame's station and category
+    cobjs.append(record("COBJ", base + 3, b"".join([           # the piece's own recipe sits at +3 (free), so the 16 model recipes fill +0x30 to +0x3F      # placeholder (owner, 2026-12-05): one steel per recipe, so nothing needs the console (it lists about 8 lines); the base frame's station and category
         text("EDID", "co_AssaultPiece" + short), sub("FVPA", struct.pack("<II", C_STEEL, 1)),
         text("DESC", "Build an Assaultron %s piece." % label.lower()),
         sub("CNAM", struct.pack("<I", armo_id)), sub("BNAM", struct.pack("<I", WORKBENCH_CHEMLAB)),
