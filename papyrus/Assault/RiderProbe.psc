@@ -4,7 +4,7 @@ ScriptName Assault:RiderProbe
 ; Run from the console with the game running (the compiled script must be in the mod, see build/build.sh):
 ;
 ;   cgf "Assault:RiderProbe.Show"         one popup with your five rider values
-;   cgf "Assault:RiderProbe.Run" 12       spawns a still super mutant (AI off, extra health) in front of you, waits for your first hit, then watches it for 12 seconds
+;   cgf "Assault:RiderProbe.Run" 12       spawns a still feral ghoul (AI off, extra health) in front of you, waits for your first hit, then watches it for 12 seconds
 ;                                         and shows one popup: your values, the damage of the hit, the damage over time second by second, which effects were seen, radiation gained
 ;
 ; The dummy cannot show the scale of a damage-over-time effect; this reads the target's health directly. Compare runs with 1, 2, 4 and 6 bleed points to see whether the bleed rungs add up
@@ -45,19 +45,32 @@ Function Run(int aiSeconds = 12) global
 	MagicEffect mStagger = Game.GetFormFromFile(0x1E81A8, "Fallout4.esm") as MagicEffect
 	MagicEffect mKnock = Game.GetFormFromFile(0x12A1, "DLCRobot.esm") as MagicEffect
 
-	Form base = Game.GetFormFromFile(0x088F14, "Fallout4.esm")
+	; the feral ghoul list the console notes used in game (player.placeatme 0022B62D); a super mutant id taken from the game files spawned an invisible target
+	Form base = Game.GetFormFromFile(0x22B62D, "Fallout4.esm")
 	ObjectReference r = pl.PlaceAtMe(base, 1, False, False, True)
 	Actor t = r as Actor
 	if t == None
 		Debug.MessageBox("Rider probe: the target did not appear.")
 		return
 	endif
+	t.Enable()
 	t.EnableAI(False)
 	t.StopCombat()
 	float z = pl.GetAngleZ()
 	t.MoveTo(pl, Math.sin(z) * 110.0, Math.cos(z) * 110.0, 0.0)
 	t.ModValue(hp, 3000.0)
 	t.RestoreValue(hp, 3000.0)
+	int tries = 0
+	while !t.Is3DLoaded() && tries < 20
+		Utility.Wait(0.25)
+		tries += 1
+	endwhile
+	if !t.Is3DLoaded()
+		Debug.MessageBox("Rider probe: the target spawned but its model never loaded. Move to open ground and try again.")
+		t.Disable()
+		t.Delete()
+		return
+	endif
 	Utility.Wait(0.5)
 	float startHp = t.GetValue(hp)
 	float startRads = t.GetValue(rads)
