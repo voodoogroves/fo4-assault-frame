@@ -63,8 +63,6 @@ Function Run(int aiSeconds = 12) global
 		Debug.MessageBox("Rider probe: no living feral ghoul within 800 units. Place one with: player.placeatme 0022B62D")
 		return
 	endif
-	t.ModValue(hp, 3000.0)
-	t.RestoreValue(hp, 3000.0)
 	Utility.Wait(0.5)
 	float startHp = t.GetValue(hp)
 	float startRads = t.GetValue(rads)
@@ -92,7 +90,8 @@ Function Run(int aiSeconds = 12) global
 	int sec = 0
 	int lastHurt = 0
 	int hurtSeconds = 0
-	while sec < aiSeconds
+	int diedAt = 0
+	while sec < aiSeconds && diedAt == 0
 		Utility.Wait(1.0)
 		cur = t.GetValue(hp)
 		float lost = prev - cur
@@ -106,6 +105,9 @@ Function Run(int aiSeconds = 12) global
 		endif
 		windows += (lost as int) + " "
 		prev = cur
+		if t.IsDead()
+			diedAt = sec
+		endif
 	endwhile
 
 	float total = afterHit - cur
@@ -114,6 +116,9 @@ Function Run(int aiSeconds = 12) global
 	report += "Hit: " + ((startHp - afterHit) as int) + " damage (health " + (startHp as int) + " to " + (afterHit as int) + ")\n"
 	report += "Damage in each second after: " + windows + "\n"
 	report += "Total after the hit: " + (total as int) + ", the worst second: " + (peak as int) + "\n"
+	if diedAt > 0
+		report += "The target DIED in second " + diedAt + ": the numbers after that are not a measurement.\n"
+	endif
 	report += "Damage arrived in " + hurtSeconds + " of " + aiSeconds + " seconds; the last was second " + lastHurt + " (a single hit's bleed ends within 3 s, poison within 5 s)\n"
 	report += "Radiation gained by the target: " + (radsGained as int)
 	Debug.Trace("Assault:RiderProbe " + report)
