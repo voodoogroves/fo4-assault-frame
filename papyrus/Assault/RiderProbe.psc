@@ -4,9 +4,12 @@ ScriptName Assault:RiderProbe
 ; Run from the console with the game running (the compiled script must be in the mod, see build/build.sh):
 ;
 ;   cgf "Assault:RiderProbe.Show"         one popup with your five rider values
-;   cgf "Assault:RiderProbe.Run" 12       spawns a still feral ghoul (AI off, extra health) in front of you, waits for your first hit, then watches it for 12 seconds
-;                                         and shows one popup: your values, the damage of the hit, the damage over time second by second, how long damage kept arriving, radiation gained
+;   cgf "Assault:RiderProbe.Run" 12       finds the nearest living feral ghoul within 800 units (you place it with the console), waits for your first hit, then watches it
+;                                         for 12 seconds and shows one popup: your values, the damage of the hit, the damage over time second by second, how long damage kept
+;                                         arriving, radiation gained
 ;
+; Setup: stand somewhere quiet, place a ghoul with  player.placeatme 0022B62D  (a settler or robot nearby will attack it and spoil the numbers), freeze every actor with  tai
+; (run it again afterwards to restore), then run the probe and swing exactly once. Leftover ghoul: kill it with the console. (A target spawned by this script came out invisible, twice.)
 ; The dummy cannot show the scale of a damage-over-time effect; this reads the target's health directly. Compare runs with 1, 2, 4 and 6 bleed points to see whether the bleed rungs add up
 ; or only the highest applies. Hit once with the same weapon each time. Values below are ids in Fallout4.esm and DLCRobot.esm (the robot's own rider values).
 
@@ -39,31 +42,29 @@ Function Run(int aiSeconds = 12) global
 	endif
 	ActorValue hp = Av(0x2D4, "Fallout4.esm")
 	ActorValue rads = Av(0x2E1, "Fallout4.esm")
-	Form base = Game.GetFormFromFile(0x22B62D, "Fallout4.esm")
-	ObjectReference r = pl.PlaceAtMe(base, 1, False, False, True)
-	Actor t = r as Actor
+	; the nearest living feral ghoul (placed by you with the console)
+	Keyword kGhoul = Game.GetFormFromFile(0x0EAFB7, "Fallout4.esm") as Keyword
+	ObjectReference[] found = pl.FindAllReferencesWithKeyword(kGhoul, 800.0)
+	Actor t = None
+	float best = 100000.0
+	int i = 0
+	while i < found.Length
+		Actor a = found[i] as Actor
+		if a != None && a != pl && !a.IsDead()
+			float d = pl.GetDistance(a)
+			if d < best
+				best = d
+				t = a
+			endif
+		endif
+		i += 1
+	endwhile
 	if t == None
-		Debug.MessageBox("Rider probe: the target did not appear.")
+		Debug.MessageBox("Rider probe: no living feral ghoul within 800 units. Place one with: player.placeatme 0022B62D")
 		return
 	endif
-	t.Enable()
-	t.EnableAI(False)
-	t.StopCombat()
-	float z = pl.GetAngleZ()
-	t.MoveTo(pl, Math.sin(z) * 110.0, Math.cos(z) * 110.0, 0.0)
 	t.ModValue(hp, 3000.0)
 	t.RestoreValue(hp, 3000.0)
-	int tries = 0
-	while !t.Is3DLoaded() && tries < 20
-		Utility.Wait(0.25)
-		tries += 1
-	endwhile
-	if !t.Is3DLoaded()
-		Debug.MessageBox("Rider probe: the target spawned but its model never loaded. Move to open ground and try again.")
-		t.Disable()
-		t.Delete()
-		return
-	endif
 	Utility.Wait(0.5)
 	float startHp = t.GetValue(hp)
 	float startRads = t.GetValue(rads)
@@ -79,8 +80,6 @@ Function Run(int aiSeconds = 12) global
 	endwhile
 	if cur > startHp - 0.5
 		Debug.MessageBox("Rider probe: no hit in 30 seconds.")
-		t.Disable()
-		t.Delete()
 		return
 	endif
 
@@ -119,6 +118,4 @@ Function Run(int aiSeconds = 12) global
 	report += "Radiation gained by the target: " + (radsGained as int)
 	Debug.Trace("Assault:RiderProbe " + report)
 	Debug.MessageBox(report)
-	t.Disable()
-	t.Delete()
 EndFunction
