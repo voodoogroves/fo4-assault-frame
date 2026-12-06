@@ -311,7 +311,7 @@ def rough_records():
 
 # First-person arm models (2026-12-05): vanilla arm addons name them in MOD4 (male) and MOD5 (female); ours had neither, so the game never used our trimmed `_1st` files (Warmonger's shoulder
 # plates swung across the camera even with its `_1st` files emptied). The models make1st.py writes are listed here.
-FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm", "AssaultHydraArm") for side in ("Left", "Right")}
+FIRST_PERSON = {kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm", "AssaultHydraArm", "AssaultActuatedArm", "AssaultRough01Arm", "AssaultPlateArm") for side in ("Left", "Right")}
 
 
 def frame_records(armo_id, arma_id, pieces, tag, name, desc, stats, systems):
@@ -393,8 +393,9 @@ def plate_records(base, flags=0):
         armas.append(record("ARMA", PLATE_ARMA + i, b"".join([
             text("EDID", "AssaultPlateAddon%d" % i), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
             sub("DNAM", bytes.fromhex("000000000200001700000000")),
-            text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES),
-            b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)])))
+            text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES)]
+            + ([text("MOD4", path[:-4] + "_1st.nif"), sub("MO4T", NO_HASHES), text("MOD5", path[:-4] + "_1st.nif"), sub("MO5T", NO_HASHES)] if model in FIRST_PERSON else [])
+            + [b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)])))
         armos.append(record("ARMO", PLATE_ARMO + i, b"".join([
             text("EDID", "AssaultPlate%d" % i), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", name),
             text("MOD2", GROUND_MODEL), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
@@ -890,16 +891,19 @@ def naming_record():
 # 41 to 45 pieces. No recipes: the item and its three loose mods come by console. IDs 0x03000E00 and up.
 # One block of ids per piece, 0x40 apart from 0x03000E00: ARMO +0, attach point +1, mod keyword +2, style OMODs +0x10, loose mods +0x20, recipes +0x30 (up to 16 styles). The right arm keeps the prototype's ids.
 # side -> (slot, block index, name, edid stem, {style: (addon id, group)}). The base item shows nothing until a style is installed (group 0 is always drawn, so it is left out).
-ARM_ADDONS = {"Right": {"Warmonger": 0x03000883, "Voltaic": 0x03000903, "Hydraulic": 0x03000853},
-              "Left": {"Warmonger": 0x03000882, "Voltaic": 0x03000902, "Hydraulic": 0x03000852}}
-ARM_STYLES = ("Warmonger", "Voltaic", "Hydraulic")         # group = position + 1
-# (limb, side) -> (body slot, block index). The legs' addons follow the same pattern as the arms' (chest, left arm, right arm, left leg, right leg after each frame's first id).
-LEG_ADDONS = {"Right": {"Warmonger": 0x03000885, "Voltaic": 0x03000905, "Hydraulic": 0x03000855},
-              "Left": {"Warmonger": 0x03000884, "Voltaic": 0x03000904, "Hydraulic": 0x03000854}}
-FRONT_ADDON_BASE = 0x03000F80          # the chest piece's own addons (slot 41, the front plate alone): Warmonger, Voltaic, Hydraulic
-FRONT_MODELS = (("Warmonger", "AssaultRough10Front"), ("Voltaic", "AssaultVoltaicFront"), ("Hydraulic", "AssaultHydraFront"))
-CHEST_ADDONS = {name: FRONT_ADDON_BASE + i for i, (name, _) in enumerate(FRONT_MODELS)}
-PIECE_ADDONS = {("Chest", ""): CHEST_ADDONS, ("Arm", "Right"): ARM_ADDONS["Right"], ("Arm", "Left"): ARM_ADDONS["Left"], ("Leg", "Right"): LEG_ADDONS["Right"], ("Leg", "Left"): LEG_ADDONS["Left"]}
+# The models every piece offers, one row per whole kit (owner, 2026-12-05: "the full sets first, the outliers after"): name, the kit's addon id for the chest, then the left arm, right arm, left leg
+# and right leg follow in order (each frame's addons were written chest, arm left, arm right, leg left, leg right), and the front-only model the chest piece wears. Group number = position + 1.
+KITS = (("Factory Plates", PLATE_ARMA, "AssaultPlateFront"), ("Actuated", 0x03000871, "AssaultActuatedFront"), ("Voltaic", 0x03000901, "AssaultVoltaicFront"),
+        ("Hydraulic", 0x03000851, "AssaultHydraFront"), ("Primal", 0x030008A1, "AssaultRough01Front"), ("Merciless", 0x03000891, "AssaultRough09Front"),
+        ("Warmonger", 0x03000881, "AssaultRough10Front"))
+ARM_STYLES = tuple(k[0] for k in KITS)
+FRONT_ADDON_BASE = 0x03000F80          # the chest piece's own addons (slot 41, the front plate alone), one per kit
+FRONT_MODELS = tuple((k[0], k[2]) for k in KITS)
+_OFFSET = {("Arm", "Left"): 1, ("Arm", "Right"): 2, ("Leg", "Left"): 3, ("Leg", "Right"): 4}
+PIECE_ADDONS = {("Chest", ""): {name: FRONT_ADDON_BASE + i for i, (name, _) in enumerate(FRONT_MODELS)}}
+for _key, _off in _OFFSET.items():
+    PIECE_ADDONS[_key] = {name: first + _off for name, first, _ in KITS}
+# (limb, side) -> (body slot, block index)
 ARM_PIECES = {("Chest", ""): (41, 4), ("Arm", "Right"): (43, 0), ("Arm", "Left"): (42, 1), ("Leg", "Right"): (45, 2), ("Leg", "Left"): (44, 3)}
 PIECE_BLOCK = 0x03000E00
 
@@ -1114,7 +1118,7 @@ def build():
         pc_kws, pc_armo, pc_omods, pc_miscs, pc_cobjs = piece_records(limb, side)
         m_kws, m_omods, m_miscs, m_cobjs = m_kws + pc_kws, m_omods + pc_omods, m_miscs + pc_miscs, m_cobjs + pc_cobjs
         armos.append(pc_armo)
-    check_first_person(armas, [a for side in ARM_ADDONS.values() for a in side.values()])
+    check_first_person(armas, [a for (limb, _), t in PIECE_ADDONS.items() if limb == "Arm" for a in t.values()])
     groups = [("KYWD", [keyword_ap()] + p_kws + m_kws), ("MGEF", [mgef_jump()] + o_mgefs),
               ("ENCH", [ench(ENCH_JUMP, "AssaultHydraulicJump", "Hydraulic Jump Assist", MGEF_JUMP, JUMP_MAGNITUDE),
                         ench(ENCH_FALL, "AssaultHydraulicFall", "Hydraulic Shock Absorbers", MGEF_FALLING, 100.0)] + o_enchs),
