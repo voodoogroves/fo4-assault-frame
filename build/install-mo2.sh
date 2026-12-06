@@ -13,7 +13,7 @@ if "${HOST[@]}" pgrep -f 'Fallout4\.ex[e]' > /dev/null; then
 fi
 mkdir -p "$MO2/mods/Assault"
 # a clean install of our own folders and plugin (meta.ini stays), so files the build no longer makes do not linger in the game
-rm -rf "$MO2/mods/Assault/Meshes" "$MO2/mods/Assault/Materials" "$MO2/mods/Assault/Textures" "$MO2/mods/Assault/Assault.esp"
+rm -rf "$MO2/mods/Assault/Meshes" "$MO2/mods/Assault/Materials" "$MO2/mods/Assault/Textures" "$MO2/mods/Assault/Scripts" "$MO2/mods/Assault/Assault.esp"
 cp -r "$SRC/." "$MO2/mods/Assault/"
 diff -r -x meta.ini "$SRC" "$MO2/mods/Assault"
 echo "installed $MO2/mods/Assault"

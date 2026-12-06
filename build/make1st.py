@@ -9,11 +9,13 @@ import os
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import kits  # noqa: E402
+
 NIF = os.path.expanduser("~/Repos/Rhodes/scripts/nif")
 # The first-person rule (owner, 2026-12-04: Warmonger's power attacks, Grim's block, Merciless' normal swing and Voltaic's wires all had pieces in the camera): keep only parts that are
-# skinned mostly to the forearm or hand, drop everything on the shoulder and upper arm. A left arm that is all upper arm becomes empty. Hydraulic and Actuated stay as they were.
-MODELS = [kit + side for kit in ("AssaultVoltaicArm", "AssaultRough10Arm", "AssaultRough09Arm", "AssaultRaiderArm", "AssaultFuryArm", "AssaultDevilArm", "AssaultGorgonArm")
-          for side in ("Left", "Right")]
+# skinned mostly to the forearm or hand, drop everything on the shoulder and upper arm. A left arm that is all upper arm becomes empty. Hydraulic joined in 0.9 (every arm piece style needs one); Actuated stays as it was.
+MODELS = kits.arm_models()          # every arm model of every piece (kits.py): the plugin gives each arm addon a first-person model, so each needs its file
 # The robot body every frame wears (body slot 33) has no first-person model of its own, so the game drew all of it at the camera: with the Pip-Boy up or while sneaking, the upper arm and
 # collarbone swung into view on every frame (owner, 2026-12-05). Its first-person copy keeps only the forearm and sleeve parts.
 MODELS.append("AssaultChassis")

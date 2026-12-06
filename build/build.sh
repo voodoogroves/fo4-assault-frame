@@ -4,9 +4,9 @@
 # Needs: Fallout 4 with Automatron and Far Harbor, and baunpack (Rhodes scripts/fo76utils/build-baunpack.sh).
 # Environment overrides: FO4, BAUNPACK, ASSAULT_BUILD
 #
-# Two frames on the Assaultron's own body (cleaned up 2026-12-03): Assault Frame - Stealth (the robot body with its factory plates bound in) and
-# Assault Frame - Hydraulic (the Automatron Hydraulic frame on the same body). The earlier experiments (the human-body Hydraulic suit, the stealth legs,
-# the A/B and arm-turn tests) are no longer built; their scripts stay in this folder (writeframe.py and fitlib.py are still libraries).
+# v0.9 (cleaned up 2026-12-06): the Assault Frame (the robot body as underarmor) and seven pieces over it, each with a Model slot of robot-workbench kits (kits.py is the
+# table). Models are written per kit by writebody.py (factory plates) and writehydra.py (one run per kit); the plugin by buildplugin.py; check_build.py fails the build if any
+# model or first-person file the plugin names is missing. The 0.8 whole-frame models (Devil, Raider, Gorgon) and the test logger are no longer built.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 FO4="${FO4:-$HOME/.local/share/Steam/steamapps/common/Fallout 4}"
@@ -25,12 +25,13 @@ mkdir -p "$EXTRACT/robot" "$EXTRACT/wet" "$EXTRACT/stealth-dominator" "$MOD/Mesh
 (cd "$EXTRACT/stealth-dominator" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- actors/robot/parts/legleftarmorassaultronlow actors/robot/parts/legrightarmorassaultronlow actors/robot/parts/frontarmorassaultron actors/robot/parts/reararmorassaultron actors/robot/parts/armleftassaultronarmor actors/robot/parts/armrightassaultronarmor >/dev/null)
 # the Wasteland plate tiers (the rough frames), in their own folder
 rm -rf "${EXTRACT:?}/wasteland-all"; mkdir -p "$EXTRACT/wasteland-all"
+mkdir -p "$EXTRACT/satchel" && (cd "$EXTRACT/satchel" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronsatchel frontsatchelarmorassaultron rearsatchelarmorassaultron >/dev/null)
 (cd "$EXTRACT/wasteland-all" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronwasteland >/dev/null)
 python3 -I "$HERE/writebody.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 01
 python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 09
-for T in w10 w09 w01 kdevil kraider kgorgon kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
+for T in sf sw w10 w09 w08 w07 w06 w05 w04 w03 w02 w01 kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
 # vanilla names and descriptions for the cloned lining mods (the plugin reads them at build time)
 (cd "$EXTRACT" && "$BAUNPACK" "$FO4/Data/Fallout4 - Interface.ba2" -- strings/fallout4_en >/dev/null)
 ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/Assault.esp"
@@ -39,12 +40,11 @@ mkdir -p "$EXTRACT/matcmp" "$EXTRACT/texcmp"
 (cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/Fallout4 - Materials.ba2" -- materials/armor/metal/metalarmor1 >/dev/null)
 for A in "$FO4/Data/Fallout4 - Textures"*.ba2; do (cd "$EXTRACT/texcmp" && "$BAUNPACK" "$A" -- armor/metal/metalarmor1_d actors/sentrybot/wastelandrobotkit_d >/dev/null); done
 python3 -I "$HERE/makeforearm.py" "$EXTRACT" "$MOD"
-# the test logger script (compiled beforehand with scripts/compile.sh Assault:RiderLog; skipped when absent)
-PEX="$HOME/Games/papyrus/out/Assault/RiderLog.pex"
-if [ -f "$PEX" ]; then mkdir -p "$MOD/Scripts/Assault" && cp "$PEX" "$MOD/Scripts/Assault/RiderLog.pex"; fi
 # the frame's ground and workbench model (a static copy of the chassis and plates in the shell of the wetsuit's own ground model)
 mkdir -p "$EXTRACT/coast" && (cd "$EXTRACT/coast" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/outfitgo.nif >/dev/null)
 python3 -I "$HERE/make_ground.py" "$MOD" "$EXTRACT/coast/meshes/dlc03/armor/combatunderarmor/outfitgo.nif"
 # first-person arm models without the Voltaic hose and the Warmonger shoulder plates
 python3 -I "$HERE/make1st.py" "$MOD"
+# every model and first-person file the plugin names must exist
+python3 -I "$HERE/check_build.py" "$MOD"
 echo "built $MOD"

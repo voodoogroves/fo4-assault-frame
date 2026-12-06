@@ -30,19 +30,13 @@ TIERS = {"10": ("AssaultHydra", ("frontarmor", "reararmor", "waistarmor")), "09"
 
 # The Wasteland plate tiers (the rough frames): "wNN" keys, parts `assaultronwasteland<slot>armor_NN.nif`. A slot a tier lacks is left out.
 WASTE_ROOT = "meshes/actors/dlc01/robot/parts/assaultron/"
-for _t in ("10", "09", "05", "01"):
+for _t in ("10", "09", "08", "07", "06", "05", "04", "03", "02", "01"):
     TIERS["w" + _t] = ("AssaultRough" + _t, ("frontarmor", "reararmor"))
 TIERS["w01"] = ("AssaultRough01", ("frontarmor", "reararmor", "waistarmor"))      # only Primal (Wasteland 01) has a waist plate ("Mid Primal Plate"); owner 2026-12-04: add it
 
 
 # Kits: the Rust Devils' patchworks, a Wasteland tier per slot (read from the actors' object templates, Alexandria fo4-parts-index). Key "kNAME".
-KITS = {"kdevil": ("AssaultDevil", {"frontarmor": "04", "reararmor": "01",         # the Devil kit with Primal's flat rear (the true Devil rear, 03, is an open spiked frame)
-                                    "armleftarmor": "01", "armrightarmor": "04", "leftlegarmor": "02", "rightlegarmor": "05"}),
-        "kdevil03": ("AssaultDevil03", {"frontarmor": "04", "reararmor": "03", "armleftarmor": "01", "armrightarmor": "04", "leftlegarmor": "02", "rightlegarmor": "05"}),
-        "kraider": ("AssaultRaider", {"frontarmor": "05", "reararmor": "04", "armleftarmor": "02", "armrightarmor": "02", "leftlegarmor": "06", "rightlegarmor": "06"}),
-        "kgorgon": ("AssaultGorgon", {"frontarmor": "09", "reararmor": "08", "armleftarmor": "10", "armrightarmor": "09", "leftlegarmor": "10", "rightlegarmor": "10"}),
-        "kfury": ("AssaultFury", {"frontarmor": "04", "reararmor": "08", "armleftarmor": "09", "armrightarmor": "09", "leftlegarmor": "10", "rightlegarmor": "10"}),
-        "ksuccubus": ("AssaultSuccubus", {"frontarmor": "08", "reararmor": "07", "armleftarmor": "06", "armrightarmor": "08", "leftlegarmor": "01", "rightlegarmor": "06"})}
+KITS = {"kfury": ("AssaultFury", {"frontarmor": "04", "reararmor": "08", "armleftarmor": "09", "armrightarmor": "09", "leftlegarmor": "10", "rightlegarmor": "10"})}      # the owner's one kept mix (the arms and the back are used)
 for _k, (_pre, _) in KITS.items():
     TIERS[_k] = (_pre, ("frontarmor", "reararmor"))
 
@@ -52,8 +46,20 @@ REAR_EDGE = -7.0
 REAR_SQUASH = {"kfury": 0.5}
 
 
+# v0.9: the storage parts (the robot workbench's Factory Storage and Warmonger Storage front, rear and waist): the plate plus pouch shapes, each shape with its own skin data.
+STORE_ROOT = os.path.expanduser("~/Games/assault-build/extracted/satchel/meshes/actors/dlc01/robot/parts/assaultron/")
+STORAGE = {"sf": ("AssaultStoreFactory", {"frontarmor": "frontsatchelarmorassaultron10", "reararmor": "rearsatchelarmorassaultron10", "waistarmor": "assaultronsatchelwaistarmor_01"}),
+           "sw": ("AssaultStoreWarmonger", {"frontarmor": "assaultronsatchelwastelandfrontarmor10", "reararmor": "assaultronsatchelwastelandreararmor10", "waistarmor": "assaultronsatchelwastelandwaistarmor_01"})}
+for _k, (_pre, _files) in STORAGE.items():
+    TIERS[_k] = (_pre, ("frontarmor", "reararmor", "waistarmor"))
+
+
 def part_path(nm, tier):
+    if tier in STORAGE:
+        return STORE_ROOT + STORAGE[tier][1][nm] + ".nif"
     if tier in KITS:
+        if nm not in KITS[tier][1]:
+            return "/nonexistent/%s" % nm                 # a mixed kit has no such part (the waist): the writer skips a missing part
         return part_path(nm, "w" + KITS[tier][1][nm])
     if tier.startswith("w"):
         return os.path.expanduser("~/Games/assault-build/extracted/wasteland-all/" + WASTE_ROOT + "assaultronwasteland%s_%s.nif" % (nm, tier[1:]))
@@ -64,8 +70,9 @@ def part_path(nm, tier):
 EXTRA = {"kfury": {"armleftarmor": "02", "armrightarmor": "02"}}
 # The forearm piece per frame (owner, 2026-12-03: "put some of the options on different models, I can look at the various ones and say which looks best"):
 # ("plate", scale): the Raider arm piece (tier 02) shrunk onto the forearm; ("metal", "lite" | "mid" | "heavy"): the vanilla metal armor's forearm (no elbow piece).
-CUFF_BY_KIT = {"w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kgorgon": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
-               "w01": ("metal", "lite"), "kdevil": ("metal", "lite"), "kraider": ("metal", "lite")}                                  # the lower-end frames
+CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w03": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"), "w07": ("metal", "heavy"), "w08": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
+                "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
+               "w01": ("metal", "lite")}                                  # the lower-end frames
 GLOW = True                 # Voltaic's electric glow: the part's animated effect shape, copied with its shader and UV-scroll controllers
 CUFF_MODE = "plate"                 # "plate": the Raider arm piece (tier 02) shrunk onto the right forearm; "ring": the generated band (makecuff.py), too smooth and plain (owner, 2026-12-03)
 PLATE_TIER = "02"
@@ -73,15 +80,22 @@ PLATE_SCALE = 0.6                   # fixed (None: sized so its inner surface si
 EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder joint (owner, 2026-12-03: "a shade", about 15%, so it clears the 09 arm's spikes)
 
 
+# v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
+WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Front", "ArmLeft", "ArmRight", "Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"},
+          "w03": {"Front", "ArmLeft", "ArmRight", "Back"}, "w07": {"ArmLeft", "ArmRight", "Back"},
+          "sf": {"Front", "Back", "Waist"}, "sw": {"Front", "Back", "Waist"}, "kfury": {"ArmLeft", "ArmRight", "Back"}}
+
+
 def models(tier):
-    pre, chest = TIERS[tier]
-    # every rough frame (a Wasteland tier or a kit) carries Primal's waist plate: it is the only Wasteland waist piece the robot workbench has (owner, 2026-12-04)
-    if (tier.startswith("w") or tier in KITS) and tier != "w01" and "waistarmor" not in chest:
-        chest = chest + (("waistarmor", "w01"),)
+    """The models this kit writes: (model name, parts). One model per piece (kits.PIECES): the front plate, the back, the waist ring (a kit without one writes nothing: its part file is
+    missing), the two arms, the two legs. WANTED limits a kit to the parts our set offers."""
+    pre = TIERS[tier][0]
     extra = EXTRA.get(tier, {})
     arm = lambda nm: (nm,) + (((nm, "w" + extra[nm]),) if nm in extra else ())
-    return ((pre + "Chest", chest), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
-            (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
+    out = ((pre + "Front", ("frontarmor",)), (pre + "Back", ("reararmor",)), (pre + "Waist", ("waistarmor",)), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
+           (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
+    want = WANTED.get(tier)
+    return tuple(m for m in out if m[0][len(pre):] in want) if want else out
 
 
 LEG_AXIS_X = 9.3            # the leg's middle line, as the leg fit has it (fitlib.HX)
@@ -264,6 +278,7 @@ def main():
                 continue
             pn = n.Nif(path)
             f_ass, shared, spread = H.to_assembled(pn, bases)
+            cell = {"f": f_ass}                  # the placement of the shape being built: each shape has its own skin data (set in the shape loop below)
 
             shrink = EXTRA_SCALE.get(tier) if isinstance(entry, tuple) and nm in ("armleftarmor", "armrightarmor") else None      # only the added arm cap is scaled
             Hs = arm_info["Hs"]
@@ -274,22 +289,23 @@ def main():
                 c = Hs if side < 0 else [-Hs[0], Hs[1], Hs[2]]          # the shoulder joint, on this side
                 return ([c[a] + shrink * (res[0][a] - c[a]) for a in range(3)], res[1])
 
-            def plan(kk, mid, tris, pts=None, nm=nm, f_ass=f_ass):
+            def plan(kk, mid, tris, pts=None, nm=nm):
                 if nm == "armleftarmor":
-                    return (lambda v: scaled(left_arm(f_ass(v)), -1)), None
+                    return (lambda v: scaled(left_arm(cell["f"](v)), -1)), None
                 if nm == "armrightarmor":
-                    return (lambda v: scaled(right_arm(f_ass(v)), 1)), None
+                    return (lambda v: scaled(right_arm(cell["f"](v)), 1)), None
                 sq = REAR_SQUASH.get(tier) if nm == "reararmor" else None
                 if sq:
-                    def pulled(v, f_ass=f_ass, sq=sq):
-                        p = f_ass(v)
+                    def pulled(v, sq=sq):
+                        p = cell["f"](v)
                         y = REAR_EDGE + (p[1] - REAR_EDGE) * sq if p[1] < REAR_EDGE else p[1]
                         return ([p[0], y, p[2] * WB.ZS + WB.ZT], 0)
                     return pulled, None
-                return (lambda v: ([f_ass(v)[0], f_ass(v)[1], f_ass(v)[2] * WB.ZS + WB.ZT], 0)), None
+                return (lambda v: ([cell["f"](v)[0], cell["f"](v)[1], cell["f"](v)[2] * WB.ZS + WB.ZT], 0)), None
 
             for sn in range(len(list(pn.shapes()))):      # a part may hold several shapes (Voltaic has two), each with its own material
                 rs0 = WF.raw_shape(pn, nth=sn)
+                cell["f"], shared, _ = H.to_assembled(pn, bases, nth=sn)
                 kind = pn.blocks[rs0["shader"]][0]
                 if kind == "BSEffectShaderProperty" and GLOW:      # Voltaic's first shape is an animated glow (effect shader, UV-scroll controllers): copied as an effect item
                     gv, gt, _ = WF.build_geometry([(path, plan)], bi, sn, True)
