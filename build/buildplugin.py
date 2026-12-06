@@ -34,6 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, "/home/deck/Repos/Rhodes/scripts/esp")
 from esp import records, edid  # noqa: E402
 import kits  # noqa: E402
+import values  # noqa: E402
 
 DATA_DIR = Path.home() / ".local/share/Steam/steamapps/common/Fallout 4/Data"
 GAME = DATA_DIR / "Fallout4.esm"
@@ -150,6 +151,10 @@ def p_form(index, formid):
     return struct.pack("<III", 4, 2, index) + struct.pack("<II", formid, 0x1B8) + bytes(4)
 
 
+def p_float(index, func, value):
+    return struct.pack("<III", 1, func, index) + struct.pack("<fI", value, 0) + bytes(4)
+
+
 def p_pair(index, formid, value):
     return struct.pack("<III", 6, 2, index) + struct.pack("<If", formid, value) + bytes(4)
 
@@ -167,6 +172,26 @@ def perk_condition(perk):
     c = bytes.fromhex("000000000000803fc0010000") + struct.pack("<I", perk) + bytes.fromhex("0000000002000000" + "14000000ffffffff")
     assert len(c) == 32
     return c
+
+
+def global_condition(global_id):
+    """GetGlobalValue(global) == 1: the robot workbench's own unlock, as its recipes ask."""
+    c = bytes.fromhex("000000000000803f4a000000") + struct.pack("<I", global_id) + bytes.fromhex("000000000000000000000000ffffffff")
+    assert len(c) == 32
+    return c
+
+
+def recipe_gates(row):
+    """The recipe's conditions from a values.md row: the robot's unlock global, then each perk rank."""
+    out = []
+    if row["unlock"]:
+        out.append(sub("CTDA", global_condition(values.UNLOCK_GLOBALS[row["unlock"]])))
+    out += [sub("CTDA", perk_condition(values.PERKS[p])) for p in row["perks"]]
+    return out
+
+
+def recipe_parts(row):
+    return sub("FVPA", b"".join(struct.pack("<II", values.COMPONENTS[name], n) for name, n in row["materials"]))
 
 
 def wetsuit_slots():
@@ -288,6 +313,7 @@ def default_template(omod, name):
 def piece_records():
     """Every piece: (keywords, armos, armas, omods, miscs, cobjs). One ARMO per piece; one addon, model mod, loose mod and recipe per model."""
     kw, armos, armas, omods, miscs, cobjs = [], [], [], [], [], []
+    table = values.rows()
     by_piece = {}
     for p, k, limb, side, slot, label, name, model in kits.models():
         by_piece.setdefault(p, []).append((k, name, model))
@@ -312,25 +338,31 @@ def piece_records():
             text("DESC", "An Assaultron %s worn over the Assaultron Frame. Pick its armor model at the armor workbench." % label.lower()),
             sub("INRD", struct.pack("<I", NAMING_ID)),          # as vanilla orders it: right after the description
             entries,                 # no group 0: it is always drawn, so with no model installed the piece shows nothing
-            sub("DATA", struct.pack("<ifi", 100, 3.0, 0)), sub("FNAM", struct.pack("<HHI", 20, 0, 0)),
-            sub("DAMA", struct.pack("<II", ENERGY, 20)),
+            sub("DATA", struct.pack("<ifi", 0, 0.0, 0)), sub("FNAM", struct.pack("<HHI", 0, 0, 0)),      # the piece itself adds nothing: each model mod adds its resistance, weight and value (docs/values.md)
+            sub("DAMA", struct.pack("<II", ENERGY, 0)),
             sub("APPR", struct.pack("<%dI" % len(aps), *aps)),
             # a crafted piece starts with the Factory model installed; the waist has none (no factory waist exists), so it starts empty
             (default_template(armo_id + 0x08 + kits.default_kit(), next(n for k2, n, m2 in models if k2 == kits.default_kit())) if any(k2 == kits.default_kit() for k2, _, _ in models) else b"")])))
+        # the piece is crafted with the Factory model installed, so it costs that model's recipe (the waist has no Factory model: one steel)
+        base_row = table.get((label, "Factory"))
+        piece_cost = recipe_parts(base_row) if base_row else sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS))
         cobjs.append(record("COBJ", recipe, b"".join([
-            text("EDID", "co_AssaultPiece" + short), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
+            text("EDID", "co_AssaultPiece" + short), piece_cost,
             text("DESC", "Build an Assaultron %s piece." % label.lower()),
             sub("CNAM", struct.pack("<I", armo_id)), sub("BNAM", struct.pack("<I", WORKBENCH_CHEMLAB)),
             sub("FNAM", struct.pack("<I", RECIPE_UTILITY)), sub("INTV", struct.pack("<HH", 1, 0))])))
         base = armo_id
         for k, name, model in models:
+            row = table[(label, name)]
+            numbers = ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else []) + ([p_pair(9, RADIATION, float(row["rr"]))] if row["rr"] else []) \
+                + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
             omods.append(record("OMOD", base + 0x08 + k, b"".join([
                 text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", "The %s armor model of the %s." % (name, label.lower())),
-                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)]] if RIDER_TEST and (p, k) in kits.RIDERS else []))), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
+                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)]] if RIDER_TEST and (p, k) in kits.RIDERS else []) + numbers)), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
             miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s (%s Armor Model)" % (name, label)))
-            cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe
-                text("EDID", "co_AssaultPiece%s_%s" % (short, model)), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
-                sub("CNAM", struct.pack("<I", base + 0x08 + k)), sub("INTV", struct.pack("<HH", 1, 0))])))
+            cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe: the robot workbench's own materials, perks and unlock (docs/values.md)
+                text("EDID", "co_AssaultPiece%s_%s" % (short, model)), recipe_parts(row)] + recipe_gates(row)
+                + [sub("CNAM", struct.pack("<I", base + 0x08 + k)), sub("INTV", struct.pack("<HH", 1, 0))])))
     return kw, armos, armas, omods, miscs, cobjs
 
 

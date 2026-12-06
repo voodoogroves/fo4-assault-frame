@@ -2,6 +2,8 @@
 
 The **starting values are the robot workbench's own** (owner, 2026-12-06: "to start we should use the base values; I'm sure we'll tweak some, as they won't translate to the player in all cases"). This is a spec to edit, like `tiers.md` was: change any cell; **blank means undecided**. Generated once from the game and `docs/tiers.md`; it is not regenerated, so edits are safe.
 
+**The build reads this table (2026-12-06).** In **Every model**, the columns DR, ER, RR, Weight and Value (blank = nothing added), Materials, Perks and Robot unlock become the model mod's numbers and its recipe: change a cell, rebuild, and `build/check_values.py` fails the build if the plugin does not carry what the table says. Perks are written `Armorer 3` (several joined with `+`); materials `4 steel, 2 ceramic` (steel, rubber, ceramic, adhesive, screws, copper, aluminum, cloth); Robot unlock is `Construction`, `Wasteland` or `none` (the robot workbench's own unlock). A piece itself adds nothing and costs its Factory model's materials (the waist, which has no Factory model, one steel). **Weights are a proposal** (the robot parts have none): the 0.8 whole-set weights spread over a set's pieces, by kit.
+
 **How to read it.** DR / ER are the **damage and energy resistance each piece adds** (the robot's per-piece numbers; the frame under them already has 10 / 10 / 60 radiation / 25 poison). A full outfit adds its seven pieces. *Robot effect* is the game's own wording for that part; *Ours* is for you to fill: what the player version does. *Earliest level* = the highest perk level the recipe asks for, never below 15 (the Automatron questline starts at about level 15). *Robot unlock* is the quest unlock the robot workbench also needs (`Construction` = the Hydraulic / Actuated / Voltaic frames, `Wasteland` = the plate kits; our pieces will be gated by the robot workbench being craftable instead, as the frame is).
 
 **Perk levels** (from `tiers.md`): Armorer 1 / 2 / 3 / 4 = level 1 / 13 / 25 / 39; Science 1 to 4 = 1 / 17 / 28 / 41; Blacksmith 1 to 3 = 1 / 16 / 29; Robotics Expert 1 to 3 = 1 / 19 / 44 (each also has a SPECIAL requirement).
@@ -32,89 +34,89 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 
 | Piece | Model | DR | ER | RR | Weight | Value | Robot effect (the game's words) | Ours | Materials (robot recipe) | Perks | Robot unlock | Earliest level | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Chest | Factory | 4 | 2 | | | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
-| Chest | Actuated | 16 | 16 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
-| Chest | Voltaic | 20 | 20 | | | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Chest | Hydraulic | 25 | 25 | | | | Chance for increased stagger on melee targets. Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Chest | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 6 steel, 2 screws, 4 copper | none | Wasteland | 15 |  |
-| Chest | Cruel Spiked | 7 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Chest | Wicked Spiked | 8 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Chest | Sinister | 9 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Chest | Barbaric Toxic | 12 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Chest | Merciless Serrated | 13 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Chest | Warmonger Serrated | 14 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Chest | Factory Storage | 4 | 2 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
-| Chest | Warmonger Serrated Storage | 14 | 0 | | | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | assumed: the Warmonger plate's |
-| Left Arm | Factory | 4 | 2 | | | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
-| Left Arm | Actuated | 16 | 16 | | | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
-| Left Arm | Voltaic | 20 | 20 | | | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Left Arm | Hydraulic | 25 | 25 | | | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Left Arm | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Left Arm | Grim | 6 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
-| Left Arm | Cruel Spiked | 7 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Left Arm | Wicked Noxious | 8 | 0 | | | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Left Arm | Sinister | 9 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Left Arm | Savage | 10 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
-| Left Arm | Brutal | 11 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Left Arm | Barbaric Spiked | 12 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Left Arm | Merciless Toxic | 13 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Left Arm | Fury | 13 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 | Merciless arm; the Grim shoulder cap is ours |
-| Left Arm | Warmonger Serrated | 14 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Right Arm | Factory | 4 | 2 | | | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
-| Right Arm | Actuated | 16 | 16 | | | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
-| Right Arm | Voltaic | 20 | 20 | | | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Right Arm | Hydraulic | 25 | 25 | | | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Right Arm | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Right Arm | Grim | 6 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
-| Right Arm | Cruel Spiked | 7 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Right Arm | Wicked Noxious | 8 | 0 | | | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Right Arm | Sinister | 9 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Right Arm | Savage | 10 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
-| Right Arm | Brutal | 11 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Right Arm | Barbaric Spiked | 12 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Right Arm | Merciless Toxic | 13 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Right Arm | Fury | 13 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 | Merciless arm; the Grim shoulder cap is ours |
-| Right Arm | Warmonger Serrated | 14 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Left Leg | Factory | 4 | 2 | | | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
-| Left Leg | Actuated | 16 | 16 | | | | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
-| Left Leg | Voltaic | 20 | 20 | | | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Left Leg | Hydraulic | 25 | 25 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Left Leg | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Left Leg | Grim | 6 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
-| Left Leg | Sinister | 9 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Left Leg | Savage | 10 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
-| Left Leg | Merciless Serrated | 13 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Left Leg | Warmonger Serrated | 14 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Right Leg | Factory | 4 | 2 | | | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
-| Right Leg | Actuated | 16 | 16 | | | | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
-| Right Leg | Voltaic | 20 | 20 | | | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Right Leg | Hydraulic | 25 | 25 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Right Leg | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Right Leg | Grim | 6 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
-| Right Leg | Sinister | 9 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Right Leg | Savage | 10 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
-| Right Leg | Merciless Serrated | 13 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Right Leg | Warmonger Serrated | 14 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Back | Factory | 4 | 2 | | | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
-| Back | Actuated | 16 | 16 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
-| Back | Voltaic | 20 | 20 | | | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Back | Hydraulic | 25 | 25 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Back | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 6 steel, 2 screws, 4 copper | none | Wasteland | 15 |  |
-| Back | Cruel Spiked | 7 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Back | Wicked Noxious | 8 | 0 | | | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Back | Sinister | 9 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
-| Back | Savage | 10 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
-| Back | Brutal Spiked | 11 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Back | Barbaric Serrated | 12 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Back | Merciless Toxic | 13 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Back | Fury | 12 | 0 | | | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 | the Barbaric rear |
-| Back | Warmonger Toxic | 14 | 0 | | | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Back | Factory Storage | 4 | 2 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
-| Back | Warmonger Storage | 14 | 0 | | | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | assumed: the Warmonger plate's |
-| Waist | Hydraulic | 25 | 25 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Waist | Primal | 5 | 0 | | | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Waist | Factory Storage | 4 | 2 | | | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
-| Waist | Primal Storage | 5 | 0 | | | | Improves Damage Resistance. Increases carrying capacity. | | 2 steel, 1 screws, 2 copper, 3 cloth | none | Wasteland | 15 | assumed: Primal's |
+| Chest | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Chest | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
+| Chest | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
+| Chest | Hydraulic | 25 | 25 | | 6 | | Chance for increased stagger on melee targets. Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Chest | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 6 steel, 2 screws, 4 copper | none | Wasteland | 15 |  |
+| Chest | Cruel Spiked | 7 | 0 | | 4 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Chest | Wicked Spiked | 8 | 0 | | 4.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Chest | Sinister | 9 | 0 | | 4.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Chest | Barbaric Toxic | 12 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Chest | Merciless Serrated | 13 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Chest | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Chest | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
+| Chest | Warmonger Serrated Storage | 14 | 0 | | 8 | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | assumed: the Warmonger plate's |
+| Left Arm | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Left Arm | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
+| Left Arm | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
+| Left Arm | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Left Arm | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Left Arm | Grim | 6 | 0 | | 4 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
+| Left Arm | Cruel Spiked | 7 | 0 | | 4 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Left Arm | Wicked Noxious | 8 | 0 | | 4.5 | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Left Arm | Sinister | 9 | 0 | | 4.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Left Arm | Savage | 10 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
+| Left Arm | Brutal | 11 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Left Arm | Barbaric Spiked | 12 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Left Arm | Merciless Toxic | 13 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Left Arm | Fury | 13 | 0 | | 6.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 | Merciless arm; the Grim shoulder cap is ours |
+| Left Arm | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Right Arm | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Right Arm | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
+| Right Arm | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
+| Right Arm | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Right Arm | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Right Arm | Grim | 6 | 0 | | 4 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
+| Right Arm | Cruel Spiked | 7 | 0 | | 4 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Right Arm | Wicked Noxious | 8 | 0 | | 4.5 | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Right Arm | Sinister | 9 | 0 | | 4.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Right Arm | Savage | 10 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
+| Right Arm | Brutal | 11 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Right Arm | Barbaric Spiked | 12 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Right Arm | Merciless Toxic | 13 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Right Arm | Fury | 13 | 0 | | 6.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 | Merciless arm; the Grim shoulder cap is ours |
+| Right Arm | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Left Leg | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Left Leg | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
+| Left Leg | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
+| Left Leg | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Left Leg | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Left Leg | Grim | 6 | 0 | | 4 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
+| Left Leg | Sinister | 9 | 0 | | 4.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Left Leg | Savage | 10 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
+| Left Leg | Merciless Serrated | 13 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Left Leg | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Right Leg | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Right Leg | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
+| Right Leg | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
+| Right Leg | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Right Leg | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Right Leg | Grim | 6 | 0 | | 4 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
+| Right Leg | Sinister | 9 | 0 | | 4.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Right Leg | Savage | 10 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
+| Right Leg | Merciless Serrated | 13 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Right Leg | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Back | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Back | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
+| Back | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
+| Back | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Back | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 6 steel, 2 screws, 4 copper | none | Wasteland | 15 |  |
+| Back | Cruel Spiked | 7 | 0 | | 4 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Back | Wicked Noxious | 8 | 0 | | 4.5 | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Back | Sinister | 9 | 0 | | 4.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper | Armorer 1 | Wasteland | 15 |  |
+| Back | Savage | 10 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 5 steel, 2 screws, 2 copper | Armorer 2 | Wasteland | 15 |  |
+| Back | Brutal Spiked | 11 | 0 | | 5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Back | Barbaric Serrated | 12 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Back | Merciless Toxic | 13 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
+| Back | Fury | 12 | 0 | | 6.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 | the Barbaric rear |
+| Back | Warmonger Toxic | 14 | 0 | | 7.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Back | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
+| Back | Warmonger Storage | 14 | 0 | | 8 | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | assumed: the Warmonger plate's |
+| Waist | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
+| Waist | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Waist | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
+| Waist | Primal Storage | 5 | 0 | | 4 | | Improves Damage Resistance. Increases carrying capacity. | | 2 steel, 1 screws, 2 copper, 3 cloth | none | Wasteland | 15 | assumed: Primal's |
 
 ## Compared with the standard Assaultron (2026-12-06; read from `Fallout4.esm` and `DLCRobot.esm`)
 
