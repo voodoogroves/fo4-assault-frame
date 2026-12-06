@@ -45,6 +45,48 @@ KITS = (
 # a crafted piece starts with the Factory model installed (owner, 2026-12-06). The waist has none: the game has no plain factory waist (the Assaultron's waist choices are the two storage waists, Hydraulic,
 # Primal and "No Mid Armor"; the storage waist is pouches and straps only), and a mesh-less addon as a bare default misbehaved in game, so a crafted waist starts with no model and shows nothing until one is installed.
 DEFAULT_KEY = "plates"
+# The riders each model adds, from the robot parts' own descriptions (the game's wording: "Melee targets bleed", "...are poisoned", "...are irradiated", "Increases Energy damage", "chance for increased
+# stagger"): (piece index, kit index) -> ((effect, points), ...). On the robot each part adds its points to one shared value and a common perk reads them (docs/values.md). Used only by the rider
+# prototype build (ASSAULT_RIDER_TEST=1) until the owner settles the numbers.
+RIDERS = {
+    (0, 2): (('energy', 2),),
+    (0, 3): (('stagger', 1),),
+    (0, 6): (('bleed', 1),),
+    (0, 7): (('bleed', 1),),
+    (0, 11): (('rads', 1),),
+    (0, 12): (('bleed', 1),),
+    (0, 14): (('bleed', 1),),
+    (1, 2): (('energy', 2),),
+    (1, 6): (('bleed', 1),),
+    (1, 7): (('poison', 1),),
+    (1, 11): (('bleed', 1),),
+    (1, 12): (('rads', 1),),
+    (1, 13): (('rads', 1),),
+    (1, 14): (('bleed', 1),),
+    (2, 2): (('energy', 2),),
+    (2, 6): (('bleed', 1),),
+    (2, 7): (('poison', 1),),
+    (2, 11): (('bleed', 1),),
+    (2, 12): (('rads', 1),),
+    (2, 13): (('rads', 1),),
+    (2, 14): (('bleed', 1),),
+    (3, 2): (('energy', 2),),
+    (3, 12): (('bleed', 1),),
+    (3, 14): (('bleed', 1),),
+    (4, 2): (('energy', 2),),
+    (4, 12): (('bleed', 1),),
+    (4, 14): (('bleed', 1),),
+    (5, 2): (('energy', 2),),
+    (5, 6): (('bleed', 1),),
+    (5, 7): (('poison', 1),),
+    (5, 10): (('bleed', 1),),
+    (5, 11): (('bleed', 1),),
+    (5, 12): (('rads', 1),),
+    (5, 13): (('bleed', 1),),
+    (5, 14): (('rads', 1),),
+}
+
+
 MAX_KITS = 24
 
 

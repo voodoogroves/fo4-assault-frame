@@ -87,6 +87,13 @@ OMOD_LINING, MISC_LINING, COBJ_LINING = OWN + 0xA00, OWN + 0xB00, OWN + 0xC00
 ADDON_BLOCK, PIECE_BLOCK = 0x20, 0x50
 LINING_MAX = 0x100
 NAMING_MARKER_BASE, NAMING_ID = OWN + 0xF30, OWN + 0xF70
+# The rider prototype (owner, 2026-12-06; build with ASSAULT_RIDER_TEST=1, off by default): the frame adds the robot's own common perk (one perk, one spell with a ladder of effects each gated by
+# GetValue(<value>) >= N) and the robot's energy perk, and each model adds the points the robot's part adds to the shared values. Our ids: effects from 0x880.
+RIDER_TEST = os.environ.get("ASSAULT_RIDER_TEST", "0") == "1"
+RIDER_AV = {"bleed": 0x02001254, "poison": 0x02001257, "rads": 0x02001256, "energy": 0x02001292, "stagger": 0x020012A3}      # DLC01Bot_*_AV in DLCRobot.esm (our third master)
+RIDER_PERKS = (0x0200128C, 0x02001291)                    # DLC01Bot_CommonArmorPerk and DLC01Bot_EnergyDamagePerk
+ADD_PERK_EFFECT, ADD_PERK_ENCH, VANILLA_PERK = 0x001F4423, 0x001F4425, 0x001F4166      # vanilla's add-a-perk effect and enchantment, and the perk the effect names (swapped for ours)
+RIDER_MGEF, RIDER_ENCH = OWN + 0x882, OWN + 0x884
 INNR_ARMOR = 0x1D                                        # UNAM: the naming rules are for armor (value read from vanilla dn_Clothes, dn_CommonArmor and dn_PowerArmor)
 BASE_RULE_INDEX = 0x2710                                 # YNAM of the rule for the item's own name, as in vanilla
 
@@ -141,6 +148,10 @@ def p_form(index, formid):
     return struct.pack("<III", 4, 2, index) + struct.pack("<II", formid, 0x1B8) + bytes(4)
 
 
+def p_pair(index, formid, value):
+    return struct.pack("<III", 6, 2, index) + struct.pack("<If", formid, value) + bytes(4)
+
+
 def loose_mod(formid, edid_, name):
     """The inventory item a removed mod becomes (a vanilla 'loose mod'); installing from it costs nothing."""
     return record("MISC", formid, b"".join([
@@ -179,6 +190,22 @@ def addon(formid, edid_, slot_mask, model, first_person):
         + [b"".join(sub("MODL", struct.pack("<I", r)) for r in OTHER_RACES)]))
 
 
+def rider_records():
+    """(mgefs, ench): one enchantment on the frame holding an add-perk effect for each rider perk, made as 0.8 made them (a copy of vanilla's add-perk effect with the perk swapped)."""
+    want = {ADD_PERK_EFFECT, ADD_PERK_ENCH}
+    vanilla = {fid: dict(subs) for sig, fid, subs in records(str(GAME), {"MGEF", "ENCH"}) if fid in want}
+    if set(vanilla) != want or vanilla[ADD_PERK_EFFECT]["DATA"].count(struct.pack("<I", VANILLA_PERK)) != 1:
+        raise SystemExit("FAIL: vanilla's add-perk effect is not as expected")
+    mgefs, effects = [], b""
+    for i, perk in enumerate(RIDER_PERKS):
+        mgefs.append(record("MGEF", RIDER_MGEF + i, b"".join([
+            text("EDID", "AssaultRiderAddPerk%d" % i), text("FULL", "Robot rider perk %d" % (i + 1)),
+            sub("DATA", vanilla[ADD_PERK_EFFECT]["DATA"].replace(struct.pack("<I", VANILLA_PERK), struct.pack("<I", perk))), sub("SNDD", b""), sub("DNAM", bytes(4))])))
+        effects += sub("EFID", struct.pack("<I", RIDER_MGEF + i)) + sub("EFIT", struct.pack("<fII", 0.0, 0, 0))
+    ench = record("ENCH", RIDER_ENCH, b"".join([text("EDID", "AssaultRiderEnch"), sub("OBND", bytes(12)), text("FULL", "Rider Test"), sub("ENIT", vanilla[ADD_PERK_ENCH]["ENIT"]), effects]))
+    return mgefs, ench
+
+
 def frame_records():
     """(keywords, armo, armas): the bare frame. Its body addon is the robot body (slot 33, first person: forearms only); the gloves are Far Harbor's own."""
     body = addon(FRAME_BODY_ARMA, "AssaultFrameBodyAddon", 1 << 3, "AssaultChassis", True)
@@ -186,6 +213,7 @@ def frame_records():
     kws = (OBJECT_TYPE_ARMOR, MA_PAINT)
     armo = record("ARMO", FRAME_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assault Frame"),
+        (sub("EITM", struct.pack("<I", RIDER_ENCH)) if RIDER_TEST else b""),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("KSIZ", struct.pack("<I", len(kws))), sub("KWDA", struct.pack("<%dI" % len(kws), *kws)),
         text("DESC", FRAME_DESCRIPTION),
@@ -297,7 +325,7 @@ def piece_records():
         for k, name, model in models:
             omods.append(record("OMOD", base + 0x08 + k, b"".join([
                 text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", "The %s armor model of the %s." % (name, label.lower())),
-                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))])), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
+                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS.get((p, k), ())] if RIDER_TEST else []))), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
             miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s (%s Armor Model)" % (name, label)))
             cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe
                 text("EDID", "co_AssaultPiece%s_%s" % (short, model)), sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS)),
@@ -390,7 +418,8 @@ def build():
     l_kws, l_omods, l_miscs, l_cobjs = lining_records()
     pa_kws, pa_omods, pa_cobjs = paint_records()
     n_kws, n_innr = naming_records()
-    groups = [("KYWD", pa_kws + l_kws + p_kws + n_kws), ("INNR", [n_innr]), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
+    r_mgefs, r_ench = rider_records() if RIDER_TEST else ([], None)
+    groups = [("KYWD", pa_kws + l_kws + p_kws + n_kws), ("INNR", [n_innr]), ("MGEF", r_mgefs), ("ENCH", [r_ench] if r_ench else []), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
               ("OMOD", pa_omods + l_omods + p_omods), ("MISC", l_miscs + p_miscs), ("COBJ", [base_recipe()] + pa_cobjs + l_cobjs + p_cobjs)]
     # one id, one record: a collision would silently overwrite a record in game
     seen = {}
@@ -402,6 +431,7 @@ def build():
             seen[fid] = tag
     print("Assault.esp: %d records (%s); %d piece models on %d pieces, %d lining options, %d paints" % (
         len(seen), ", ".join("%s %d" % (t, len(r)) for t, r in groups), len(kits.models()), len(kits.PIECES), len(l_omods), len(PAINTS)))
+    groups = [(t, r) for t, r in groups if r]
     count = sum(len(r) for _, r in groups) + len(groups)
     header = record("TES4", 0, b"".join([
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
