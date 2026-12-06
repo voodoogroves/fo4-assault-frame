@@ -45,8 +45,8 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Chest | Barbaric Toxic | 12 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Chest | Merciless Serrated | 13 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Chest | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Chest | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
-| Chest | Warmonger Serrated Storage | 14 | 0 | | 8 | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | assumed: the Warmonger plate's |
+| Chest | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | verified against the part's own enchantment |
+| Chest | Warmonger Serrated Storage | 14 | 0 | | 8 | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | verified against the part's own enchantment |
 | Left Arm | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
 | Left Arm | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
 | Left Arm | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
@@ -111,12 +111,12 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Back | Merciless Toxic | 13 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Back | Fury | 12 | 0 | | 6.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 | the Barbaric rear |
 | Back | Warmonger Toxic | 14 | 0 | | 7.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
-| Back | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
-| Back | Warmonger Storage | 14 | 0 | | 8 | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | assumed: the Warmonger plate's |
+| Back | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | verified against the part's own enchantment |
+| Back | Warmonger Storage | 14 | 0 | | 8 | | Improves Damage Resistance. Increases carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive, 3 cloth | Armorer 4 | Wasteland | 39 | verified against the part's own enchantment |
 | Waist | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
 | Waist | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
-| Waist | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | assumed: the factory plate's |
-| Waist | Primal Storage | 5 | 0 | | 4 | | Improves Damage Resistance. Increases carrying capacity. | | 2 steel, 1 screws, 2 copper, 3 cloth | none | Wasteland | 15 | assumed: Primal's |
+| Waist | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | verified against the part's own enchantment |
+| Waist | Primal Storage | 5 | 0 | | 4 | | Improves Damage Resistance. Increases carrying capacity. | | 2 steel, 1 screws, 2 copper, 3 cloth | none | Wasteland | 15 | verified against the part's own enchantment |
 
 ## Compared with the standard Assaultron (2026-12-06; read from `Fallout4.esm` and `DLCRobot.esm`)
 
@@ -157,6 +157,10 @@ For scale: the 0.8 calibration targets were 200 (Hydraulic) and 170 (Warmonger),
 
 **Do bleed, poison and radiation stack on a robot? Yes, additively.** Each part carries an enchantment that adds **+1** to one shared value per effect (`DLC01Bot_BleedDamage_AV`, `..._PoisonDamage_AV`, `..._RadsDamage_AV`; Voltaic's energy adds +2 a part to `..._EnergyDamage_AV`, and the robot's perk turns that into 1% of each hit a point). Four bleed parts make a bleed worth four points, not four separate bleeds. Melee damage parts are the same kind of sum: "Fortify melee damage" of +5%, +10% or +50% a part. **Our 0.8 riders did not do this**: they were separate on-hit perks, and only one applied per hit. To stack on the player, the shared-value approach is the one that does (each piece adds points to one value of ours, and one effect reads it); whether the game lets us read such a value in a hit effect needs testing.
 
+## Checked against the robot's own parts (2026-12-06)
+
+Every DR and ER in this table was compared with the **enchantment on the robot part itself** (`DLC01EnchBot_FortifyResistDamage<set>` and its energy twin, read from `DLCRobot.esm`): **all 83 models match, with no differences**, including the six storage parts (Factory Storage is the factory plate's 4 / 2, Warmonger storage the Warmonger plate's 14, Primal Storage Primal's 5). The robot's values per set: Standard 4 / 2, Construction 01 16 / 16, 09 20 / 20, 10 25 / 25, Wasteland 01 to 10 from 5 to 14 (damage only; 11 to 15 also exist). So a robot built from the same parts gets exactly these numbers on top of its own 10 / 10 base, which the frame matches.
+
 ## To settle (for the owner; nothing here is decided)
 
 1. **Scale.** The robot's numbers are small next to the 0.8 player totals, which came out near 1.25 times the robot's per-piece sums: a full Hydraulic outfit is 175 here (185 with the frame's 10), against 200 in 0.8; a full Warmonger is 84 (94 with the frame), against 170. Wasteland kits are the low end by design in the robot's own list; do you want a flat multiplier (about 1.25 to 2), a per-tier one, or the raw numbers?
@@ -165,7 +169,7 @@ For scale: the 0.8 calibration targets were 200 (Hydraulic) and 170 (Warmonger),
 4. **The riders** (bleed, poison, irradiate, stagger, energy damage, more melee damage): per piece as the robot has them, or on the right arm only? 0.8 found several hit perks on one item apply only one rider per hit; across several worn pieces it is untested. Radiation riders were too brief to confirm in 0.8.
 5. **Weight and value** are blank: the robot parts have neither.
 6. **Gates.** The *Perks* and *Earliest level* columns are the robot recipes'; our pieces would be gated by the robot workbench being craftable (as the frame is) plus these perks. 0.8 asked for Armorer plus one of Science, Blacksmith or Robotics Expert; the robot asks for Armorer alone on most parts. Which?
-7. **Assumed rows.** The storage parts' DR / ER are the plate's (the game does not list them separately here); check one in game before relying on it. **Fury** is a mix and has no robot number: it takes the Merciless arm's and the Barbaric rear's.
+7. **Storage rows** are verified (the parts carry the same enchantments as their plates). **Fury** is a mix and has no robot number: it takes the Merciless arm's and the Barbaric rear's.
 8. **Materials.** The robot's costs are for a robot (one or two steel per part) and tiny next to our one-steel placeholders; use them as they are, or scale?
 
 ### Owner's answers (2026-12-06)
