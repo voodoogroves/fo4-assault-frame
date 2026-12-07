@@ -47,7 +47,7 @@ def parts(path):
 
 
 def main():
-    folder = os.path.join(sys.argv[1], "Meshes/Assault/Armor")
+    folder = os.path.join(sys.argv[1], "Meshes/assaultron-armor/Armor")
     for name in MODELS:
         src = os.path.join(folder, name + ".nif")
         if not os.path.exists(src):

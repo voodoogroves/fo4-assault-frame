@@ -12,18 +12,18 @@ import buildplugin as B  # noqa: E402
 
 def main():
     mod = sys.argv[1]
-    folder = os.path.join(mod, "Meshes/Assault/Armor")
+    folder = os.path.join(mod, "Meshes/assaultron-armor/Armor")
     bad, used = [], set()
     for addon, slot, model, first_person in B.addon_plan():
         for stem in ([model] + ([model + "_1st"] if first_person else [])):
             used.add(stem + ".nif")
             if not os.path.exists(os.path.join(folder, stem + ".nif")):
                 bad.append("%08X %s.nif" % (addon, stem))
-    used |= {"AssaultChassis.nif", "AssaultChassis_1st.nif", "AssaultPlateChest.nif"}      # the frame's body, and the combined factory chest plate the ground model is made from
-    if not os.path.exists(os.path.join(mod, "Assault.esp")):
-        bad.append("Assault.esp")
-    if not os.path.exists(os.path.join(mod, "Meshes/Assault/AssaultFrameGO.nif")):
-        bad.append("Meshes/Assault/AssaultFrameGO.nif (the frame's ground model)")
+    used |= {"AssaultChassis.nif", "AssaultChassis_1st.nif"}           # the frame's body (and its first-person model)
+    if not os.path.exists(os.path.join(mod, "assaultron-armor.esp")):
+        bad.append("assaultron-armor.esp")
+    if not os.path.exists(os.path.join(mod, "Meshes/assaultron-armor/AssaultFrameGO.nif")):
+        bad.append("Meshes/assaultron-armor/AssaultFrameGO.nif (the frame's ground model)")
     orphans = sorted(f for f in os.listdir(folder) if f.endswith(".nif") and f not in used)
     if orphans:
         print("check_build: %d model files are written but not used by any piece: %s" % (len(orphans), ", ".join(orphans)))

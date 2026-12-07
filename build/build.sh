@@ -16,7 +16,7 @@ EXTRACT="$OUT/extracted"
 MOD="$OUT/Assault"
 # Clean only what this script recreates: the extracted folder also holds the Warmonger and stealth-dominator study meshes.
 rm -rf "$EXTRACT/robot" "$EXTRACT/wet" "${MOD:?}"
-mkdir -p "$EXTRACT/robot" "$EXTRACT/wet" "$EXTRACT/stealth-dominator" "$MOD/Meshes/Assault/Armor"
+mkdir -p "$EXTRACT/robot" "$EXTRACT/wet" "$EXTRACT/stealth-dominator" "$MOD/Meshes/assaultron-armor/Armor"
 # The Hydraulic frame parts, and the Marine wetsuit (the container model and the body's skin, neck and forearms).
 (cd "$EXTRACT/robot" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronconstruction >/dev/null)
 (cd "$EXTRACT/wet" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/foutfit.nif >/dev/null)
@@ -27,14 +27,14 @@ mkdir -p "$EXTRACT/robot" "$EXTRACT/wet" "$EXTRACT/stealth-dominator" "$MOD/Mesh
 rm -rf "${EXTRACT:?}/wasteland-all"; mkdir -p "$EXTRACT/wasteland-all"
 mkdir -p "$EXTRACT/satchel" && (cd "$EXTRACT/satchel" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronsatchel frontsatchelarmorassaultron rearsatchelarmorassaultron >/dev/null)
 (cd "$EXTRACT/wasteland-all" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- assaultronwasteland >/dev/null)
-python3 -I "$HERE/writebody.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
-python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor"
-python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 01
-python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" 09
-for T in sf sw w10 w09 w08 w07 w06 w05 w04 w03 w02 w01 kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/Assault/Armor" $T; done
+python3 -I "$HERE/writebody.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor"
+python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor"
+python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor" 01
+python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor" 09
+for T in sf sw w10 w09 w08 w07 w06 w05 w04 w03 w02 w01 kfury; do python3 -I "$HERE/writehydra.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor" $T; done
 # vanilla names and descriptions for the cloned lining mods (the plugin reads them at build time)
 (cd "$EXTRACT" && "$BAUNPACK" "$FO4/Data/Fallout4 - Interface.ba2" -- strings/fallout4_en >/dev/null)
-ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/Assault.esp"
+ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/assaultron-armor.esp"
 # the forearm armor's recoloured material and texture (the metal armor's, matched to the plating's colour) (the heavy forearm's spike and clasps use it)
 mkdir -p "$EXTRACT/matcmp" "$EXTRACT/texcmp"
 (cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/Fallout4 - Materials.ba2" -- materials/armor/metal/metalarmor1 >/dev/null)
@@ -43,6 +43,8 @@ python3 -I "$HERE/makeforearm.py" "$EXTRACT" "$MOD"
 # the frame's ground and workbench model (a static copy of the chassis and plates in the shell of the wetsuit's own ground model)
 mkdir -p "$EXTRACT/coast" && (cd "$EXTRACT/coast" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/outfitgo.nif >/dev/null)
 python3 -I "$HERE/make_ground.py" "$MOD" "$EXTRACT/coast/meshes/dlc03/armor/combatunderarmor/outfitgo.nif"
+# the combined factory chest plate was only the ground model's source: it is not part of the mod, so it is not shipped
+rm -f "$MOD/Meshes/assaultron-armor/Armor/AssaultPlateChest.nif"
 # first-person arm models without the Voltaic hose and the Warmonger shoulder plates
 python3 -I "$HERE/make1st.py" "$MOD"
 # the rider probe (a console test tool, not part of the mod): compiled beforehand with build/compile.sh Assault:RiderProbe; shipped only with the rider test build
