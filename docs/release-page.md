@@ -11,7 +11,7 @@ The text and settings for the Nexus upload (draft 2026-12-07, version 1.0). The 
 | Version | 1.0 |
 | File | `assaultron-armor-1.0.zip` (about 5.5 MB; build and checksums in `docs/releases/1.0.md`) |
 | Requirement | Automatron and Far Harbor DLC |
-| AI tags | **AI-Generated Content** (as Regalia; the scripts were written by Claude) and **AI Media** if the screenshots count: owner's call |
+| AI tags | **AI-Generated Content** Scripts were written with Claude; No AI-generated media used - only in-game content |
 | AI training permission | Ask Me |
 | Forks / parallel versions | Ask Me |
 | Other asset permissions | The most restrictive choices that match "Permissions" in the notes; no use in sold or paid content |
@@ -20,7 +20,7 @@ The text and settings for the Nexus upload (draft 2026-12-07, version 1.0). The 
 
 ## Summary (short field, limit 350 characters; 299 used)
 
-Wear the Assaultron's own metal body: a frame plus seven armor pieces built from every robot workbench kit, Factory to Warmonger. Paint every piece, add a module (Tesla Coils, Radiation Coils, Infiltration Systems), and craft it all with the robot's own resistances, effects and recipes. No scripts.
+Cosplay as an assaultron! Wear assaultron armor, from default Factory to Warmonger! Paint every piece, add a module (Tesla Coils, Radiation Coils, Infiltration Systems), and craft it all with the robot's own resistances, effects and recipes. No scripts.
 
 ## Description
 
