@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dump every name and description the built plugin carries into one markdown file, for the owner to read and edit.
 
-  python3 -I dump_text.py Assault.esp OUT.md
+  python3 -I dump_text.py assaultron-armor.esp OUT.md
 
 Edits to the markdown are applied by hand to buildplugin.py / docs/values.md ("Robot effect" column) / kits.py; this script only reads."""
 import os

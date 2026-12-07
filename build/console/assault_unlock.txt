@@ -1,0 +1,61 @@
+setstage DLC01MQ01 3000
+set o_DLC01Bot_Arm_Assaultron_Limb_Left_Global to 1
+set co_DLC01Bot_Head_Robobrain_Jezebel_Global to 1
+set co_DLC01Bot_Torso_Sentry_Armor_Construction_Global to 1
+set co_DLC01Bot_Torso_Robobrain_Armor_Construction_Global to 1
+set co_DLC01Bot_Torso_Protectron_Armor_Construction_Global to 1
+set co_DLC01Bot_Torso_MrHandy_Armor_Construction_Global to 1
+set co_DLC01Bot_Torso_Assaultron_Armor_Construction_Global to 1
+set co_DLC01Bot_Misc_MQ02RadarBeacon_Global to 1
+set co_DLC01Bot_Misc_MQ05MSAT_Global to 1
+set co_DLC01Bot_Hand_LightningGun_Global to 1
+set co_DLC01Bot_Torso_Robobrain_Armor_Wasteland_Global to 1
+set co_DLC01Bot_Torso_Protectron_Armor_Wasteland_Global to 1
+set co_DLC01Bot_Torso_MrHandy_Armor_Wasteland_Global to 1
+set co_DLC01Bot_Torso_Assaultron_Armor_Wasteland_Global to 1
+set co_DLC01Bot_Arm_Sentry_ChanceNone to 1
+set co_DLC01Bot_Arm_RoboBrain_ChanceNone to 1
+set co_DLC01Bot_Arm_Protectron_ChanceNone to 1
+set co_DLC01Bot_Arm_Assaultron_ChanceNone to 1
+set co_DLC01Bot_Torso_RoboBrain_Global to 1
+set co_DLC01Bot_Legs_RoboBrain_Global to 1
+set co_DLC01Bot_Head_RoboBrain_Global to 1
+set co_DLC01Bot_Torso_Sentry_Armor_Wasteland_Global to 1
+set co_DLC01Bot_Legs_Sentry_Global to 1
+set co_DLC01Bot_Torso_Sentry_Global to 1
+set co_DLC01Bot_Head_Sentry_Global to 1
+set co_DLC01Bot_Legs_Protectron_Global to 1
+set co_DLC01Bot_Torso_Protectron_Global to 1
+set co_DLC01Bot_Legs_Assaultron_Global to 1
+set co_DLC01Bot_Torso_Assaultron_Global to 1
+set co_DLC01Bot_Head_Protectron_Global to 1
+set co_DLC01Bot_Head_Assaultron_Global to 1
+set co_DLC01Bot_Arm_RoboBrain_Global to 1
+set co_DLC01Bot_Arm_Sentry_Global to 1
+set co_DLC01Bot_Arm_Protectron_Global to 1
+set co_DLC01Bot_Arm_Assaultron_Global to 1
+player.addperk 0004B254
+player.addperk 0004B255
+player.addperk 0004B256
+player.addperk 001797EA
+player.addperk 000264D9
+player.addperk 000264DA
+player.addperk 000264DB
+player.addperk 0016578F
+player.addperk 0004D889
+player.addperk 00065E64
+player.addperk 001ACF96
+player.addperk 0004B253
+player.addperk 0004B26A
+player.addperk 000264D8
+player.additem 0001FABD 200
+player.additem 0001FAB9 200
+player.additem 0001FA9A 200
+player.additem 0001FAA5 200
+player.additem 0001FA91 200
+player.additem 0001FA9C 200
+player.additem 0003D294 200
+player.additem 0001FA9B 200
+player.additem 0001FAB3 200
+player.additem 0001FAA0 200
+player.additem 001223C7 200

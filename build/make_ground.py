@@ -49,7 +49,7 @@ def shapes_of(path):
 
 def main():
     mod, ground = sys.argv[1], sys.argv[2]
-    folder = os.path.join(mod, "Meshes/Assault/Armor")
+    folder = os.path.join(mod, "Meshes/assaultron-armor/Armor")
     shapes = []
     for part in PARTS:
         shapes += shapes_of(os.path.join(folder, part + ".nif"))
@@ -119,7 +119,7 @@ def main():
     for b in blocks:
         data += b
     data += WF.ints(1, 0)
-    out = os.path.join(mod, "Meshes/Assault", OUT_NAME)
+    out = os.path.join(mod, "Meshes/assaultron-armor", OUT_NAME)
     with open(out, "wb") as f:
         f.write(data)
     check = n.Nif(out)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Assault.esp, the v0.9 plugin (the piece-based design, docs/v0.9.md). Standard library only.
+"""Build assaultron-armor.esp, the v0.9 plugin (the piece-based design, docs/v0.9.md). Standard library only.
 
   python3 -I buildplugin.py OUT.esp
 
@@ -8,7 +8,7 @@ A light plugin with Fallout4.esm, DLCCoast.esm (the Marine wetsuit's gloves addo
 **The frame** is the Assaultron's own metal body as underarmor (slots 33 to 40, via the wetsuit's slots): paint only, with some poison and radiation resistance and base defenses.
 **Seven pieces** are each their own armor item over it: Chest (the front plate, slot 41), Left and Right Arm (42, 43), Left and Right Leg (44, 45), Back (56) and Waist (57). Each has a
 **Model** slot (one workbench mod per robot-workbench kit that has that part; `kits.py` is the table) and, for the chest, arms and legs, its own **Lining** slot (the vanilla metal
-armor linings, cloned at build time). Model files come from writebody.py and writehydra.py (Meshes\\Assault\\Armor\\<name>.nif), first-person arms from make1st.py.
+armor linings, cloned at build time). Model files come from writebody.py and writehydra.py (Meshes\\assaultron-armor\\Armor\\<name>.nif), first-person arms from make1st.py.
 
 **Ids are derived, never counted** (the 0.8 plugin counted them and ran out of room): see the layout below. A kit keeps its number k in every piece, so appending a kit changes no id.
 The 0.8 whole-frame Armor options, their hit effects and the old frame records are gone (owner, 2026-12-06: fresh start); the builder that made them is kept for reference in
@@ -53,7 +53,7 @@ BOUNDS = bytes.fromhex("8bffe4ff8bff75001c007500")
 PREVIEW = 0x00248D73                      # PTRN, as the Chinese Stealth armor
 NO_HASHES = bytes.fromhex("0400000000000000000000000000000000000000")
 DNAM_ADDON = bytes.fromhex("000000000200001700000000")
-FRAME_GROUND = "Assault\\AssaultFrameGO.nif"           # the frame's ground and workbench model (make_ground.py)
+FRAME_GROUND = "assaultron-armor\\AssaultFrameGO.nif"           # the frame's ground and workbench model (make_ground.py)
 WETSUIT_GLOVES = 0x0103A554                            # DLC03_AACombatUnderArmorGloves: Far Harbor's own gloves addon, worn with the frame's body
 WETSUIT_ADDONS = (0x0103A553, 0x0103A554)              # its body and gloves addons: the slots the frame claims are read from these
 ENERGY, RADIATION, POISON_DT = 0x00060A81, 0x00060A85, 0x00060A84      # damage types: energy, radiation exposure, poison
@@ -242,7 +242,7 @@ def wetsuit_slots():
 # ---- the frame ----
 def addon(formid, edid_, slot_mask, model, first_person):
     """An armor addon (ARMA) on a model of ours; `first_person` names its `_1st` model (MOD4 male, MOD5 female) or the game draws the full model at the camera."""
-    path = "Assault\\Armor\\%s.nif" % model
+    path = "assaultron-armor\\Armor\\%s.nif" % model
     return record("ARMA", formid, b"".join([
         text("EDID", edid_), sub("BOD2", struct.pack("<I", slot_mask)), sub("RNAM", struct.pack("<I", HUMAN)), sub("DNAM", DNAM_ADDON),
         text("MOD2", path), sub("MO2T", NO_HASHES), text("MOD3", path), sub("MO3T", NO_HASHES)]
@@ -636,7 +636,7 @@ def build():
             if fid in seen:
                 raise SystemExit("FAIL: id %08X is used twice (%s and %s)" % (fid, seen[fid], tag))
             seen[fid] = tag
-    print("Assault.esp: %d records (%s); %d piece models on %d pieces, %d lining options, %d paints" % (
+    print("assaultron-armor.esp: %d records (%s); %d piece models on %d pieces, %d lining options, %d paints" % (
         len(seen), ", ".join("%s %d" % (t, len(r)) for t, r in groups), len(kits.models()), len(kits.PIECES), len(l_omods), len(PAINTS)))
     groups = [(t, r) for t, r in groups if r]
     count = sum(len(r) for _, r in groups) + len(groups)

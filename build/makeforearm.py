@@ -4,8 +4,8 @@
   python3 -I makeforearm.py EXTRACTED MODDIR
 
 EXTRACTED/matcmp holds materials/armor/metal/metalarmor1.bgsm, EXTRACTED/texcmp holds textures/armor/metal/metalarmor1_d.dds (the vanilla metal armor's diffuse, BC1)
-and textures/actors/sentrybot/wastelandrobotkit_d.dds (the Wasteland plating's, BC3). Writes MODDIR/Textures/Assault/ForearmMetal_d.dds, the metal armor diffuse with every
-colour multiplied by a per-channel gain that matches its average colour to the plating's (measured at a low mip level), and MODDIR/Materials/Assault/ForearmMetal.BGSM, the metal
+and textures/actors/sentrybot/wastelandrobotkit_d.dds (the Wasteland plating's, BC3). Writes MODDIR/Textures/assaultron-armor/ForearmMetal_d.dds, the metal armor diffuse with every
+colour multiplied by a per-channel gain that matches its average colour to the plating's (measured at a low mip level), and MODDIR/Materials/assaultron-armor/ForearmMetal.BGSM, the metal
 armor material pointing at it (its normal and specular maps stay the vanilla ones: the forearm keeps the metal armor's own UVs). Recolouring a BC1 texture needs no decoding:
 the two endpoints of every block are scaled, across all mips, and the block mode (four colours when c0 > c1) is kept. The forearm is not painted with the frame: the paint swap names
 the wasteland material, which this is not. Output is game-derived: keep it out of every repo."""
@@ -108,18 +108,18 @@ def main():
     gains = [w / h for w, h in zip(want, have)]
     print("  forearm texture: metal armor mean (%.0f %.0f %.0f) -> plating (%.0f %.0f %.0f), gains (%.2f %.2f %.2f)" % (*have, *want, *gains))
     data, swapped = recolour_bc1(open(src, "rb").read(), gains)
-    os.makedirs(os.path.join(mod, "Textures/Assault"), exist_ok=True)
-    open(os.path.join(mod, "Textures/Assault/ForearmMetal_d.dds"), "wb").write(data)
-    check = os.path.join(mod, "Textures/Assault/ForearmMetal_d.dds")
+    os.makedirs(os.path.join(mod, "Textures/assaultron-armor"), exist_ok=True)
+    open(os.path.join(mod, "Textures/assaultron-armor/ForearmMetal_d.dds"), "wb").write(data)
+    check = os.path.join(mod, "Textures/assaultron-armor/ForearmMetal_d.dds")
     print("  wrote %s (%d bytes, %d blocks reordered); mean now (%.0f %.0f %.0f)" % (check, len(data), swapped, *mean_colour(check, 8)))
     bgsm = open(os.path.join(extracted, "matcmp/materials/armor/metal/metalarmor1.bgsm"), "rb").read()
-    old, new = b"Armor/Metal/MetalArmor1_d.dds", b"Assault/ForearmMetal_d.dds"
+    old, new = b"Armor/Metal/MetalArmor1_d.dds", b"assaultron-armor/ForearmMetal_d.dds"
     a = struct.pack("<I", len(old) + 1) + old + b"\0"
     if bgsm.count(a) != 1:
         raise SystemExit("FAIL: the diffuse path is not in the metal armor material exactly once")
-    os.makedirs(os.path.join(mod, "Materials/Assault"), exist_ok=True)
-    open(os.path.join(mod, "Materials/Assault/ForearmMetal.BGSM"), "wb").write(bgsm.replace(a, struct.pack("<I", len(new) + 1) + new + b"\0"))
-    print("  wrote Materials/Assault/ForearmMetal.BGSM")
+    os.makedirs(os.path.join(mod, "Materials/assaultron-armor"), exist_ok=True)
+    open(os.path.join(mod, "Materials/assaultron-armor/ForearmMetal.BGSM"), "wb").write(bgsm.replace(a, struct.pack("<I", len(new) + 1) + new + b"\0"))
+    print("  wrote Materials/assaultron-armor/ForearmMetal.BGSM")
 
 
 if __name__ == "__main__":

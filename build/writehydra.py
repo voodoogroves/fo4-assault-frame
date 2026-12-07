@@ -83,7 +83,7 @@ EXTRA_SCALE = {"kfury": 0.85}       # the added part scaled about the shoulder j
 # v0.9: kits offered only in part (the parts the old mixed frames used, and their other side), so only these models are written. Model suffix per piece.
 WANTED = {"w02": {"ArmLeft", "ArmRight", "LegLeft", "LegRight"}, "w04": {"Front", "ArmLeft", "ArmRight", "Back"}, "w08": {"Front", "ArmLeft", "ArmRight", "Back"}, "w05": {"Front", "ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"}, "w06": {"ArmLeft", "ArmRight", "LegLeft", "LegRight", "Back"},
           "w03": {"Front", "ArmLeft", "ArmRight", "Back"}, "w07": {"ArmLeft", "ArmRight", "Back"},
-          "sf": {"Front", "Back", "Waist"}, "sw": {"Front", "Back", "Waist"}, "kfury": {"ArmLeft", "ArmRight", "Back"}}
+          "sf": {"Front", "Back", "Waist"}, "sw": {"Front", "Back", "Waist"}, "kfury": {"Back"}}      # the back only (owner, 2026-12-06): Fury's arms are not built
 
 
 def models(tier):
@@ -222,12 +222,12 @@ def metal_forearm(kind, body_nif, arm_info, look, mode=None):
     if spike:
         sp = WF.plate_item(path, lambda info: rule(info) & spike, (material, "AssaultForearmSpike"), nodes, prefix="FArm")
         if SPIKE_LOOK == "recolour":
-            sp["material"] = "Materials\\Assault\\ForearmMetal.BGSM"
+            sp["material"] = "Materials\\assaultron-armor\\ForearmMetal.BGSM"
         extra = [sp]                                           # the vanilla UVs and weights, whichever material
         print("  forearm spike (%s): %d parts, %d vertices, material %s" % (kind, sp["kept"], sp["count"], sp["material"]))
     mode = mode or FOREARM_LOOK
     if mode == "recolour":
-        item["material"] = "Materials\\Assault\\ForearmMetal.BGSM"
+        item["material"] = "Materials\\assaultron-armor\\ForearmMetal.BGSM"
         print("  forearm metal armor (%s): kept %d of %d parts, %d vertices, material %s (recoloured, its own UVs)" % (kind, item["kept"], item["of"], item["count"], item["material"]))
         return [item] + extra
     # the frame's own plating (owner, 2026-12-03: "the same texture as the main metal pieces"): its material and shader, and UVs projected round the forearm at the

@@ -65,7 +65,7 @@ def recipe(subs):
 
 
 def main():
-    recs = read(os.path.join(sys.argv[1], "Assault.esp"))
+    recs = read(os.path.join(sys.argv[1], "assaultron-armor.esp"))
     table = values.rows()
     bad = []
     for p, k, limb, side, slot, label, name, model in kits.models():
