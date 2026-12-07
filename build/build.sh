@@ -50,4 +50,6 @@ PEX="$HOME/Games/papyrus/out/Assault/RiderProbe.pex"
 if [ "${ASSAULT_RIDER_TEST:-0}" = "1" ] && [ -f "$PEX" ]; then mkdir -p "$MOD/Scripts/Assault" && cp "$PEX" "$MOD/Scripts/Assault/RiderProbe.pex"; fi
 # every model and first-person file the plugin names must exist
 python3 -I "$HERE/check_build.py" "$MOD"
+# the plugin must carry what docs/values.md says (resistances, weight, materials, perks, unlocks)
+python3 -I "$HERE/check_values.py" "$MOD"
 echo "built $MOD"

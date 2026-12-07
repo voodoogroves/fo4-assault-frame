@@ -38,7 +38,7 @@ KITS = (
     ("w07", "AssaultRough07", (None, "Brutal", None, "Brutal Spiked", None)),
     ("w08", "AssaultRough08", ("Barbaric Toxic", "Barbaric Spiked", None, "Barbaric Serrated", None)),
     ("w09", "AssaultRough09", ("Merciless Serrated", "Merciless Toxic", "Merciless Serrated", "Merciless Toxic", None)),
-    ("fury", "AssaultFury", (None, "Fury", None, "Fury", None)),
+    ("fury", "AssaultFury", (None, None, None, "Fury", None)),      # the back only (owner, 2026-12-06: the arms and the rest are not wanted); hidden from the workbench, see HIDDEN
     ("w10", "AssaultRough10", ("Warmonger Serrated", "Warmonger Serrated", "Warmonger Serrated", "Warmonger Toxic", None)),
     ("sf", "AssaultStoreFactory", ("Factory Storage", None, None, "Factory Storage", "Factory Storage")),
     ("sw", "AssaultStoreWarmonger", ("Warmonger Serrated Storage", None, None, "Warmonger Storage", "Primal Storage")),
@@ -51,7 +51,7 @@ DEFAULT_KEY = "plates"
 # prototype build (ASSAULT_RIDER_TEST=1) until the owner settles the numbers.
 RIDERS = {
     (0, 2): (('energy', 2),),
-    (0, 3): (('stagger', 1),),
+    (0, 3): (('stagger', 1),),      # the robot's own rung; skipped when buildplugin.STAGGER_OWN builds our own chain instead
     (0, 6): (('bleed', 1),),
     (0, 7): (('bleed', 1),),
     (0, 11): (('rads', 1),),
@@ -62,14 +62,12 @@ RIDERS = {
     (1, 7): (('poison', 1),),
     (1, 11): (('bleed', 1),),
     (1, 12): (('rads', 1),),
-    (1, 13): (('rads', 1),),
     (1, 14): (('bleed', 1),),
     (2, 2): (('energy', 2),),
     (2, 6): (('bleed', 1),),
     (2, 7): (('poison', 1),),
     (2, 11): (('bleed', 1),),
     (2, 12): (('rads', 1),),
-    (2, 13): (('rads', 1),),
     (2, 14): (('bleed', 1),),
     (3, 2): (('energy', 2),),
     (3, 12): (('bleed', 1),),
@@ -87,6 +85,34 @@ RIDERS = {
     (5, 14): (('rads', 1),),
 }
 
+
+# What each model adds beyond resistances and riders, read from the robot parts' own enchantments in DLCRobot.esm (2026-12-06): (piece index, kit index) -> (carry weight, melee damage, speed).
+# Carry weight is a flat number (the robot's Fortify Carry Weight 20 / 10 / Satchel 20), melee damage is the robot's +0.05 (5%) on each arm of Actuated, Voltaic and Hydraulic, speed is the
+# robot's Fortify Speed Mult 5 on the Actuated legs. **The robot's Wasteland plates reduce carrying capacity by 20 a piece; we do not** (owner, 2026-12-06: on survival the base capacity is
+# about 135, so a plate outfit would leave nothing to carry). The Hydraulic chest's description says it increases capacity but its part carries none, so it gets none.
+# pieces: 0 chest, 1 left arm, 2 right arm, 3 left leg, 4 right leg, 5 back, 6 waist; kits: 1 Actuated, 2 Voltaic, 3 Hydraulic, 15 Factory Storage, 16 Warmonger Storage.
+CARRY_WEIGHT_AV, SPEED_MULT_AV = 0x2DC, 0x2DA      # melee damage is a perk per arm (buildplugin.melee_records); the robot's own melee actor value did nothing on the player
+EXTRAS = {}
+for _k, _carry in ((1, 20), (2, 20), (3, 10)):
+    for _p in (3, 4, 5, 6):
+        EXTRAS[(_p, _k)] = [_carry, 0.0, 0.0]
+    for _p in (1, 2):
+        EXTRAS[(_p, _k)] = [0, 0.05, 0.0]
+    EXTRAS[(0, _k)] = [_carry, 0.0, 0.0]
+EXTRAS[(0, 3)] = [0, 0.0, 0.0]                                   # the Hydraulic chest carries no capacity of its own
+EXTRAS[(6, 1)] = [0, 0.0, 0.0]                                   # no Actuated or Voltaic waist exists
+EXTRAS[(6, 2)] = [0, 0.0, 0.0]
+for _p in (3, 4):
+    EXTRAS[(_p, 1)][2] = 5.0                                     # the Actuated legs: +5 speed
+for _k in (15, 16):
+    for _p in (0, 5, 6):
+        EXTRAS[(_p, _k)] = [20, 0.0, 0.0]
+
+# Models that exist but have no workbench recipe, so the armor workbench does not list them; their loose mod can still be given by the console (owner, 2026-12-06: Fury's back).
+HIDDEN = {(5, 13)}
+
+# Models with a chance to stagger a melee target (buildplugin.stagger_records): the Hydraulic chest. The robot's own stagger rung did not fire for the player in testing (2026-12-06).
+STAGGER = {(0, 3)}
 
 MAX_KITS = 24
 
