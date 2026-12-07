@@ -80,6 +80,10 @@ def main():
         val = sum(a for idx, vt, fn, a, f, g in got if idx == 5)
         if (dr, round(er), round(rr), round(wt, 2), val) != (row["dr"], row["er"], row["rr"], round(row["weight"], 2), row["value"]):
             bad.append("%s / %s: the mod adds DR %s ER %s RR %s weight %s value %s, the table says %s" % (label, name, dr, er, rr, wt, val, (row["dr"], row["er"], row["rr"], row["weight"], row["value"])))
+        if (p, k) in kits.HIDDEN:
+            if armo + 0x38 + k in recs:
+                bad.append("%s / %s: a hidden model has a recipe" % (label, name))
+            continue
         mats, perks, glob = recipe(recs[armo + 0x38 + k][1])
         want_mats = sorted((values.COMPONENTS[n], c) for n, c in row["materials"])
         want_perks = sorted(values.PERKS[x] for x in row["perks"])

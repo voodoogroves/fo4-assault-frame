@@ -25,7 +25,7 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Brutal; Brutal Spiked (w07) | 11 | 0 | 33 | 0 | 3 | Armorer 3 | 25 |
 | Barbaric Serrated; Barbaric Spiked; Barbaric Toxic (w08) | 12 | 0 | 48 | 0 | 4 | Armorer 3 | 25 |
 | Merciless Serrated; Merciless Toxic (w09) | 13 | 0 | 78 | 0 | 6 | Armorer 3 | 25 |
-| Fury (fury) | 13 | 0 | 38 | 0 | 3 | Armorer 3 | 25 |
+| Fury (fury) | 12 | 0 | 12 | 0 | 1 (back only, hidden) | Armorer 3 | 25 |
 | Warmonger Serrated; Warmonger Toxic (w10) | 14 | 0 | 84 | 0 | 6 | Armorer 4 | 39 |
 | Factory Storage (sf) | 4 | 2 | 12 | 6 | 3 | Armorer 1 | 15 |
 | Primal Storage; Warmonger Serrated Storage; Warmonger Storage (sw) | 14 | 0 | 33 | 0 | 3 | Armorer 4 | 39 |
@@ -50,8 +50,8 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Left Arm | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
 | Left Arm | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
 | Left Arm | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Left Arm | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Left Arm | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Left Arm | Hydraulic | 50 | 50 | | 6 | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 | includes the robot's matching hand armor (25 / 25); hands themselves are not made (2026-12-06) |
+| Left Arm | Primal | 10 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 | includes the robot's matching hand armor (5 / 0); hands themselves are not made (2026-12-06) |
 | Left Arm | Grim | 6 | 0 | | 4 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
 | Left Arm | Cruel Spiked | 7 | 0 | | 4 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
 | Left Arm | Wicked Noxious | 8 | 0 | | 4.5 | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
@@ -60,13 +60,12 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Left Arm | Brutal | 11 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Left Arm | Barbaric Spiked | 12 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Left Arm | Merciless Toxic | 13 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Left Arm | Fury | 13 | 0 | | 6.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 | Merciless arm; the Grim shoulder cap is ours |
-| Left Arm | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Left Arm | Warmonger Serrated | 28 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 | includes the robot's matching hand armor (14 / 0); hands themselves are not made (2026-12-06) |
 | Right Arm | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
 | Right Arm | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases melee damage. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
 | Right Arm | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy and melee damage. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
-| Right Arm | Hydraulic | 25 | 25 | | 6 | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |
-| Right Arm | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
+| Right Arm | Hydraulic | 50 | 50 | | 6 | | Improves Damage and Energy Resistance. Increases melee damage. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 | includes the robot's matching hand armor (25 / 25); hands themselves are not made (2026-12-06) |
+| Right Arm | Primal | 10 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 | includes the robot's matching hand armor (5 / 0); hands themselves are not made (2026-12-06) |
 | Right Arm | Grim | 6 | 0 | | 4 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 3 copper | none | Wasteland | 15 |  |
 | Right Arm | Cruel Spiked | 7 | 0 | | 4 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
 | Right Arm | Wicked Noxious | 8 | 0 | | 4.5 | | Melee targets are poisoned. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper | Armorer 1 | Wasteland | 15 |  |
@@ -75,8 +74,7 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Right Arm | Brutal | 11 | 0 | | 5 | | Improves Damage Resistance. Reduces carrying capacity. | | 3 steel, 1 screws, 2 copper, 1 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Right Arm | Barbaric Spiked | 12 | 0 | | 5.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 rubber, 2 copper, 2 adhesive | Armorer 3 | Wasteland | 25 |  |
 | Right Arm | Merciless Toxic | 13 | 0 | | 5.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 |  |
-| Right Arm | Fury | 13 | 0 | | 6.5 | | Melee targets are irradiated. Improves Damage Resistance. Reduces carrying capacity. | | 4 steel, 2 screws, 2 copper, 3 adhesive | Armorer 3 | Wasteland | 25 | Merciless arm; the Grim shoulder cap is ours |
-| Right Arm | Warmonger Serrated | 14 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 |  |
+| Right Arm | Warmonger Serrated | 28 | 0 | | 7.5 | | Melee targets bleed. Improves Damage Resistance. Reduces carrying capacity. | | 2 screws, 2 copper, 5 aluminum, 4 adhesive | Armorer 4 | Wasteland | 39 | includes the robot's matching hand armor (14 / 0); hands themselves are not made (2026-12-06) |
 | Left Leg | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
 | Left Leg | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
 | Left Leg | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |

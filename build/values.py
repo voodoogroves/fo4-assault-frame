@@ -10,7 +10,7 @@ TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "
 PIECE_LABELS = ("Chest", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "Back", "Waist")
 
 # the components the robot recipes use (Fallout4.esm), by the name the table uses
-COMPONENTS = {"steel": 0x1FABD, "rubber": 0x1FAB9, "ceramic": 0x1FA9A, "adhesive": 0x1FAA5, "screws": 0x3D294, "copper": 0x1FA9C, "aluminum": 0x1FA91, "cloth": 0x1223C7}
+COMPONENTS = {"steel": 0x1FABD, "rubber": 0x1FAB9, "ceramic": 0x1FA9A, "adhesive": 0x1FAA5, "screws": 0x3D294, "copper": 0x1FA9C, "aluminum": 0x1FA91, "cloth": 0x1223C7, "circuitry": 0x1FA9B, "nuclear": 0x1FAB3, "fiberoptics": 0x1FAA0}
 # the perk ranks the robot recipes ask for (HasPerk): Armorer 1 to 4, Science 1 to 4, Blacksmith 1 to 3, Robotics Expert 1 to 3
 PERKS = {("Armorer", 1): 0x0004B254, ("Armorer", 2): 0x0004B255, ("Armorer", 3): 0x0004B256, ("Armorer", 4): 0x001797EA,
          ("Science", 1): 0x000264D9, ("Science", 2): 0x000264DA, ("Science", 3): 0x000264DB, ("Science", 4): 0x0016578F,
@@ -47,5 +47,5 @@ def rows(path=TABLE):
             perks.append((m[1], int(m[2])))
         unlock = c[12] if c[12] in UNLOCK_GLOBALS else ""
         out[(piece, model)] = dict(dr=int(_number(c[3])), er=int(_number(c[4])), rr=int(_number(c[5])), weight=_number(c[6]), value=int(_number(c[7])),
-                                   materials=mats, perks=perks, unlock=unlock)
+                                   materials=mats, perks=perks, unlock=unlock, effect=c[8])
     return out
