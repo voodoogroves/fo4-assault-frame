@@ -169,7 +169,7 @@ For scale: the 0.8 calibration targets were 200 (Hydraulic) and 170 (Warmonger),
 ### Owner's answers (2026-12-06)
 
 1. **Scale:** perhaps a body upgrade on the frame (ballistic weave or another upgrade, with level gates) that raises resistance without changing the frame's look. To be looked at; not decided.
-2. **Energy resistance on the Wasteland plates:** same: look at it together with the body upgrade.
-3. **Carry weight:** to be looked at. **Inclined to turn every "increases melee damage" into a Strength bonus.**
+2. **Energy resistance on the Wasteland plates:** same: look at it together with the body upgrade or allow mods (Asbestos lining, etc.) to be used to increase energy resistance if desired.
+3. **Carry weight:** to be looked at. Full worst-case wasteland set has a 140 or so carry weight penalty; 5 pieces of deep pockets would offset some of this. Survival carry weight is the biggest problem. 
 4. **Riders:** do they stack on a robot? (Answered above: yes, additively.) To be worked through after the resistances.
 5. **Gates:** use what the robot workbench uses (the *Perks* and *Earliest level* columns). Anything we create ourselves (an advanced body, say) gets gates we choose.
