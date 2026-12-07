@@ -26,7 +26,7 @@ Vanilla female body only for now, though this also works on the Vanilla male - y
 ## What the pieces do
 
 - **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger. Every model's description says what it adds, in the robot's wording, with the numbers.
-- **Hand armor** is folded into the arms: the robot's Hydraulic, Primal and Warmonger hands give their resistance to the matching arm. I've kept the hands so you can, you know, use a weapon. 
+- **Hand armor** is folded into the arms: the robot's Hydraulic, Primal and Warmonger hands give their resistance to the matching arm. I've kept the hands so you can, you know, use a weapon. Post 1.0 I'll probably make the hands and armor a mod on the arms w/o a visualization (the current visualization is all 3 pronged claw, etc.)
 - **Melee damage:** +5% on each Actuated, Voltaic and Hydraulic arm, on one-handed, two-handed and unarmed weapons. NOTE: I suspect some of the riders will be too powerful on fast / very fast melee weapons and may re-scope to just work with unarmed (and make an unarmed version of the assaultron blade). 
 - **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used** (it would leave a survival-mode player with nothing to carry); see the questions below.
 - **Speed:** the Actuated legs make you a little faster - 5% each (this is the value from the robot workbench mod) and together are 10%. 
