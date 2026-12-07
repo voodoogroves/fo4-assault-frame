@@ -8,9 +8,9 @@ BE AN ASSAULTRON (kinda).
 
 The **Assaultron Frame** is an underarmor that replaces the player's body with the robot's torso, legs and arms (the head, hands and a neck collar stay yours, so guns and your face work as normal). Over it you can wear **seven pieces**, each with its own armor model slot: chest, back, waist, left and right arm, left and right leg. Every model is a replica of a robot workbench kit (Factory, Actuated, Voltaic, Hydraulic and the Wasteland plate tiers from Primal to Warmonger, named as the workbench names them), 81 models in all. Paint comes from the robot workbench's 18 colors, and every piece takes its own paint. The chest, arms and legs each take the game's own metal armor lining mods (dense, strengthened, etc.). 
 
-The frame takes a **module**: Default (nothing), Tesla Coils, Radiation Coils or Infiltration Systems, and the frame is named for the module it carries ("Tesla Assaultron Frame"). The stealth one is tweaked to instead of being a stealth field, provide a stealth-like function (similar to Chinese Stealth Suit / Power Armor)
+The frame takes a **module**: Default (nothing), Tesla Coils, Radiation Coils or Infiltration Systems, and the frame is named for the module it carries ("Tesla Assaultron Frame"). The stealth one is tweaked: instead of a stealth field, it provides a stealth-like function (similar to the Chinese Stealth Suit / Power Armor).
 
-Vanilla female body only for now, though this also works on the Vanilla male - you just will look like an assaultron ;-) 
+Vanilla female body only for now, though this also works on the Vanilla male - you will just look like an Assaultron ;-) 
 
 ## What you need
 
@@ -32,7 +32,7 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 - **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger (unconfirmed, see Known issues). Every model's description says what it adds, with the numbers.
 - **Hand armor** is folded into the arms, using the hand armor the Assaultron's robot workbench offers (Primal Plate 5, Sinister Plate 14, Hydraulic Frame 25 / 25 damage resistance): the Grim, Cruel and Wicked arms take the Primal hand, Sinister and every heavier Wasteland arm take the Sinister hand, and the Hydraulic arms take the Hydraulic hand. Factory, Actuated and Voltaic arms have none yet. I've kept the hands so you can, you know, use a weapon. Post 1.0 I plan a hand armor slot on each arm, but as there was extra fitting and strangeness I didn't include that in this release. 
 - **Melee damage:** +5% on each Actuated, Voltaic and Hydraulic arm, on one-handed, two-handed and unarmed weapons. NOTE: I suspect some of the riders will be too powerful on fast / very fast melee weapons and may re-scope to just work with unarmed (and make an unarmed version of the assaultron blade). 
-- **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used** It would leave a survival-mode player with no ability to carry anything; see the questions below.
+- **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used.** It would leave a survival-mode player with no ability to carry anything; see the questions below.
 - **Speed:** the Actuated legs make you a little faster - 5% each (this is the value from the robot workbench mod) and together are 10%. 
 - The frame itself gives +2 Strength, 10 damage and energy resistance, 500 radiation resistance (a damaged Hazmat Suit's value) and 25 poison resistance. Assaultrons are immune to radiation and poison, but that seemed too much; we can adjust in later versions based on feedback.
 
@@ -50,7 +50,7 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 
 I would like feedback on:
 
-1. **Locking the pieces to the frame** underarmor, or leaving them usable over other underarmors. Refitting other armors on top of the assaultron body, while fun, would be tedious. I am considering a small mechanic that helps activate the on/off capability. 
+1. **Locking the pieces to the frame** underarmor, or leaving them usable over other underarmors. Refitting other armors on top of the Assaultron body, while fun, would be tedious. I am considering a small mechanic that helps activate the on/off capability. 
 2. **Keeping or dropping the armor linings** (Weighted, Strengthened, Dense, Pocketed, Deep Pocketed, Lighter Build, Ultra-Light Build and the rest). Some may be too strong; however some may be necessary to really deal with weight in survival. 
 3. **How to handle radiation** on the frame (it is a machine body: no RadAway? a slow decay? higher resistance?).
 4. **How to handle survival mode and any tuning**, including the carry-weight penalties we are not using. I've not included the carry weight penalties from the wasteland pieces (Primal, Warmonger, etc.). You could end up with about 140-160 reduction in carry weight just equipping them all. As a player, especially on survival, this would make them pretty useless. See feedback item 2 above. Also considering how this would / should interact with stimpacks, robot repair kits, chems, etc. Right now these all work "as human".

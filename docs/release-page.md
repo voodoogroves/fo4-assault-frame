@@ -28,11 +28,28 @@ Paste `docs/release-notes-1.0.md` from "What it is" down (headings as bold text)
 
 ## Tagline (Bethesda.net, limit 180; 178 used; the owner's wording, 2026-12-07)
 
-Cosplay as an Assaultron - assaultron body underarmor, seven armor locations, 81 models, 18 paints, and Tesla, Radiation or Infiltration modules. Needs Automatron and Far Harbor.
+Cosplay as an Assaultron - Assaultron body underarmor, seven armor locations, 81 models, 18 paints, and Tesla, Radiation or Infiltration modules. Needs Automatron and Far Harbor.
+
+## Bethesda.net: the release notes field (draft 2026-12-07)
+
+```
+1.0 - First release. Initial PlayStation release; not yet tested on PlayStation by the author.
+
+- Assaultron Frame (underarmor) plus seven armor pieces: chest, back, waist, left and right arm, left and right leg.
+- 81 models from every robot workbench kit, Factory to Warmonger, each with the robot's own resistances, effects and recipes.
+- Paint on every piece (18 colors) and the game's armor linings on the chest, arms and legs.
+- Frame modules: Default, Tesla Coils, Radiation Coils and Infiltration Systems.
+- Hand armor folded into the arms; +5% melee damage on Actuated, Voltaic and Hydraulic arms.
+- Craft everything at the Chemistry Station in the MISC - ASSAULTRON ARMOR tab. No scripts.
+
+Known issues: Hydraulic chest stagger is unconfirmed; pieces can be worn without the frame; backpacks can clip through the Back piece.
+```
+
+The Full Description for that page is `docs/bethesda-description.txt` (generated from `docs/release-notes-1.0.md`; the title image is 1280 x 723, made with `build/title/make-title.sh SHOT OUT 70`).
 
 ## Title image (chosen 2026-12-07)
 
-The lead image is the yellow Hydraulic set screenshot (`work/renders/screenshots/2026-12-07-hydraulic-yellow-42.png`) with the **"Assaultron Armor / voodoogroves" plate** laid in the top-left corner: `work/renders/title-image-FINAL.png` (git-ignored). The plate is **drawn from code** (`build/title/title-plate.html`: vector shapes, a grain filter and text, rendered by Chrome and overlaid with FFmpeg; `build/title/make-title.sh` rebuilds it). Label for the page: *Title overlay drawn with code written by Claude (vector shapes and text, no image-generation model); screenshots are in-game.* AI tag: no generative image content, so nothing to tick for media.
+The lead image is the yellow Hydraulic set screenshot (`work/renders/screenshots/2026-12-07-hydraulic-yellow-42.png`) with the **"Assaultron Armor / voodoogroves" plate** laid in the top-left corner: `work/renders/title-image-FINAL.png` (git-ignored). The plate is **drawn from code** (`build/title/title-plate.html`: vector shapes, a grain filter and text, rendered by Chrome and overlaid with FFmpeg; `build/title/make-title.sh` rebuilds it). Bethesda.net wants **1280 x 723**: `work/renders/title-image-1280x723.png` (the screenshot cropped 70 px from the top so the whole figure shows, plate at the top-left). Label for the page: *Title overlay drawn with code written by Claude (vector shapes and text, no image-generation model); screenshots are in-game.* AI tag: no generative image content, so nothing to tick for media.
 
 ## Screenshots
 
