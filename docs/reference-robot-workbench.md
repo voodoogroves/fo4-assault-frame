@@ -1,0 +1,8 @@
+# Reference: what the robot workbench shows (owner's screenshots, 2026-12-07)
+
+Screenshots are kept in `work/renders/workbench-reference/` (git-ignored; `robot-workbench-26.png` to `-30.png`). The workbench makes a base Automatron first; then each part is swapped to the Assaultron's.
+
+- **Build screen** (26): a whole configured robot costs rubber 6, circuitry 6, ceramic 9, aluminum 11, adhesive 8; stats damage resist 25, energy 5, damage 21 / 21, carry weight 350, health 400. This is the whole robot with its selected parts and mods, not a bare body.
+- **Assaultron hand armor, both hands** (27, 28, 30): the only choices are **No Hand Armor, Primal Plate, Sinister Plate and Hydraulic Frame** (`Primal` 5, `Sinister` 14, `Hydraulic` 25 / 25 damage and energy). The stealth blade hand has the same armor choices. The Protectron's and RoboBrain's Factory, Actuated, Cruel, Savage and Merciless hand armors do not appear for the Assaultron.
+- **Readings** (all Assaultron, no head): damage resist 25, energy 5 (27, left hand slot, carry 280, health 410); damage resist 50, energy 30 once an arm armor is Hydraulic (28 to 30; carry weight 210 then 110, health 415 then 460). A claw reads damage 56 and a stealth blade 88; a shishkebab 22 / 61. These totals include the robot's own bonuses (the arms' melee damage and its Strength); the owner's estimate is that a claw's base is about 23 to 26 at Strength 10 to 12, the stealth blade about half of 88. To look at again for the future unarmed "Assaultron claw" weapon.
+- Owner's note: the frame's damage resist and energy resist (10 / 10) may be worth comparing with the workbench's bare Assaultron body (25 / 5 in these screens) later.

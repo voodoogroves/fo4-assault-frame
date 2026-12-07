@@ -1,6 +1,6 @@
 # Every name and description in the mod
 
-Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **Name** and **Description** columns and tell the assistant; it applies them to the build. Model descriptions are the robot part's own wording from `docs/values.md` plus our numbers; linings are vanilla's text.
+Generated from the built plugin (`build/dump_text.py`), 2026-12-07. Edit the **Name** and **Description** columns and tell the assistant; it applies them to the build. Model descriptions are the robot part's own wording from `docs/values.md` plus our numbers; linings are vanilla's text.
 
 ## Tab and slots (16)
 
@@ -34,15 +34,15 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceLeftLeg | Assaultron Left Leg | An Assaultron left leg worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
 | AssaultPieceRightLeg | Assaultron Right Leg | An Assaultron right leg worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
 | AssaultPieceBack | Assaultron Back | An Assaultron back worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
-| AssaultPieceWaist | Assaultron Waist | An Assaultron waist worn over the Assaultron Frame.Armor model and color selectable at the armor workbench. |
+| AssaultPieceWaist | Assaultron Waist | An Assaultron waist worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
 
 ## Models (81)
 
 | Id (EDID) | Name | Description |
 |---|---|---|
 | AssaultPieceChest_AssaultPlateFront | Factory | Improves Damage and Energy Resistance. |
-| AssaultPieceChest_AssaultActuatedFront | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +20. |
-| AssaultPieceChest_AssaultVoltaicFront | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. Carry weight +20. |
+| AssaultPieceChest_AssaultActuatedFront | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity (+20). |
+| AssaultPieceChest_AssaultVoltaicFront | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity (+20). |
 | AssaultPieceChest_AssaultHydraFront | Hydraulic | Chance for increased stagger on melee targets. Improves Damage and Energy Resistance. |
 | AssaultPieceChest_AssaultRough01Front | Primal | Improves Damage Resistance. |
 | AssaultPieceChest_AssaultRough03Front | Cruel Spiked | Melee targets bleed. Improves Damage Resistance. |
@@ -51,12 +51,12 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceChest_AssaultRough08Front | Barbaric Toxic | Melee targets are irradiated. Improves Damage Resistance. |
 | AssaultPieceChest_AssaultRough09Front | Merciless Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceChest_AssaultRough10Front | Warmonger Serrated | Melee targets bleed. Improves Damage Resistance. |
-| AssaultPieceChest_AssaultStoreFactoryFront | Factory Storage | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +20. |
-| AssaultPieceChest_AssaultStoreWarmongerFront | Warmonger Serrated Storage | Improves Damage Resistance. Increases carrying capacity. Carry weight +20. |
+| AssaultPieceChest_AssaultStoreFactoryFront | Factory Storage | Improves Damage and Energy Resistance. Increases carrying capacity (+20). |
+| AssaultPieceChest_AssaultStoreWarmongerFront | Warmonger Serrated Storage | Improves Damage Resistance. Increases carrying capacity (+20). |
 | AssaultPieceLArm_AssaultPlateArmLeft | Factory | Improves Damage and Energy Resistance. |
-| AssaultPieceLArm_AssaultActuatedArmLeft | Actuated | Improves Damage and Energy Resistance. Increases melee damage. Melee damage +5%. |
-| AssaultPieceLArm_AssaultVoltaicArmLeft | Voltaic | Improves Damage and Energy Resistance. Increases Energy and melee damage. Melee damage +5%. |
-| AssaultPieceLArm_AssaultHydraArmLeft | Hydraulic | Improves Damage and Energy Resistance. Increases melee damage. Melee damage +5%. |
+| AssaultPieceLArm_AssaultActuatedArmLeft | Actuated | Improves Damage and Energy Resistance. Increases melee damage (+5%). |
+| AssaultPieceLArm_AssaultVoltaicArmLeft | Voltaic | Improves Damage and Energy Resistance. Increases Energy and melee damage (melee +5%). |
+| AssaultPieceLArm_AssaultHydraArmLeft | Hydraulic | Improves Damage and Energy Resistance. Increases melee damage (+5%). |
 | AssaultPieceLArm_AssaultRough01ArmLeft | Primal | Improves Damage Resistance. |
 | AssaultPieceLArm_AssaultRough02ArmLeft | Grim | Improves Damage Resistance. |
 | AssaultPieceLArm_AssaultRough03ArmLeft | Cruel Spiked | Melee targets bleed. Improves Damage Resistance. |
@@ -68,9 +68,9 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceLArm_AssaultRough09ArmLeft | Merciless Toxic | Melee targets are irradiated. Improves Damage Resistance. |
 | AssaultPieceLArm_AssaultRough10ArmLeft | Warmonger Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceRArm_AssaultPlateArmRight | Factory | Improves Damage and Energy Resistance. |
-| AssaultPieceRArm_AssaultActuatedArmRight | Actuated | Improves Damage and Energy Resistance. Increases melee damage. Melee damage +5%. |
-| AssaultPieceRArm_AssaultVoltaicArmRight | Voltaic | Improves Damage and Energy Resistance. Increases Energy and melee damage. Melee damage +5%. |
-| AssaultPieceRArm_AssaultHydraArmRight | Hydraulic | Improves Damage and Energy Resistance. Increases melee damage. Melee damage +5%. |
+| AssaultPieceRArm_AssaultActuatedArmRight | Actuated | Improves Damage and Energy Resistance. Increases melee damage (+5%). |
+| AssaultPieceRArm_AssaultVoltaicArmRight | Voltaic | Improves Damage and Energy Resistance. Increases Energy and melee damage (melee +5%). |
+| AssaultPieceRArm_AssaultHydraArmRight | Hydraulic | Improves Damage and Energy Resistance. Increases melee damage (+5%). |
 | AssaultPieceRArm_AssaultRough01ArmRight | Primal | Improves Damage Resistance. |
 | AssaultPieceRArm_AssaultRough02ArmRight | Grim | Improves Damage Resistance. |
 | AssaultPieceRArm_AssaultRough03ArmRight | Cruel Spiked | Melee targets bleed. Improves Damage Resistance. |
@@ -82,9 +82,9 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceRArm_AssaultRough09ArmRight | Merciless Toxic | Melee targets are irradiated. Improves Damage Resistance. |
 | AssaultPieceRArm_AssaultRough10ArmRight | Warmonger Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceLLeg_AssaultPlateLegLeft | Factory | Improves Damage and Energy Resistance. |
-| AssaultPieceLLeg_AssaultActuatedLegLeft | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. Carry weight +20. Speed +5%. |
-| AssaultPieceLLeg_AssaultVoltaicLegLeft | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. Carry weight +20. |
-| AssaultPieceLLeg_AssaultHydraLegLeft | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +10. |
+| AssaultPieceLLeg_AssaultActuatedLegLeft | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity (+20) and movement speed (+5%). |
+| AssaultPieceLLeg_AssaultVoltaicLegLeft | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity (+20). |
+| AssaultPieceLLeg_AssaultHydraLegLeft | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity (+10). |
 | AssaultPieceLLeg_AssaultRough01LegLeft | Primal | Improves Damage Resistance. |
 | AssaultPieceLLeg_AssaultRough02LegLeft | Grim | Improves Damage Resistance. |
 | AssaultPieceLLeg_AssaultRough05LegLeft | Sinister | Improves Damage Resistance. |
@@ -92,9 +92,9 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceLLeg_AssaultRough09LegLeft | Merciless Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceLLeg_AssaultRough10LegLeft | Warmonger Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceRLeg_AssaultPlateLegRight | Factory | Improves Damage and Energy Resistance. |
-| AssaultPieceRLeg_AssaultActuatedLegRight | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity and movement speed. Carry weight +20. Speed +5%. |
-| AssaultPieceRLeg_AssaultVoltaicLegRight | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. Carry weight +20. |
-| AssaultPieceRLeg_AssaultHydraLegRight | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +10. |
+| AssaultPieceRLeg_AssaultActuatedLegRight | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity (+20) and movement speed (+5%). |
+| AssaultPieceRLeg_AssaultVoltaicLegRight | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity (+20). |
+| AssaultPieceRLeg_AssaultHydraLegRight | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity (+10). |
 | AssaultPieceRLeg_AssaultRough01LegRight | Primal | Improves Damage Resistance. |
 | AssaultPieceRLeg_AssaultRough02LegRight | Grim | Improves Damage Resistance. |
 | AssaultPieceRLeg_AssaultRough05LegRight | Sinister | Improves Damage Resistance. |
@@ -102,9 +102,9 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceRLeg_AssaultRough09LegRight | Merciless Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceRLeg_AssaultRough10LegRight | Warmonger Serrated | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceBack_AssaultPlateBack | Factory | Improves Damage and Energy Resistance. |
-| AssaultPieceBack_AssaultActuatedBack | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +20. |
-| AssaultPieceBack_AssaultVoltaicBack | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. Carry weight +20. |
-| AssaultPieceBack_AssaultHydraBack | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +10. |
+| AssaultPieceBack_AssaultActuatedBack | Actuated | Improves Damage and Energy Resistance. Increases carrying capacity (+20). |
+| AssaultPieceBack_AssaultVoltaicBack | Voltaic | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity (+20). |
+| AssaultPieceBack_AssaultHydraBack | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity (+10). |
 | AssaultPieceBack_AssaultRough01Back | Primal | Improves Damage Resistance. |
 | AssaultPieceBack_AssaultRough03Back | Cruel Spiked | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceBack_AssaultRough04Back | Wicked Noxious | Melee targets are poisoned. Improves Damage Resistance. |
@@ -115,18 +115,18 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultPieceBack_AssaultRough09Back | Merciless Toxic | Melee targets are irradiated. Improves Damage Resistance. |
 | AssaultPieceBack_AssaultFuryBack | Fury | Melee targets bleed. Improves Damage Resistance. |
 | AssaultPieceBack_AssaultRough10Back | Warmonger Toxic | Melee targets are irradiated. Improves Damage Resistance. |
-| AssaultPieceBack_AssaultStoreFactoryBack | Factory Storage | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +20. |
-| AssaultPieceBack_AssaultStoreWarmongerBack | Warmonger Storage | Improves Damage Resistance. Increases carrying capacity. Carry weight +20. |
-| AssaultPieceWaist_AssaultHydraWaist | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +10. |
+| AssaultPieceBack_AssaultStoreFactoryBack | Factory Storage | Improves Damage and Energy Resistance. Increases carrying capacity (+20). |
+| AssaultPieceBack_AssaultStoreWarmongerBack | Warmonger Storage | Improves Damage Resistance. Increases carrying capacity (+20). |
+| AssaultPieceWaist_AssaultHydraWaist | Hydraulic | Improves Damage and Energy Resistance. Increases carrying capacity (+10). |
 | AssaultPieceWaist_AssaultRough01Waist | Primal | Improves Damage Resistance. |
-| AssaultPieceWaist_AssaultStoreFactoryWaist | Factory Storage | Improves Damage and Energy Resistance. Increases carrying capacity. Carry weight +20. |
-| AssaultPieceWaist_AssaultStoreWarmongerWaist | Primal Storage | Improves Damage Resistance. Increases carrying capacity. Carry weight +20. |
+| AssaultPieceWaist_AssaultStoreFactoryWaist | Factory Storage | Improves Damage and Energy Resistance. Increases carrying capacity (+20). |
+| AssaultPieceWaist_AssaultStoreWarmongerWaist | Primal Storage | Improves Damage Resistance. Increases carrying capacity (+20). |
 
 ## Frame modules (4)
 
 | Id (EDID) | Name | Description |
 |---|---|---|
-| AssaultChassis_Null | Null | No module installed. |
+| AssaultChassis_Default | Default | No module installed. |
 | AssaultChassis_TeslaCoils | Tesla Coils | Deals Energy damage to nearby enemies. |
 | AssaultChassis_RadiationCoils | Radiation Coils | Deals Radiation damage to nearby enemies. |
 | AssaultChassis_InfiltrationSystems | Infiltration Systems | Stealth field: 50% Chameleon while sneaking, with more than 1 action point. Moving while sneaking drains 2 action points. |
@@ -138,22 +138,22 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 | AssaultBodyMod | Assaultron Body | An Assaultron frame: Strength +2. |
 | AssaultPaint_Original | Original Finish | Default; dark weathered metal. |
 | AssaultPaint_NoPaint | No Paint | The workbench's unpainted look. |
-| AssaultPaint_GrayDk | Dark Gray Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Brown | Brown Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Black | Black Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_GreenDk | Dark Green Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Pink | Pink Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Yellow | Yellow Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_White | White Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Red | Red Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Orange | Orange Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Manila | Manila Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Gray | Gray Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_GreenOlive | Olive Green Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_BlueLt | Light Blue Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_BlueDk | Dark Blue Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Blue | Blue Paint | Paints the Assaultron plating, as the robot workbench does. |
-| AssaultPaint_Aqua | Aqua Paint | Paints the Assaultron plating, as the robot workbench does. |
+| AssaultPaint_GrayDk | Dark Gray Paint | Dark Gray Paint, as the robot workbench. |
+| AssaultPaint_Brown | Brown Paint | Brown Paint, as the robot workbench. |
+| AssaultPaint_Black | Black Paint | Black Paint, as the robot workbench. |
+| AssaultPaint_GreenDk | Dark Green Paint | Dark Green Paint, as the robot workbench. |
+| AssaultPaint_Pink | Pink Paint | Pink Paint, as the robot workbench. |
+| AssaultPaint_Yellow | Yellow Paint | Yellow Paint, as the robot workbench. |
+| AssaultPaint_White | White Paint | White Paint, as the robot workbench. |
+| AssaultPaint_Red | Red Paint | Red Paint, as the robot workbench. |
+| AssaultPaint_Orange | Orange Paint | Orange Paint, as the robot workbench. |
+| AssaultPaint_Manila | Manila Paint | Manila Paint, as the robot workbench. |
+| AssaultPaint_Gray | Gray Paint | Gray Paint, as the robot workbench. |
+| AssaultPaint_GreenOlive | Olive Green Paint | Olive Green Paint, as the robot workbench. |
+| AssaultPaint_BlueLt | Light Blue Paint | Light Blue Paint, as the robot workbench. |
+| AssaultPaint_BlueDk | Dark Blue Paint | Dark Blue Paint, as the robot workbench. |
+| AssaultPaint_Blue | Blue Paint | Blue Paint, as the robot workbench. |
+| AssaultPaint_Aqua | Aqua Paint | Aqua Paint, as the robot workbench. |
 
 ## Linings (52)
 
@@ -227,7 +227,7 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 
 | Id (EDID) | Name | Description |
 |---|---|---|
-| miscmod_AssaultChassis_Null | Null (Module) |  |
+| miscmod_AssaultChassis_Default | Default (Module) |  |
 | miscmod_AssaultChassis_TeslaCoils | Tesla Coils (Module) |  |
 | miscmod_AssaultChassis_RadiationCoils | Radiation Coils (Module) |  |
 | miscmod_AssaultChassis_InfiltrationSystems | Infiltration Systems (Module) |  |
