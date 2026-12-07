@@ -50,6 +50,14 @@ A new frame attach point "Module" (0x813) with Null, Tesla Coils and Radiation C
 
 Build: `ASSAULT_RIDER_TEST=1 bash build/build.sh` adds `Scripts/Assault/RiderProbe.pex` (compiled copy at `~/Games/papyrus/out/Assault/RiderProbe.pex`). Radiation points per model: chest Barbaric Toxic, left and right arm Merciless Toxic, back Merciless Toxic or Warmonger Toxic, one point each, so 1 to 4 points. Stagger: Hydraulic chest only (1 point). Setup: far from settlements, `tgm`, `player.placeatme 000295A0` (stunted yao guai), `cgf "Assault:RiderProbe.Show"` for the values, `cgf "Assault:RiderProbe.Run" 12` then swing once to measure each following second. Stagger needs a live enemy and many hits (a chance, not a certainty).
 
+## Paint on every piece (installed 2026-12-07, not played)
+
+0.9 had left paint on the frame alone. Each piece now carries `MA_PAINT` and the Paint attach point (`AP_PAINT`), so it lists the same 18 colors. Test: at the workbench, open a piece, pick a color; check the plating changes on that piece.
+
+## Frame naming (installed 2026-12-07, not played)
+
+The frame takes its module's name through the pieces' naming rule (`MODULE_PREFIX`, `all_prefixes()`; the frame has an INRD, each module adds a marker keyword; 29 rules) and the "Null" module is now "Default". Test: install each module, read the frame's name in the inventory and at the workbench.
+
 ## Stagger: PARKED (owner, 2026-12-07; "I have no idea what is going on")
 
 State: the Hydraulic chest's stagger does not show on a clean save with the robot's own rung (15%): a fresh frame and a fresh Hydraulic chest, no staggers, 40 to 50 hits on a Protectron. What is known: (1) a Power Fist power attack staggers the Protectron; (2) casting our stagger spell on the target (`player.cast FE0A7897 <ref> Instant`, with the 100% build) staggers it, and on the player; (3) **our own chain** (`stagger_records()`: perk, hit spell with vanilla's legendary Staggering melee effect, ids 0x897 to 0x89A, switch `ASSAULT_STAGGER_OWN=1`, chance `ASSAULT_STAGGER_CHANCE`) staggered **every hit at 100%** with only the frame and the chest worn, and then not with other things worn (the owner suspected the Radiation Coils; unproven, and a later "clean save" test of the robot's rung at 15% showed none); (4) 15% is a low chance to judge by eye, so a **100% build with the robot's own rung** (not tried) would separate "the rung does not fire" from "bad luck". Next time: build the robot's rung at 100% (it needs a patched copy of the robot's spell, which we do not have yet) or keep our own chain and bisect the pieces one group at a time. Installed now: the robot's rung at 15%. Not blocking 1.0: only one model has it; the release notes can say it is unmeasured.

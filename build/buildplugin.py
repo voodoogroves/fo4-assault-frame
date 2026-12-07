@@ -93,11 +93,12 @@ OMOD_CHASSIS, MISC_CHASSIS, COBJ_CHASSIS = OWN + 0x814, OWN + 0x818, OWN + 0x81C
 ROBOT_TESLA, ROBOT_RADIATION = 0x02007082, 0x02007083
 INFILTRATION_ENCH = OWN + 0x896                           # our own constant enchantment: the Chinese Stealth Suit's two effects (0.8's Infiltrator field, verified there)     # DLC01EnchBot_Cloak_EMP and _Radiation in DLCRobot.esm: the robot torso's own field enchantments, used as they are
 # name, description, enchantment, materials (the robot torso mods' own recipes, DLCRobot.esm), perks as (name, rank)
-CHASSIS_MODS = (("Null", "No module installed.", None, (), ()),
+CHASSIS_MODS = (("Default", "No module installed.", None, (), ()),
                 ("Tesla Coils", "Deals Energy damage to nearby enemies.", ROBOT_TESLA, (("circuitry", 1), ("ceramic", 1), ("aluminum", 2), ("adhesive", 3), ("copper", 4)), (("Robotics Expert", 2), ("Science", 1))),
                 ("Radiation Coils", "Deals Radiation damage to nearby enemies.", ROBOT_RADIATION, (("rubber", 3), ("circuitry", 2), ("aluminum", 1), ("adhesive", 4), ("nuclear", 4)), (("Robotics Expert", 1),)),
                 ("Infiltration Systems", "Stealth field: 50% Chameleon while sneaking, with more than 1 action point. Moving while sneaking drains 2 action points.", INFILTRATION_ENCH,
                  (("rubber", 2), ("circuitry", 4), ("aluminum", 2), ("adhesive", 3), ("fiberoptics", 1)), (("Robotics Expert", 1),)))      # the robot's Stealth Field recipe (it has no stealth recipe of its own)
+MODULE_PREFIX = {"Tesla Coils": "Tesla", "Radiation Coils": "Radiation", "Infiltration Systems": "Infiltration"}      # the installed module's word goes in front of the frame's name, as a model's does on a piece
 STRENGTH = 0x2C2                                          # the Strength actor value (the ActorValues property, proven by the rider values)
 FRAME_STRENGTH = 2.0                                      # owner, 2026-12-06
 OMOD_PAINT, COBJ_PAINT = OWN + 0x830, OWN + 0x850
@@ -359,7 +360,7 @@ def chassis_records():
         edid_ = "AssaultChassis_" + name.replace(" ", "")
         omods.append(record("OMOD", OMOD_CHASSIS + i, b"".join([
             text("EDID", edid_), text("FULL", name), text("DESC", desc),
-            sub("DATA", omod_data(AP_CHASSIS, [p_form(0, ench_id)] if ench_id else [])), sub("MNAM", struct.pack("<I", MA_BODY)), sub("LNAM", struct.pack("<I", MISC_CHASSIS + i))])))
+            sub("DATA", omod_data(AP_CHASSIS, ([p_form(0, ench_id)] if ench_id else []) + ([p_form(3, marker_id(MODULE_PREFIX[name]))] if name in MODULE_PREFIX else []))), sub("MNAM", struct.pack("<I", MA_BODY)), sub("LNAM", struct.pack("<I", MISC_CHASSIS + i))])))
         miscs.append(loose_mod(MISC_CHASSIS + i, edid_, "%s (Module)" % name))
         cobjs.append(record("COBJ", COBJ_CHASSIS + i, b"".join(
             [text("EDID", "co_" + edid_)]
@@ -379,6 +380,7 @@ def frame_records():
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
         sub("KSIZ", struct.pack("<I", len(kws))), sub("KWDA", struct.pack("<%dI" % len(kws), *kws)),
         text("DESC", FRAME_DESCRIPTION),
+        sub("INRD", struct.pack("<I", NAMING_ID)),          # the same naming rule as the pieces: the module's word in front of "Assaultron Frame"
         sub("INDX", struct.pack("<H", 0)), sub("MODL", struct.pack("<I", FRAME_BODY_ARMA)),
         sub("INDX", struct.pack("<H", 0)), sub("MODL", struct.pack("<I", WETSUIT_GLOVES)),
         sub("DATA", struct.pack("<ifi", value, weight, 0)), sub("FNAM", struct.pack("<HHI", rating, 0, 0)),
@@ -421,8 +423,13 @@ def base_recipe():
 
 
 # ---- naming (owner, 2026-12-06): the installed model's name goes in front of the piece's own name ("Voltaic Left Arm") ----
+def all_prefixes():
+    """Every word the naming rule can put in front of a name: the piece models' names, then the frame modules' (owner, 2026-12-07)."""
+    return kits.prefixes() + [w for w in MODULE_PREFIX.values() if w not in kits.prefixes()]
+
+
 def marker_id(name):
-    i = kits.prefixes().index(name)
+    i = all_prefixes().index(name)
     if i >= 64:
         raise SystemExit("FAIL: more distinct model names than marker keywords (64)")
     return NAMING_MARKER_BASE + i
@@ -431,7 +438,7 @@ def marker_id(name):
 def naming_records():
     """(keywords, innr): one marker keyword per distinct model name (a model mod adds its own), and one naming rule for every piece: the marker's name as a prefix, as vanilla's dn_Clothes is laid out
     (ten rulesets, the first holding the keyword rules and the third the plain name rule '*'). Prefix only: the game cannot put a word after the name. The plugin is not localized, so the words are text."""
-    names = kits.prefixes()
+    names = all_prefixes()
     keywords = [keyword(marker_id(n), "Assault_Model_" + n.replace(" ", ""), 0) for n in names]
     rules = [sub("WNAM", n.encode("cp1252") + b"\0") + sub("KSIZ", struct.pack("<I", 1)) + sub("KWDA", struct.pack("<I", marker_id(n))) + sub("YNAM", struct.pack("<H", BASE_RULE_INDEX)) for n in names]
     vnam = lambda n: sub("VNAM", struct.pack("<I", n))
@@ -475,8 +482,8 @@ def piece_records():
             a = addon_id(p, k)
             armas.append(addon(a, "Assault%sAddon" % model, 1 << (slot - 30), model, limb == "Arm"))
             entries += sub("INDX", struct.pack("<H", k + 1)) + sub("MODL", struct.pack("<I", a))
-        ikw = (OBJECT_TYPE_ARMOR, ma)
-        aps = [ap] + ([lining_ap[key]] if key in lining_ap else [])
+        ikw = (OBJECT_TYPE_ARMOR, ma, MA_PAINT)          # the paint mods target MA_PAINT, so a piece with it and the Paint attach point lists the same 18 colors the frame does (owner, 2026-12-07: paint on every piece)
+        aps = [ap, AP_PAINT] + ([lining_ap[key]] if key in lining_ap else [])
         armos.append(record("ARMO", armo_id, b"".join([
             text("EDID", "AssaultPiece" + (side + limb if side else limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", piece_name),
             text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),

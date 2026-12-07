@@ -127,7 +127,7 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Poison | **immune**: the race perk `ImmuneToPoison`, and `PoisonResist` 488 on the race | poison resistance 25 |
 | Strength, Agility | 10, 10 (the owner has seen Strength 12 from a robot workbench build) | the player's own |
 | Health, action points | 100 on the bare dummy (300 on a mid-level enemy Assaultron), 50 AP | the player's own |
-| Limb features | torso "improved health", legs "superior movement speed", arms "superior melee damage, reduced carrying capacity" | none: the frame is the look |
+| Limb features | torso "improved health", legs "superior movement speed", arms "superior melee damage, reduced carrying capacity" | **not implemented; noted 2026-12-07, to address only if balance needs it.** Read from the robot's own base Assaultron limbs (DLCRobot.esm): Fortify Health torso +25, legs +25, each arm +5 (and the same added to the radiation health cap); each arm Fortify Melee Damage +10% (+20% for both) and Reduce Carry Weight 20 (dropped, as on the plates); the legs' speed is in the text but not in their records. The owner is not worried about health (the player scales their own). |
 
 **The two immunities are plain perks, not tied to being a robot**: each is an entry-point perk that sets incoming damage of one damage type (radiation, poison) to 0, with a condition on the damage type only. So the frame could grant the same perks to the player with the method proven in 0.8 (a constant enchantment that adds a perk), making the player immune the way the robot is. Untested on a player; it also changes how radiation areas play.
 
