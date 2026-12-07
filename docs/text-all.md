@@ -27,14 +27,14 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 
 | Id (EDID) | Name | Description |
 |---|---|---|
-| AssaultFrameModular | Assaultron Frame | An Assaultron's own metal body that takes colour at the armor workbench. Armor pieces are worn over it. |
-| AssaultPieceChest | Assaultron Chest | An Assaultron chest worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
-| AssaultPieceLeftArm | Assaultron Left Arm | An Assaultron left arm worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
-| AssaultPieceRightArm | Assaultron Right Arm | An Assaultron right arm worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
-| AssaultPieceLeftLeg | Assaultron Left Leg | An Assaultron left leg worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
-| AssaultPieceRightLeg | Assaultron Right Leg | An Assaultron right leg worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
-| AssaultPieceBack | Assaultron Back | An Assaultron back worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
-| AssaultPieceWaist | Assaultron Waist | An Assaultron waist worn over the Assaultron Frame. Pick its armor model at the armor workbench. |
+| AssaultFrameModular | Assaultron Frame | An Assaultron's metal body as a suit of underarmor. Mods and color selectable at the armor workbench. |
+| AssaultPieceChest | Assaultron Chest | An Assaultron chest worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
+| AssaultPieceLeftArm | Assaultron Left Arm | An Assaultron left arm worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
+| AssaultPieceRightArm | Assaultron Right Arm | An Assaultron right arm worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
+| AssaultPieceLeftLeg | Assaultron Left Leg | An Assaultron left leg worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
+| AssaultPieceRightLeg | Assaultron Right Leg | An Assaultron right leg worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
+| AssaultPieceBack | Assaultron Back | An Assaultron back worn over the Assaultron Frame. Armor model and color selectable at the armor workbench. |
+| AssaultPieceWaist | Assaultron Waist | An Assaultron waist worn over the Assaultron Frame.Armor model and color selectable at the armor workbench. |
 
 ## Models (81)
 
@@ -135,8 +135,8 @@ Generated from the built plugin (`build/dump_text.py`), 2026-12-06. Edit the **N
 
 | Id (EDID) | Name | Description |
 |---|---|---|
-| AssaultBodyMod | Assaultron Body | The Assaultron's own frame: Strength +2. |
-| AssaultPaint_Original | Original Finish | The plating as it comes: the game's own dark weathered metal. |
+| AssaultBodyMod | Assaultron Body | An Assaultron frame: Strength +2. |
+| AssaultPaint_Original | Original Finish | Default; dark weathered metal. |
 | AssaultPaint_NoPaint | No Paint | The workbench's unpainted look. |
 | AssaultPaint_GrayDk | Dark Gray Paint | Paints the Assaultron plating, as the robot workbench does. |
 | AssaultPaint_Brown | Brown Paint | Paints the Assaultron plating, as the robot workbench does. |
