@@ -59,7 +59,7 @@ WETSUIT_ADDONS = (0x0103A553, 0x0103A554)              # its body and gloves add
 ENERGY, RADIATION, POISON_DT = 0x00060A81, 0x00060A85, 0x00060A84      # damage types: energy, radiation exposure, poison
 FRAME_STATS = (150, 6.0, 10, 500)                      # value, weight, damage and energy rating, radiation: the bare frame. Radiation 500 is the damaged Hazmat Suit's (the intact one is 1000: immune); owner, 2026-12-06
 POISON_RESIST = 25                                     # on the frame itself (owner)
-FRAME_DESCRIPTION = "An Assaultron's own metal body that takes colour at the armor workbench. Armor pieces are worn over it."
+FRAME_DESCRIPTION = "An Assaultron's metal body as a suit of underarmor. Mods and color selectable at the armor workbench."      # the owner's wording, 2026-12-07
 LOOSE_OBND, LOOSE_PTRN, LOOSE_KEYWORD = bytes.fromhex("f2fffcff00000e0005000700"), 0x00248769, 0x00135C17      # a loose mod as vanilla's: crate model, object-type-mod keyword, 20 caps, half a pound
 LOOSE_MODEL = "Props\\ModsPartBox\\ModCrate.nif"
 LOOSE_MODT = bytes.fromhex("0400000004000000000000000200000001000000a694eaf564647300ccd97ad77ff8ec9664647300")
@@ -74,7 +74,7 @@ PLACEHOLDER_COMPONENTS = ((C_STEEL, 1),)               # the waist piece, which 
 
 # the paint colours: a material-swap record each in DLCRobot.esm (the robot workbench's own), the armor property MaterialSwaps (index 13), add
 ROBOT_MSWP = 0x02000000
-PAINTS = (("Original", "Original Finish", None, "The plating as it comes: the game's own dark weathered metal."),
+PAINTS = (("Original", "Original Finish", None, "Default; dark weathered metal."),
           ("NoPaint", "No Paint", 0x00FE64, "The workbench's unpainted look."),
           ("GrayDk", "Dark Gray Paint", 0x00AE2D, ""), ("Brown", "Brown Paint", 0x00AE2C, ""), ("Black", "Black Paint", 0x00AE2B, ""),
           ("GreenDk", "Dark Green Paint", 0x00AE27, ""), ("Pink", "Pink Paint", 0x0103CA, ""), ("Yellow", "Yellow Paint", 0x00AE37, ""),
@@ -304,7 +304,7 @@ def body_records():
     """The frame's built-in body mod: a keyword pair and one OMOD adding Strength, installed by the frame's default template (as 0.8's Hydraulic Systems was, played in game)."""
     kws = [keyword(AP_BODY, "ap_Assault_Body", 2, "Body"), keyword(MA_BODY, "ma_Assault_Body", 5)]
     omod = record("OMOD", OMOD_BODY, b"".join([
-        text("EDID", "AssaultBodyMod"), text("FULL", "Assaultron Body"), text("DESC", "The Assaultron's own frame: Strength +2."),
+        text("EDID", "AssaultBodyMod"), text("FULL", "Assaultron Body"), text("DESC", "An Assaultron frame: Strength +2."),
         sub("DATA", omod_data(AP_BODY, [p_pair(10, STRENGTH, FRAME_STRENGTH)])), sub("MNAM", struct.pack("<I", MA_BODY))]))
     return kws, omod
 
@@ -399,7 +399,7 @@ def paint_records():
         if mswp is not None:
             props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", ROBOT_MSWP | mswp, 441) + bytes(4))      # MaterialSwaps, add
         omods.append(record("OMOD", OMOD_PAINT + i, b"".join([
-            text("EDID", "AssaultPaint_" + edid_), text("FULL", name), text("DESC", desc or "Paints the Assaultron plating, as the robot workbench does."),
+            text("EDID", "AssaultPaint_" + edid_), text("FULL", name), text("DESC", desc or "%s, as the robot workbench." % name),
             sub("DATA", omod_data(AP_PAINT, props)), sub("MNAM", struct.pack("<I", MA_PAINT))])))
         cobjs.append(record("COBJ", COBJ_PAINT + i, b"".join([
             text("EDID", "co_AssaultPaint_" + edid_), sub("DESC", bytes(4)),     # free, as the robot workbench and power armor paints are
@@ -455,12 +455,25 @@ def default_template(omod, name):
 
 # ---- the pieces ----
 def model_description(effect, carry, melee, speed, name, label):
-    """The robot part's own wording, without what we do not carry (no capacity penalty; the Hydraulic chest's capacity line), and the numbers we do add at the end."""
-    text_ = (effect or "The %s armor model of the %s." % (name, label.lower())).replace(" Reduces carrying capacity.", "")
+    """The robot part's own wording, with our numbers inside the sentence that says what it does ("Increases carrying capacity (+20)."), without what we do not carry (no capacity penalty; the Hydraulic chest's capacity line)."""
+    t = (effect or "The %s armor model of the %s." % (name, label.lower())).replace(" Reduces carrying capacity.", "")
     if not carry:
-        text_ = text_.replace(" Increases carrying capacity.", "").replace(" Increases Energy damage and carrying capacity.", " Increases Energy damage.").replace(" Increases carrying capacity and movement speed.", " Increases movement speed.")
-    adds = ([" Carry weight +%d." % carry] if carry else []) + ([" Melee damage +%d%%." % round(melee * 100)] if melee else []) + ([" Speed +%d%%." % speed] if speed else [])
-    return text_ + "".join(adds)
+        t = t.replace(" Increases carrying capacity.", "").replace(" Increases Energy damage and carrying capacity.", " Increases Energy damage.").replace(" Increases carrying capacity and movement speed.", " Increases movement speed.")
+    else:
+        t = t.replace("Increases carrying capacity and movement speed.", "Increases carrying capacity (+%d) and movement speed (+%d%%)." % (carry, speed))
+        t = t.replace("Increases Energy damage and carrying capacity.", "Increases Energy damage and carrying capacity (+%d)." % carry)
+        t = t.replace("Increases carrying capacity.", "Increases carrying capacity (+%d)." % carry)
+    if melee:
+        t = t.replace("Increases Energy and melee damage.", "Increases Energy and melee damage (melee +%d%%)." % round(melee * 100))
+        t = t.replace("Increases melee damage.", "Increases melee damage (+%d%%)." % round(melee * 100))
+    # a number the robot's wording had no sentence for is added at the end, so no effect goes unstated
+    if carry and "(+%d)" % carry not in t:
+        t += " Carry weight +%d." % carry
+    if melee and "+%d%%)" % round(melee * 100) not in t:
+        t += " Melee damage +%d%%." % round(melee * 100)
+    if speed and "(+%d%%)" % speed not in t:
+        t += " Speed +%d%%." % speed
+    return t
 
 
 def piece_records():
@@ -488,7 +501,7 @@ def piece_records():
             text("EDID", "AssaultPiece" + (side + limb if side else limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", piece_name),
             text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
             sub("KSIZ", struct.pack("<I", len(ikw))), sub("KWDA", struct.pack("<%dI" % len(ikw), *ikw)),
-            text("DESC", "An Assaultron %s worn over the Assaultron Frame. Pick its armor model at the armor workbench." % label.lower()),
+            text("DESC", "An Assaultron %s worn over the Assaultron Frame. Armor model and color selectable at the armor workbench." % label.lower()),
             sub("INRD", struct.pack("<I", NAMING_ID)),          # as vanilla orders it: right after the description
             entries,                 # no group 0: it is always drawn, so with no model installed the piece shows nothing
             sub("DATA", struct.pack("<ifi", 0, 0.0, 0)), sub("FNAM", struct.pack("<HHI", 0, 0, 0)),      # the piece itself adds nothing: each model mod adds its resistance, weight and value (docs/values.md)

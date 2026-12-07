@@ -50,6 +50,10 @@ A new frame attach point "Module" (0x813) with Null, Tesla Coils and Radiation C
 
 Build: `ASSAULT_RIDER_TEST=1 bash build/build.sh` adds `Scripts/Assault/RiderProbe.pex` (compiled copy at `~/Games/papyrus/out/Assault/RiderProbe.pex`). Radiation points per model: chest Barbaric Toxic, left and right arm Merciless Toxic, back Merciless Toxic or Warmonger Toxic, one point each, so 1 to 4 points. Stagger: Hydraulic chest only (1 point). Setup: far from settlements, `tgm`, `player.placeatme 000295A0` (stunted yao guai), `cgf "Assault:RiderProbe.Show"` for the values, `cgf "Assault:RiderProbe.Run" 12` then swing once to measure each following second. Stagger needs a live enemy and many hits (a chance, not a certainty).
 
+## Every arm has a hand (2026-12-07)
+
+The game's Assaultron hand armor: Primal Plate 5, Sinister Plate (Wasteland 10, our Warmonger) 14, Hydraulic Frame 25 / 25, none (no factory, Actuated or Voltaic hand). Rule (owner): every arm has a hand, using the best lower one: so every arm that had none (Factory, Actuated, Voltaic, Grim, Cruel, Wicked, Sinister, Savage, Brutal, Barbaric, Merciless) takes **Primal's 5 damage resistance**, in `docs/values.md` (22 arm rows). The summary tables at the top of values.md still show the old per-piece numbers.
+
 ## Paint on every piece (installed 2026-12-07, not played)
 
 0.9 had left paint on the frame alone. Each piece now carries `MA_PAINT` and the Paint attach point (`AP_PAINT`), so it lists the same 18 colors. Test: at the workbench, open a piece, pick a color; check the plating changes on that piece.
