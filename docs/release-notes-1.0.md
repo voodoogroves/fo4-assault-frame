@@ -6,7 +6,7 @@
 
 BE AN ASSAULTRON (kinda).
 
-The **Assaultron Frame** is an underarmor that replaces the player's body with the robot's torso, legs and arms (the head, hands and a neck collar stay yours, so guns and your face work as normal). Over it you can wear **seven pieces**, each with its own armor model slot: chest, back, waist, left and right arm, left and right leg. Every model is a replica of a robot workbench kit (Factory, Actuated, Voltaic, Hydraulic and the Wasteland plate tiers from Primal to Warmonger, named as the workbench names them), 81 models in all. Paint comes from the robot workbench's 18 colors, and every piece takes its own paint. The chest, arms and legs each take the game's own metal armor linings. 
+The **Assaultron Frame** is an underarmor that replaces the player's body with the robot's torso, legs and arms (the head, hands and a neck collar stay yours, so guns and your face work as normal). Over it you can wear **seven pieces**, each with its own armor model slot: chest, back, waist, left and right arm, left and right leg. Every model is a replica of a robot workbench kit (Factory, Actuated, Voltaic, Hydraulic and the Wasteland plate tiers from Primal to Warmonger, named as the workbench names them), 81 models in all. Paint comes from the robot workbench's 18 colors, and every piece takes its own paint. The chest, arms and legs each take the game's own metal armor lining mods (dense, strengthened, etc.). 
 
 The frame takes a **module**: Default (nothing), Tesla Coils, Radiation Coils or Infiltration Systems, and the frame is named for the module it carries ("Tesla Assaultron Frame"). The stealth one is tweaked to instead of being a stealth field, provide a stealth-like function (similar to Chinese Stealth Suit / Power Armor)
 
@@ -29,10 +29,10 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 
 ## What the pieces do
 
-- **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger (unconfirmed, see Known issues). Every model's description says what it adds, in the robot's wording, with the numbers.
-- **Hand armor** is folded into the arms, using the hand armor the Assaultron's robot workbench offers (Primal Plate 5, Sinister Plate 14, Hydraulic Frame 25 / 25 damage resistance): the Grim, Cruel and Wicked arms take the Primal hand, Sinister and every heavier Wasteland arm take the Sinister hand, and the Hydraulic arms take the Hydraulic hand. Factory, Actuated and Voltaic arms have none yet. I've kept the hands so you can, you know, use a weapon. Post 1.0 I plan a hand armor slot on each arm, so any build can add the Hydraulic hands for the +25 / +25 an arm.
+- **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger (unconfirmed, see Known issues). Every model's description says what it adds, with the numbers.
+- **Hand armor** is folded into the arms, using the hand armor the Assaultron's robot workbench offers (Primal Plate 5, Sinister Plate 14, Hydraulic Frame 25 / 25 damage resistance): the Grim, Cruel and Wicked arms take the Primal hand, Sinister and every heavier Wasteland arm take the Sinister hand, and the Hydraulic arms take the Hydraulic hand. Factory, Actuated and Voltaic arms have none yet. I've kept the hands so you can, you know, use a weapon. Post 1.0 I plan a hand armor slot on each arm, but as there was extra fitting and strangeness I didn't include that in this release. 
 - **Melee damage:** +5% on each Actuated, Voltaic and Hydraulic arm, on one-handed, two-handed and unarmed weapons. NOTE: I suspect some of the riders will be too powerful on fast / very fast melee weapons and may re-scope to just work with unarmed (and make an unarmed version of the assaultron blade). 
-- **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used** (it would leave a survival-mode player with nothing to carry); see the questions below.
+- **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used** It would leave a survival-mode player with nothing ability to carry anything; see the questions below.
 - **Speed:** the Actuated legs make you a little faster - 5% each (this is the value from the robot workbench mod) and together are 10%. 
 - The frame itself gives +2 Strength, 10 damage and energy resistance, 500 radiation resistance (a damaged Hazmat Suit's value) and 25 poison resistance. Assaultrons are immune to radiation and poison, but that seemed too much; we can adjust in later versions based on feedback.
 
@@ -40,15 +40,15 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 
 - Idle and some weapon animations can clip through the bulkier hardware; there is no fix, just an FYI. Many of the frames and pieces are big and bulky.
 - Pieces can be worn without the frame; they then sit over your own body. Most of the Wasteland plates look fine that way; the Factory, Actuated, Hydraulic and Voltaic legs look worst. Later version I may put in a script to hard-require the underarmor be equipped - but I wanted to test this look and behavior on my PlayStation first. 
-- The frame replaces the body slot, so other body armor does not layer with it.
+- The frame replaces the body slot, so other body armor does not layer with it well, and will clip / look funky. 
 - Several on-hit effects on one piece applied only one per hit in testing; the plugin shares one effect per piece. Poison does little against targets that resist it.
 - Vanilla female body only really tested.
-- The Hydraulic chest's chance to stagger a melee target (the robot's own, 15% a hit) did not show up in our testing, so treat it as unconfirmed. The other on-hit effects (bleed, radiation, poison) were confirmed. 
+- The Hydraulic chest's chance to stagger a melee target (the robot's own, 15% a hit) did not show up in testing, so treat it as unconfirmed. The other on-hit effects (bleed, radiation, poison) were confirmed. 
 - **Backpacks and the Back and Waist pieces.** The Back and Waist pieces use body slots 56 and 57. A backpack worn with them can clip through the Back piece (seen with a survival backpack over the Factory Storage back), and mods that use those slots (Wearable Backpacks and Pouches uses 54 to 57) may conflict or hide a piece. Wear one or the other if it looks wrong.
 
 ## Please tell me what you think
 
-We would like feedback on:
+I would like feedback on:
 
 1. **Locking the pieces to the frame** underarmor, or leaving them usable over other underarmors. Refitting other armors on top of the assaultron body, while fun, would be tedious. I am considering a small mechanic that helps activate the on/off capability. 
 2. **Keeping or dropping the armor linings** (Weighted, Strengthened, Dense, Pocketed, Deep Pocketed, Lighter Build, Ultra-Light Build and the rest). Some may be too strong; however some may be necessary to really deal with weight in survival. 
