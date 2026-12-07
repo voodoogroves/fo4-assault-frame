@@ -26,11 +26,15 @@ Cosplay as an assaultron! Wear assaultron armor, from default Factory to Warmong
 
 Paste `docs/release-notes-1.0.md` from "What it is" down (headings as bold text). Lead with the first two paragraphs of "What it is".
 
+## Title image (chosen 2026-12-07)
+
+The lead image is the yellow Hydraulic set screenshot (`work/renders/screenshots/2026-12-07-hydraulic-yellow-42.png`) with the **"Assaultron Armor / voodoogroves" plate** laid in the top-left corner: `work/renders/title-image-FINAL.png` (git-ignored). The plate is **drawn from code** (`build/title/title-plate.html`: vector shapes, a grain filter and text, rendered by Chrome and overlaid with FFmpeg; `build/title/make-title.sh` rebuilds it). Label for the page: *Title overlay drawn with code written by Claude (vector shapes and text, no image-generation model); screenshots are in-game.* AI tag: no generative image content, so nothing to tick for media.
+
 ## Screenshots
 
 Clean "Assaultron Test" profile, HUD off (`tm`), Steam + R1. **Never committed** (`work/renders/screenshots/`, git-ignored).
 
-1. Lead: a full outfit in good light (one of the four builds: Hydraulic, Warmonger, Voltaic, Infiltration).
+1. Lead: the title image above (the Hydraulic set with the plate).
 2. The chemistry station tab "MISC - ASSAULTRON ARMOR" with the frame recipe (cost and perks visible).
 3. The armor workbench on a piece: the model list and the paint list.
 4. A frame module (name on the frame, e.g. "Tesla Assaultron Frame").
