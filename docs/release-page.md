@@ -26,6 +26,10 @@ Cosplay as an assaultron! Wear assaultron armor, from default Factory to Warmong
 
 Paste `docs/release-notes-1.0.md` from "What it is" down (headings as bold text). Lead with the first two paragraphs of "What it is".
 
+## Tagline (Bethesda.net, limit 180; 178 used; the owner's wording, 2026-12-07)
+
+Cosplay as an Assaultron - assaultron body underarmor, seven armor locations, 81 models, 18 paints, and Tesla, Radiation or Infiltration modules. Needs Automatron and Far Harbor.
+
 ## Title image (chosen 2026-12-07)
 
 The lead image is the yellow Hydraulic set screenshot (`work/renders/screenshots/2026-12-07-hydraulic-yellow-42.png`) with the **"Assaultron Armor / voodoogroves" plate** laid in the top-left corner: `work/renders/title-image-FINAL.png` (git-ignored). The plate is **drawn from code** (`build/title/title-plate.html`: vector shapes, a grain filter and text, rendered by Chrome and overlaid with FFmpeg; `build/title/make-title.sh` rebuilds it). Label for the page: *Title overlay drawn with code written by Claude (vector shapes and text, no image-generation model); screenshots are in-game.* AI tag: no generative image content, so nothing to tick for media.
