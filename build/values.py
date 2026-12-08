@@ -7,7 +7,7 @@ import os
 import re
 
 TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "values.md")
-PIECE_LABELS = ("Chest", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "Back", "Waist")
+PIECE_LABELS = ("Chest", "Left Arm", "Right Arm", "Left Leg", "Right Leg", "Back", "Waist", "Hand")
 
 # the components the robot recipes use (Fallout4.esm), by the name the table uses
 COMPONENTS = {"steel": 0x1FABD, "rubber": 0x1FAB9, "ceramic": 0x1FA9A, "adhesive": 0x1FAA5, "screws": 0x3D294, "copper": 0x1FA9C, "aluminum": 0x1FA91, "cloth": 0x1223C7, "circuitry": 0x1FA9B, "nuclear": 0x1FAB3, "fiberoptics": 0x1FAA0}

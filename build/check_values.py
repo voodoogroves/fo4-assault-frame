@@ -100,9 +100,34 @@ def main():
         mats = recipe(recs[B.piece_ids(p)[3]][1])[0]
         if mats != want:
             bad.append("%s: the piece's recipe is %s, expected %s" % (label, mats, want))
+    for p, (key, slot, suffix, label, piece_name, part) in enumerate(kits.PIECES):      # the Hand slot of the arms (1.1): the table's numbers, recipe and index step, and the default glove in the piece's template
+        if key[0] != "Arm":
+            continue
+        base = B.HAND_BASE[p]
+        for h, name in enumerate(B.HAND_NAMES, 1):
+            row = table[("Hand", name)]
+            om = recs.get(base + h - 1)
+            if om is None:
+                bad.append("%s / hand %s: no mod" % (label, name))
+                continue
+            got = props(om[1])
+            dr = sum(a for idx, vt, fn, a, f, g in got if idx == 6)
+            er = sum(f for idx, vt, fn, a, f, g in got if idx == 9 and a == B.ENERGY)
+            step = [(fn, a) for idx, vt, fn, a, f, g in got if idx == 7]
+            if (dr, round(er), step) != (row["dr"], row["er"], [(2, 32 * h)]):
+                bad.append("%s / hand %s: the mod adds DR %s ER %s index %s, the table says %s %s and an index step of 32 x %d" % (label, name, dr, er, step, row["dr"], row["er"], h))
+            mats, perks, glob = recipe(recs[base + 0x10 + h - 1][1])
+            want = (sorted((values.COMPONENTS[n], c) for n, c in row["materials"]), sorted(values.PERKS[x] for x in row["perks"]), values.UNLOCK_GLOBALS[row["unlock"]] if row["unlock"] else None)
+            if (mats, perks, glob) != want:
+                bad.append("%s / hand %s: the recipe has %s %s %s, the table says %s" % (label, name, mats, perks, glob, want))
+        armo = B.piece_ids(p)[0]
+        obts = dict(recs[armo][1])["OBTS"]
+        inc = [struct.unpack_from("<I", obts, 18 + 7 * i)[0] for i in range(struct.unpack_from("<I", obts, 0)[0])]
+        if inc != [armo + 0x08 + kits.default_kit(), base]:
+            bad.append("%s: the default template installs %s, expected the Factory model and the glove" % (label, [hex(x) for x in inc]))
     if bad:
         sys.exit("FAIL: the plugin differs from docs/values.md:\n  " + "\n  ".join(bad[:20]))
-    print("check_values: all %d models and %d pieces match docs/values.md (resistances, weight, materials, perks, unlocks)" % (len(kits.models()), len(kits.PIECES)))
+    print("check_values: all %d models, %d pieces and 8 hand mods match docs/values.md (resistances, weight, materials, perks, unlocks, the default glove)" % (len(kits.models()), len(kits.PIECES)))
 
 
 if __name__ == "__main__":
