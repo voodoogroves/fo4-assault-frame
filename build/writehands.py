@@ -3,6 +3,7 @@
 
   python3 -I writehands.py EXTRACTED OUTDIR
 
+Sinister Hand is the same with the heavy metal armor's forearm and its hooked spike (the spike, clasps and tip keep the recoloured vanilla metal, `makeforearm.py`).
 Primal Hand (owner, 2026-12-08): the wetsuit gloves (both hands, vanilla vertex bytes, weights and material) plus the light metal armor on the right forearm (`farmr_lite_1`, the 1.0 cuff:
 the left arm has the Pip-Boy). The guard takes the frame's own plating material, so a paint swap can reach it, as the 1.0 forearm did. The first-person model is the hands alone (the guard would
 fill the camera). Output is game-derived: keep it out of every repo."""
@@ -20,7 +21,10 @@ import writehydra as WH  # noqa: E402
 
 GLOVES = "wet/meshes/dlc03/armor/combatunderarmor/fgloves.nif"
 MECHANIST = "mechanist/meshes/dlc01/armor/mechanist/mechanistbody.nif"
-MODELS = {"AssaultHandsPrimal": "lite"}        # model -> the metal armor's forearm (None: the hands alone)
+# the guard plate's patch of the plating texture: the large flat panel at the top right of the Construction robot kit atlas (clean paint, light wear; (u, v, width, height) in texture space; the drum island
+# the arms use took in a bolt slot and worn patches, owner 2026-12-08)
+WH.BARREL_SPOT = (0.755, 0.20, 0.23, 0.20)
+MODELS = {"AssaultHandsPrimal": "lite", "AssaultHandsSinister": "heavy"}        # model -> the metal armor's forearm (None: the hands alone)
 
 
 def hands(root, nodes):

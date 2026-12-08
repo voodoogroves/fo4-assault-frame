@@ -116,7 +116,7 @@ RECIPE_CATEGORY = OWN + 0xF71                              # our own tab at the 
 # and its built-in enchantment is probably ignored. Round 2: every model that adds points also carries the enchantment through its mod's Enchantments property, as 0.8 did and as the robot's parts do.
 AP_HANDS, MA_HANDS, HANDS_BASE = OWN + 0xF72, OWN + 0xF74, OWN + 0xF80      # the frame's Hand Armor slot (1.1): attach point, mod keyword, and its hand mods (omods +0..7, loose +8..F, recipes +0x10..0x17)
 HAND_NAMES = ("Factory Hand", "Primal Hand", "Sinister Hand", "Hydraulic Hand")      # tier h = 1..4: the 1.0 wetsuit gloves (default, adds nothing), then the robot's own hand armors
-HAND_MODELS = {2: "AssaultHandsPrimal"}      # hand tier -> the model written by writehands.py (a complete pair of hands); a tier not listed draws the wetsuit gloves
+HAND_MODELS = {2: "AssaultHandsPrimal", 3: "AssaultHandsSinister"}      # hand tier -> the model written by writehands.py (a complete pair of hands); a tier not listed draws the wetsuit gloves
 HANDS_ADDON = OWN + 0x9E0                  # their addons: 0x9E0 + tier - 1
 HAND_ADDONS = {h: (HANDS_ADDON + h - 1 if h in HAND_MODELS else WETSUIT_GLOVES) for h in range(1, 5)}      # tier -> the addon the frame draws for it
 RIDER_TEST = os.environ.get("ASSAULT_RIDER_TEST", "1") == "1"      # on by default since 2026-12-06 (owner: bleed, radiation and poison landed in game); ASSAULT_RIDER_TEST=0 builds without
