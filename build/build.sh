@@ -41,6 +41,11 @@ ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/assaultron-armor.es
 # (cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/Fallout4 - Materials.ba2" -- materials/armor/metal/metalarmor1 >/dev/null)
 # for A in "$FO4/Data/Fallout4 - Textures"*.ba2; do (cd "$EXTRACT/texcmp" && "$BAUNPACK" "$A" -- armor/metal/metalarmor1_d actors/sentrybot/wastelandrobotkit_d >/dev/null); done
 # python3 -I "$HERE/makeforearm.py" "$EXTRACT" "$MOD"
+# the hand models (1.1): the wetsuit gloves, the metal armor's forearm and the Mechanist body (the container with every bone)
+(cd "$EXTRACT/wet" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/fgloves.nif >/dev/null)
+mkdir -p "$EXTRACT/mechanist" "$EXTRACT/metalarm" && (cd "$EXTRACT/mechanist" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- dlc01/armor/mechanist/mechanistbody.nif >/dev/null)
+(cd "$EXTRACT/metalarm" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- armor/metal/farmr_lite_1.nif armor/metal/farmr_heavy_1.nif >/dev/null)
+python3 -I "$HERE/writehands.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor"
 # the frame's ground and workbench model (a static copy of the chassis and plates in the shell of the wetsuit's own ground model)
 mkdir -p "$EXTRACT/coast" && (cd "$EXTRACT/coast" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/outfitgo.nif >/dev/null)
 python3 -I "$HERE/make_ground.py" "$MOD" "$EXTRACT/coast/meshes/dlc03/armor/combatunderarmor/outfitgo.nif"
