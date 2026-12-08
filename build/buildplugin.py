@@ -26,8 +26,8 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x03000800 a
                 +0x08 + k model mod (OMOD), +0x20 + k its loose mod (MISC), +0x38 + k its recipe (COBJ)
   0xF30..0xF6F  naming-rule marker keywords (one per distinct model name, 64 of them),  0xF70  the naming rule (INNR)
   0xF71         the "Assaultron" recipe tab at the chemistry station (a category keyword)
-  0xF72         the Hand attach point (1.1); 0xF80..0xF97 the left arm's hand mods (omods +0..7, loose mods +8..F, recipes +0x10..0x17), 0xFA0..0xFB7 the right arm's
-  0xF73..0xF7F, 0xF98..0xF9F, 0xFB8..0xFFF  free
+  0xF72, 0xF74  the frame's Hand Armor slot (1.1): attach point F72, mod keyword F74; 0xF80..0xF97 its hand mods (omods +0..7, loose mods +8..F, recipes +0x10..0x17)
+  0xF73, 0xF75..0xF7F, 0xF98..0xFFF  free
 """
 import os
 import struct
@@ -113,9 +113,9 @@ RECIPE_CATEGORY = OWN + 0xF71                              # our own tab at the 
 # GetValue(<value>) >= N) and the robot's energy perk, and each model adds the points the robot's part adds to the shared values. Our ids: effects from 0x880.
 # Round 1 put the add-perk enchantment on the frame item (EITM): the points landed (the value read 10 with six Voltaic pieces) but the perk did not act. The frame has mod slots, so it has instance data
 # and its built-in enchantment is probably ignored. Round 2: every model that adds points also carries the enchantment through its mod's Enchantments property, as 0.8 did and as the robot's parts do.
-AP_HAND = OWN + 0xF72                   # the Hand slot on the arm pieces (1.1): a hand mod adds 32 x its tier number to the piece's AddonIndex, on top of the model mod's kit + 1 (both add)
-HAND_BASE = {1: OWN + 0xF80, 2: OWN + 0xFA0}      # piece index (left arm, right arm) -> its hand mods' ids
-HAND_NAMES = ("Glove", "Primal Hand", "Sinister Hand", "Hydraulic Hand")      # tier H = 1..4: the default glove (the robot's No Hand Armor), then the robot's own hand armors
+AP_HANDS, MA_HANDS, HANDS_BASE = OWN + 0xF72, OWN + 0xF74, OWN + 0xF80      # the frame's Hand Armor slot (1.1): attach point, mod keyword, and its hand mods (omods +0..7, loose +8..F, recipes +0x10..0x17)
+HAND_NAMES = ("Factory Hand", "Primal Hand", "Sinister Hand", "Hydraulic Hand")      # tier h = 1..4: the 1.0 wetsuit gloves (default, adds nothing), then the robot's own hand armors
+HAND_ADDONS = {1: WETSUIT_GLOVES, 2: WETSUIT_GLOVES, 3: WETSUIT_GLOVES, 4: WETSUIT_GLOVES}      # tier -> the addon the frame draws for it; one complete pair of hands each. Plumbing round: all the wetsuit gloves; each tier's own model replaces its entry, one per round
 RIDER_TEST = os.environ.get("ASSAULT_RIDER_TEST", "1") == "1"      # on by default since 2026-12-06 (owner: bleed, radiation and poison landed in game); ASSAULT_RIDER_TEST=0 builds without
 RIDER_AV = {"bleed": 0x02001254, "poison": 0x02001257, "rads": 0x02001256, "energy": 0x02001292, "stagger": 0x020012A3}      # DLC01Bot_*_AV in DLCRobot.esm (our third master)
 RIDER_PERKS = (0x0200128C, 0x02001291)                    # DLC01Bot_CommonArmorPerk and DLC01Bot_EnergyDamagePerk
@@ -378,7 +378,7 @@ def frame_records():
     """(keywords, armo, armas): the bare frame. Its body addon is the robot body (slot 33, first person: forearms only); the gloves are Far Harbor's own."""
     body = addon(FRAME_BODY_ARMA, "AssaultFrameBodyAddon", 1 << 3, "AssaultChassis", True)
     value, weight, rating, rad = FRAME_STATS
-    kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_BODY)
+    kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_BODY, MA_HANDS)
     armo = record("ARMO", FRAME_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assaultron Frame"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
@@ -386,11 +386,11 @@ def frame_records():
         text("DESC", FRAME_DESCRIPTION),
         sub("INRD", struct.pack("<I", NAMING_ID)),          # the same naming rule as the pieces: the module's word in front of "Assaultron Frame"
         sub("INDX", struct.pack("<H", 0)), sub("MODL", struct.pack("<I", FRAME_BODY_ARMA)),
-        sub("INDX", struct.pack("<H", 0)), sub("MODL", struct.pack("<I", WETSUIT_GLOVES)),
+        b"".join(sub("INDX", struct.pack("<H", h)) + sub("MODL", struct.pack("<I", a)) for h, a in HAND_ADDONS.items()),      # the hands: one addon under each tier's index (the frame's group 0 is the body only)
         sub("DATA", struct.pack("<ifi", value, weight, 0)), sub("FNAM", struct.pack("<HHI", rating, 0, 0)),
         sub("DAMA", struct.pack("<IIIIII", ENERGY, rating, RADIATION, rad, POISON_DT, POISON_RESIST)),
-        sub("APPR", struct.pack("<3I", AP_PAINT, AP_BODY, AP_CHASSIS)),
-        default_template(OMOD_BODY, "Assault Body")]))
+        sub("APPR", struct.pack("<4I", AP_PAINT, AP_BODY, AP_CHASSIS, AP_HANDS)),
+        default_template([OMOD_BODY, HANDS_BASE], "Assault Body")]))
     return [], armo, [body]
 
 
@@ -500,12 +500,8 @@ def piece_records():
             a = addon_id(p, k)
             armas.append(addon(a, "Assault%sAddon" % model, 1 << (slot - 30), model, limb == "Arm"))
             entries += sub("INDX", struct.pack("<H", k + 1)) + sub("MODL", struct.pack("<I", a))
-        if limb == "Arm":            # 1.1: the Hand slot adds 32 x its tier to the index; every combination of arm model and hand lists the arm's addon (the hands' own addons follow, one per round)
-            for k, name, model in models:
-                for h in range(1, len(HAND_NAMES) + 1):
-                    entries += sub("INDX", struct.pack("<H", k + 1 + 32 * h)) + sub("MODL", struct.pack("<I", addon_id(p, k)))
         ikw = (OBJECT_TYPE_ARMOR, ma, MA_PAINT)          # the paint mods target MA_PAINT, so a piece with it and the Paint attach point lists the same 18 colors the frame does (owner, 2026-12-07: paint on every piece)
-        aps = [ap, AP_PAINT] + ([lining_ap[key]] if key in lining_ap else []) + ([AP_HAND] if limb == "Arm" else [])
+        aps = [ap, AP_PAINT] + ([lining_ap[key]] if key in lining_ap else [])
         armos.append(record("ARMO", armo_id, b"".join([
             text("EDID", "AssaultPiece" + (side + limb if side else limb)), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", piece_name),
             text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", 1 << (slot - 30))), sub("RNAM", struct.pack("<I", HUMAN)),
@@ -517,7 +513,7 @@ def piece_records():
             sub("DAMA", struct.pack("<II", ENERGY, 0)),
             sub("APPR", struct.pack("<%dI" % len(aps), *aps)),
             # a crafted piece starts with the Factory model installed; the waist has none (no factory waist exists), so it starts empty
-            (default_template([armo_id + 0x08 + kits.default_kit()] + ([HAND_BASE[p]] if limb == "Arm" else []), next(n for k2, n, m2 in models if k2 == kits.default_kit())) if any(k2 == kits.default_kit() for k2, _, _ in models) else b"")])))
+            (default_template(armo_id + 0x08 + kits.default_kit(), next(n for k2, n, m2 in models if k2 == kits.default_kit())) if any(k2 == kits.default_kit() for k2, _, _ in models) else b"")])))
         # the piece is crafted with the Factory model installed, so it costs that model's recipe (the waist has no Factory model: one steel)
         base_row = table.get((label, "Factory"))
         piece_cost = recipe_parts(base_row) if base_row else sub("FVPA", b"".join(struct.pack("<II", c, n) for c, n in PLACEHOLDER_COMPONENTS))
@@ -536,7 +532,7 @@ def piece_records():
                 + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
             omods.append(record("OMOD", base + 0x08 + k, b"".join([
                 text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", desc),
-                sub("DATA", omod_data(ap, [p_int(7, 2 if limb == "Arm" else 0, k + 1), p_form(3, marker_id(name))] + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)] if not (STAGGER_OWN and av == "stagger")] if RIDER_TEST and (p, k) in kits.RIDERS else []) + numbers)), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
+                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)] if not (STAGGER_OWN and av == "stagger")] if RIDER_TEST and (p, k) in kits.RIDERS else []) + numbers)), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
             miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s (%s Armor Model)" % (name, label)))
             if (p, k) not in kits.HIDDEN:
               cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe: the robot workbench's own materials, perks and unlock (docs/values.md)
@@ -546,26 +542,20 @@ def piece_records():
 
 
 def hand_records():
-    """The Hand slot of the arm pieces (1.1): one attach point, and per arm four mods (the default glove, Primal, Sinister, Hydraulic) with the robot's own numbers and recipes (docs/values.md,
-    'Every hand'). A hand mod adds 32 x its tier to the piece's AddonIndex. (keywords, omods, miscs, cobjs)"""
+    """The frame's Hand Armor slot (1.1, owner 2026-12-08): one mod per hand option, each setting the frame's AddonIndex to its tier, so the frame draws that tier's pair of hands. The default,
+    the wetsuit gloves, is the 1.0 look and adds nothing; the others carry the robot's numbers and recipe for both hands (docs/values.md, 'Every hand'). (keywords, omods, miscs, cobjs)"""
     table = values.rows()
     omods, miscs, cobjs = [], [], []
-    for p, (key, slot, suffix, label, piece_name, part) in enumerate(kits.PIECES):
-        if key[0] != "Arm":
-            continue
-        base, ma = HAND_BASE[p], piece_ids(p)[2]
-        short = key[1][:1] + key[0]
-        for h, name in enumerate(HAND_NAMES, 1):
-            row = table[("Hand", name)]
-            numbers = ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else [])
-            desc = row["effect"] or "The default hand: no hand armor."
-            omods.append(record("OMOD", base + h - 1, b"".join([
-                text("EDID", "AssaultHand%s_%d" % (short, h)), text("FULL", name), text("DESC", desc),
-                sub("DATA", omod_data(AP_HAND, [p_int(7, 2, 32 * h)] + numbers)), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 8 + h - 1))])))
-            miscs.append(loose_mod(base + 8 + h - 1, "AssaultHand%s_%d" % (short, h), "%s (%s Hand)" % (name, label)))
-            cobjs.append(record("COBJ", base + 0x10 + h - 1, b"".join([text("EDID", "co_AssaultHand%s_%d" % (short, h))] + ([recipe_parts(row)] if row["materials"] else []) + recipe_gates(row)
-                                                                    + [sub("CNAM", struct.pack("<I", base + h - 1)), sub("INTV", struct.pack("<HH", 1, 0))])))
-    return [keyword(AP_HAND, "ap_Assault_Hand", 2, "Hand")], omods, miscs, cobjs
+    for h, name in enumerate(HAND_NAMES, 1):
+        row = table[("Hand", name)]
+        numbers = ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else [])
+        omods.append(record("OMOD", HANDS_BASE + h - 1, b"".join([
+            text("EDID", "AssaultHands_%d" % h), text("FULL", name), text("DESC", row["effect"] or "The frame's own hands: the wetsuit gloves."),
+            sub("DATA", omod_data(AP_HANDS, [p_int(7, 0, h)] + numbers)), sub("MNAM", struct.pack("<I", MA_HANDS)), sub("LNAM", struct.pack("<I", HANDS_BASE + 8 + h - 1))])))
+        miscs.append(loose_mod(HANDS_BASE + 8 + h - 1, "AssaultHands_%d" % h, "%s (Frame Hands)" % name))
+        cobjs.append(record("COBJ", HANDS_BASE + 0x10 + h - 1, b"".join([text("EDID", "co_AssaultHands_%d" % h)] + ([recipe_parts(row)] if row["materials"] else []) + recipe_gates(row)
+                                                                    + [sub("CNAM", struct.pack("<I", HANDS_BASE + h - 1)), sub("INTV", struct.pack("<HH", 1, 0))])))
+    return [keyword(AP_HANDS, "ap_Assault_Hands", 2, "Hand Armor"), keyword(MA_HANDS, "ma_Assault_Hands", 5)], omods, miscs, cobjs
 
 
 # ---- the linings: vanilla's metal armor lining mods, cloned in our own slots (the effects players already know) ----
