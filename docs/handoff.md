@@ -4,6 +4,13 @@ Updated: 2026-12-06, end of a long session, from VS Code on the Steam Deck. The 
 
 Working name **FO4-Assault**. Repo `~/Repos/fo4-assault-frame` (all work lives here: `docs/` handoff and specs, `build/` scripts, `papyrus/` the probe, `work/` git-ignored for renders, proofs and throwaway scripts). Never commit game assets (Rhodes `docs/decisions.md`, 2026-11-24). Only the owner asks for commit, push and merge. **Never commit to `main`**: a typed branch, a PR, merge when asked (`gh` is `~/.local/bin/gh`, logged in).
 
+## Latest (2026-12-07, night): 1.0 is released; 1.1 is planned
+
+- **1.0 shipped today.** `main` has everything (PR #26). Only 1.1 is scheduled; the rest is "later": see [`docs/roadmap.md`](roadmap.md).
+- **1.1 = hands** ([`docs/v1.1.md`](v1.1.md), owner's scope): (1) a hand armor slot on each arm piece using the **Mechanist Armor's gauntlets and gloves** (`mechanistbody.nif`, player-skinned; the left arm addon claims slot 60, the Pip-Boy's, as the suit does; the generated metal forearm comes out), with the robot's hand options None / Primal 5 / Sinister 14 / Hydraulic 25 / 25; (2) on-hit riders on unarmed melee only; (3) new unarmed hand weapons; (4) the Novatron look as a paint option (`DLC04Spacebots` `010170C3`; its armor is the plain Factory kit). The heavy metal spike on the glove is a maybe.
+- **Nothing in 1.1 is built.** First step: cut the gauntlet and glove out of the Mechanist body model. Mockup scripts and pictures are in `work/` (git-ignored: `work/scripts/hands/`, `work/renders/hands/`); a plain shift does not place robot hand parts on an arm (bone work needed), which is why the Mechanist parts won.
+- Untested guesses: slot 60 on our pieces, first person with the Pip-Boy screen up, paint on the Mechanist material, the Novatron swap on our models.
+
 ## Start here (new session)
 
 1. Run context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-assault-frame`; read the "Read now" docs, then this file, then **`docs/v0.9.md`** (the design and a log of every round, 5a to 5w) and **`docs/values.md`** (the numbers table the build reads).
