@@ -73,6 +73,7 @@ EXTRA = {"kfury": {"armleftarmor": "02", "armrightarmor": "02"}}
 CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w03": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"), "w07": ("metal", "heavy"), "w08": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
                 "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
                "w01": ("metal", "lite")}                                  # the lower-end frames
+RIGHT_FOREARM = False       # 1.1 (owner, 2026-12-08): the right arm's generated metal forearm is gone; the hand slot's tiers take over that look (docs/v1.1.md). The code stays: the hand models reuse it.
 GLOW = True                 # Voltaic's electric glow: the part's animated effect shape, copied with its shader and UV-scroll controllers
 CUFF_MODE = "plate"                 # "plate": the Raider arm piece (tier 02) shrunk onto the right forearm; "ring": the generated band (makecuff.py), too smooth and plain (owner, 2026-12-03)
 PLATE_TIER = "02"
@@ -263,7 +264,7 @@ def main():
     bi = WL.skin_index(body_nif)
     bases = H.bases()
     left_arm, arm_info = WB.arm_fit(root, body_nif)
-    cuffed = tier.startswith(("w", "k"))                  # the rough Rust Devils frames get a metal cuff on the right forearm; Actuated, Voltaic and Hydraulic do not
+    cuffed = RIGHT_FOREARM and tier.startswith(("w", "k"))      # the rough Rust Devils frames got a metal cuff on the right forearm (1.0); Actuated, Voltaic and Hydraulic never did
     body_verts = list(body_nif.shapes())[0]["verts"]
     right_arm = lambda v: (F.mirror(left_arm(F.mirror(v))[0]), 0)
     for model, parts in models(tier):
