@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-08, Hydraulic Hand paint (branch `feature/hand-paint`)
+
+Our own MSWP per paint plus a tinted Mechanist diffuse per colour; no UV re-wrap. Palette sampling of the robot paints gave nonsense, so the colours are a table. Per-channel scaling clipped pale paints and turned their hue; replaced by a hue-keeping tone (brightness from the texture, eased, lifted to hold the mean). Played: second swap property applies, the swap matches our material name, 7 post-build checks pass (Original/No Paint gunmetal, first person, 1.0 frame, both hands, repaint, big arm pieces). Open: first-person strap takes the paint.
+
 ## 2026-12-08, Hydraulic Hand (branch `feature/hand-hydraulic`)
 
 Built in the Mechanist's silver. Tried and dropped, in order: the slot-60 claim on the hand addon (does not hide the Pip-Boy on the frame); a window cut in the left tube around the Pip-Boy (136 then 81 triangles; clipping and an ugly edge); the tube removed (kept). Paint: the metal bits moved onto the frame's plating material with a flat UV (solid neon), a planar projection (smear), a per-part cylinder wrap from several atlas patches (worn grey, riveted panel, plain bottom strip: best, front good, sides melted). Parked behind `PAINT_METAL`.
