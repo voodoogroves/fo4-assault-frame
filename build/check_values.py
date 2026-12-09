@@ -150,7 +150,7 @@ def main():
         bad.append("the frame lists indices %s, expected the body (0) and the hand tiers %s" % (idx_models, sorted(B.HAND_ADDONS)))
     if bad:
         sys.exit("FAIL: the plugin differs from docs/values.md:\n  " + "\n  ".join(bad[:20]))
-    print("check_values: all %d models, %d pieces and the frame's hands match docs/values.md (resistances, weight, materials, perks, unlocks, the default glove)" % (len(kits.models()), len(kits.PIECES)))
+    print("check_values: all %d models, %d pieces and the frame's hands match docs/values.md (resistances, weight, materials, perks, unlocks, the default glove)" % (len(kits.models()), len([p for p in range(len(kits.PIECES)) if p not in kits.DROPPED])))
 
 
 if __name__ == "__main__":
