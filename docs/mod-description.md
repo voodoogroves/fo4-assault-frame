@@ -1,6 +1,6 @@
 # assaultron-armor: mod description (1.2 draft)
 
-**Draft, 2026-12-09 (version 1.2, moves the waist onto the frame; builds on the 1.1 hands text).** Written for the people who will download the mod. Facts tagged "check" in square brackets need confirming before upload; the mod is called **assaultron-armor**.
+**Version 1.2.** Written for the people who will download the mod. Facts tagged "check" in square brackets need confirming before upload; the mod is called **assaultron-armor**. What changed in each version is in [`release-notes.md`](release-notes.md).
 
 ## What it is
 
@@ -30,13 +30,13 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 ## What the pieces do
 
 - **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger (unconfirmed, see Known issues). Every model's description says what it adds, with the numbers.
-- **Hands (new in 1.1).** The frame has a **Hand Armor** slot at the armor workbench; each option replaces both of the frame's hands and adds the robot's own hand armor numbers for the pair:
+- **Hands.** The frame has a **Hand Armor** slot at the armor workbench; each option replaces both of the frame's hands and adds the robot's own hand armor numbers for the pair:
   - **Factory Hand** (the default): wetsuit gloves, nothing added.
   - **Primal Hand:** gloves plus the light metal guard on the right forearm. Adds 10 damage resistance. Needs no perk.
   - **Sinister Hand:** gloves plus the heavy metal guard and its hooked spike. Adds 28 damage resistance. Needs Armorer 4.
   - **Hydraulic Hand:** the Mechanist's steel gauntlet and glove on both hands. Adds 50 damage and 50 energy resistance. Needs Armorer 3.
   Hydraulic Hand takes the paint colors (16 of them; Original and No Paint leave it gunmetal). The arm pieces no longer carry hand armor of their own; it comes from this slot. I've kept real hands on the frame so you can, you know, use a weapon.
-- **Waist (new in 1.2).** The frame has a **Waist** slot at the armor workbench: **No Waist** (the default), Hydraulic, Primal, Factory Storage or Primal Storage, each with the numbers and recipe the Waist piece had in 1.0 (Hydraulic: 25 damage and energy resistance, +10 carry weight, Armorer 3; Primal: 5 damage resistance; Factory Storage: 4 and 2, +20 carry weight, Armorer 1; Primal Storage: 5, +20 carry weight). Because it is a frame option, you can always go back to No Waist, and the waist and the hands are chosen independently. Paint colors apply to every waist.
+- **Waist.** The frame has a **Waist** slot at the armor workbench: **No Waist** (the default), Hydraulic, Primal, Factory Storage or Primal Storage, with these numbers (Hydraulic: 25 damage and energy resistance, +10 carry weight, Armorer 3; Primal: 5 damage resistance; Factory Storage: 4 and 2, +20 carry weight, Armorer 1; Primal Storage: 5, +20 carry weight). Because it is a frame option, you can always go back to No Waist, and the waist and the hands are chosen independently. Paint colors apply to every waist.
 - **Melee damage:** +5% on each Actuated, Voltaic and Hydraulic arm, on one-handed, two-handed and unarmed weapons. NOTE: I suspect some of the riders will be too powerful on fast / very fast melee weapons and may re-scope to just work with unarmed (and make an unarmed version of the assaultron blade). 
 - **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used.** It would leave a survival-mode player with no ability to carry anything; see the questions below.
 - **Speed:** the Actuated legs make you a little faster - 5% each (this is the value from the robot workbench mod) and together are 10%. 
@@ -44,8 +44,6 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 
 ## Known issues
 
-- **Coming from 1.0:** a frame you crafted in 1.0 shows your own hands until you install a hand option at the armor workbench. A new frame starts with the Factory Hand (wetsuit gloves) and No Waist.
-- **The Waist piece is gone (1.2).** It is no longer in the Chemistry Station list, and a Waist piece in a 1.0 save disappears when you load. Install a waist on the frame instead (the same four models, the same numbers).
 - The Primal and Sinister guards are on the **right** forearm only (the left has the Pip-Boy). Hydraulic Hand has no tube on the left arm: it clipped through the Pip-Boy. On Hydraulic Hand the back of the hand stays gunmetal in every paint color.
 - Idle and some weapon animations can clip through the bulkier hardware; there is no fix, just an FYI. Many of the frames and pieces are big and bulky.
 - Pieces can be worn without the frame; they then sit over your own body. Most of the Wasteland plates look fine that way; the Factory, Actuated, Hydraulic and Voltaic legs look worst. Later version I may put in a script to hard-require the underarmor be equipped - but I wanted to test this look and behavior on my PlayStation first. 

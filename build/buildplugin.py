@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assaultron-armor.esp, the v0.9 plugin (the piece-based design, docs/v0.9.md). Standard library only.
+"""Build assaultron-armor.esp, the v0.9 plugin (the piece-based design, docs/archive/v0.9.md). Standard library only.
 
   python3 -I buildplugin.py OUT.esp
 
@@ -157,7 +157,7 @@ BASE_RULE_INDEX = 0x2710                                 # YNAM of the rule for 
 LINING_SLOTS = (("Chest", "Chest", AP_CHEST, ("Torso_",), ("Chest", "")),
                 ("Left Arm", "LArm", AP_LARM, ("LimbArm_", "Limb_"), ("Arm", "Left")), ("Right Arm", "RArm", AP_RARM, ("LimbArm_", "Limb_"), ("Arm", "Right")),
                 ("Left Leg", "LLeg", AP_LLEG, ("LimbLeg_", "Limb_"), ("Leg", "Left")), ("Right Leg", "RLeg", AP_RLEG, ("LimbLeg_", "Limb_"), ("Leg", "Right")))
-LINING_EXCLUDE = {"LimbLeg_ReducedFallingDamage"}       # left out since 0.8's Hydraulic option carried falling damage; may come back as a lining or with the Hydraulic leg (docs/v0.9.md)
+LINING_EXCLUDE = {"LimbLeg_ReducedFallingDamage"}       # left out since 0.8's Hydraulic option carried falling damage; may come back as a lining or with the Hydraulic leg (docs/archive/v0.9.md)
 
 
 def piece_ids(p):

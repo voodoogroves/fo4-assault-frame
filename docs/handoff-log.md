@@ -39,7 +39,7 @@ Working name **FO4-Assault**. Repo `~/Repos/fo4-assault-frame` (all work lives h
 
 ### Latest (2026-12-08): 1.0 is released; the post-1.0 plan is written
 
-**Start here for post-1.0 work:** [`docs/roadmap.md`](roadmap.md) (1.1 and "later") and [`docs/v1.1.md`](v1.1.md) (the 1.1 spec, with every decision and what is unproven). `main` holds everything (1.0 shipped 2026-12-07). Branch per task, PR, merge when the owner asks.
+**Start here for post-1.0 work:** [`docs/roadmap.md`](roadmap.md) (1.1 and "later") and [`docs/v1.1.md`](archive/v1.1.md) (the 1.1 spec, with every decision and what is unproven). `main` holds everything (1.0 shipped 2026-12-07). Branch per task, PR, merge when the owner asks.
 
 **1.1 scope (owner):**
 1. **Hand armor slot** on each arm piece, with the robot's hand options (None / Primal 5 / Sinister 14 / Hydraulic 25 / 25) and new hand **models**: a base glove-plate, then the **Mechanist gauntlet** (hand left out), some with extras. The base is undecided between the Railroad Armored Coat gloves and Kellogg's gloves (Armored Coat read and drawn, Kellogg not looked at). The left arm addon claims slot 60 (the Pip-Boy's) as the Mechanist suit does (read from the records; untested on our pieces). The generated metal forearm comes out where the gauntlet goes. Details: `docs/v1.1.md`, "The hand models".

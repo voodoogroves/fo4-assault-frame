@@ -5,7 +5,8 @@ Newest first. One short section per version, a few lines each; add the next vers
 ## 1.2
 - The waist is now a frame option at the armor workbench (No Waist, Hydraulic, Primal, Factory Storage, Primal Storage), not a separate piece. A waist can be taken off again (resolves bug #29).
 - Every waist works with every hand option and every paint color; numbers and recipes are the same as the old Waist piece.
-- Removed the Waist piece from the Chemistry Station; a Waist piece in a 1.0 save disappears on load.
+- Removed the Waist piece from the Chemistry Station; a Waist piece in a 1.0 save disappears on load. Install a waist on the frame instead.
+- A frame crafted in 1.0 has the Waist slot too (starts as No Waist), and shows your own hands until you install a hand option.
 
 ## 1.1
 - Added a Hand Armor slot on the frame: Factory Hand (default), Primal Hand, Sinister Hand, Hydraulic Hand. Hydraulic Hand takes 16 paint colors.
