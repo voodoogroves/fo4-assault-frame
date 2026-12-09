@@ -1,32 +1,40 @@
 # Handoff: fo4-assault
 
-Updated 2026-12-08. Repo `~/Repos/fo4-assault-frame` (all work here; `work/` is git-ignored). Mod `assaultron-armor.esp`; 1.0 is released (2026-12-07). History: `docs/handoff-log.md`; script map: `build/MAP.md`. Specs: `docs/tiers.md`, `docs/values.md` (the numbers the build reads), `docs/v1.1.md` (1.1 design, findings), `docs/roadmap.md`.
+Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Rules: only the owner asks for commit, push and merge; never commit to `main` (typed branch, PR; `gh` is `~/.local/bin/gh`); game assets and built plugins never committed; `docs/decisions.md` lines only on "log this".
+Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
 
-## Where 1.1 is
+## Start here
 
-1.1 gives the frame hands: a **Hand Armor slot on the frame** (4 options, both hands, default free): Factory Hand (the 1.0 wetsuit gloves), Primal Hand (DR 10, light metal guard on the right forearm), Sinister Hand (28, heavy guard with a spike), Hydraulic Hand (50 / 50, Mechanist gauntlet and glove on both hands). Numbers in `docs/values.md`, "Every hand".
+1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-assault-frame`, read the "Read now" docs.
+2. This file, then [`roadmap.md`](roadmap.md) and the 1.1 spec [`v1.1.md`](v1.1.md) ("The hands").
+3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records and tables are.
+4. Numbers live in [`values.md`](values.md) (the build reads it); the model table is `build/kits.py`.
 
-| Piece | Branch / PR | State |
-|---|---|---|
-| Right-arm plate removed, frame hand slot | merged | played |
-| Primal Hand | `feature/hand-primal`, PR #34 (base main) | played, open |
-| Sinister Hand | `feature/hand-sinister`, PR #35 (base the Primal branch) | played, open; retarget to main after #34 merges |
-| Hydraulic Hand | `feature/hand-hydraulic` (this one) | silver, unpainted; installed, the silver form not yet seen in game; committed, no PR yet |
+## State
 
-**Hydraulic decisions (owner):** the left tube is out (it clipped through the Pip-Boy; the slot-60 claim does not hide the Pip-Boy on the frame, and a cut window was not clean). Paint is parked: the frame's paint swaps only reach the robot-kit materials, so painting the Mechanist means mapping its pieces onto the plating atlas, and every flat wrap (`writehands.PAINT_METAL`, `METAL_SPOT`) looked right from the front and melted from the side. Later: unwrap the pieces properly, or borrow a kit limb's UV islands. The Mechanist's own texture is `DLC01/Armor/Mechanist/Mechanist_d.dds` (a PNG copy is in `~/Downloads/mechanist-texture/`).
+- **1.0 is released** (2026-12-07): Nexus and PlayStation (Bethesda.net). Record: `docs/releases/1.0.md`. Its Nexus upload URL is still blank, and the `v1.0` tag waits on it.
+- **1.1 (hands) is in progress.** The hands are a Hand Armor slot on the frame: Factory, Primal 10, Sinister 28, Hydraulic 50 / 50.
+  - Merged in `main`: the slot plumbing (PR #33), with every option drawing the wetsuit gloves.
+  - Primal Hand and Sinister Hand (`build/writehands.py`; the guard's outer plate takes the frame's paint, the trim keeps the recoloured vanilla metal; `makeforearm.py` is back in `build.sh`).
+  - **Hydraulic Hand** (this round): the Mechanist gauntlet and glove on both hands in the Mechanist's own silver, **unpainted**. The left tube is out (it clipped through the Pip-Boy; the slot-60 claim does not hide the Pip-Boy on the frame, and a cut window was not clean). Paint is parked: the frame's paint swaps only reach the robot-kit materials, and every flat wrap of an atlas patch (`writehands.PAINT_METAL`, `METAL_SPOT`) looked right from the front and melted from the side. Later: unwrap the pieces properly onto the plating atlas, or borrow a kit limb's UV islands. The Mechanist's own texture: `DLC01/Armor/Mechanist/Mechanist_d.dds`.
+- **Open bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29):** the Waist piece cannot go back to default. Idea (untested): a model-less None entry in `kits.py`. Probably 1.0.1.
+- **Parked:** stagger on the Hydraulic chest (the owner: "I have no idea what is going on"). What is known is in the log, 2026-12-08, "Stagger: PARKED".
 
-**Engine facts** (Alexandria `fo4-modular-armor-mods`, `docs/v1.1.md`): one addon drawn per index and per body slot; slot 34 hides both skin hands; a glove on 35 never drew; mod slots need keyword, loose mod (`LNAM`) and recipe; paint reaches the hands through the frame's MSWP, so a hand part takes paint only in the robot-kit plating material.
+## Next, in order
 
-## Next
+1. Release notes for the hands (1.0 frames lose gloves until a hand mod is installed; guards are right-only; Hydraulic is unpainted) and a `package.py` dry run with the new hand files (not yet done).
+2. Checks not yet done: a frame crafted in 1.0 (slot, numbers); Hydraulic in first person; clipping with big arm pieces.
+3. The rest of 1.1 (`roadmap.md`): riders on unarmed melee only, new unarmed hand weapons, the Novatron paint, a backdoor to turn the mod on.
+4. Bug #29 (1.0.1). Later: clean-paint option, painted Hydraulic, synth hand.
 
-1. Merge order when the owner asks: #34, retarget #35, merge, then the Hydraulic PR.
-2. Release notes: 1.0 frames lose gloves until a hand mod is installed; guards are right-only; Hydraulic is unpainted. Run the `package.py` dry run with the new hand files (not yet done).
-3. Check not yet done: a frame crafted in 1.0 (slot, numbers); first person for Hydraulic on both hands; clipping with big arm pieces.
-4. Later: clean-paint option, painted Hydraulic, synth hand, riders on unarmed melee only, hand weapons, Novatron look, a backdoor to turn the mod on (skips the robot unlock globals, not the perks).
-5. Open bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29): the Waist cannot go back to default (it has no factory model and no None option); probably 1.0.1.
+## Dev install and testing
 
-## Dev setup
+- Build `bash build/build.sh`. Install only once the owner says the game is closed: `bash build/install-mo2.sh` checks that Fallout 4 is not running, does a clean copy into the MO2 mod `Assault` and diffs it. Back up `mods/Assault` first to `~/Games/assault-build/backup-installed-<time>/`.
+- Profile **Assaultron Test**: `Assault` ticked, `assaultron-armor` and `assaultron-armor loose` unticked. After a rename, MO2 lists the plugin unticked: tick it. Unlock with `bat assault_unlock`.
+- Release: `python3 -B build/package.py VERSION` after a build without `ASSAULT_RIDER_TEST` (writes `work/releases/VERSION/`).
 
-Build `bash build/build.sh`; checks `python3 -I build/check_build.py ~/Games/assault-build/Assault` and `python3 -I build/check_values.py ~/Games/assault-build/Assault`. Install only when the game is closed (the owner says so): back up MO2's `mods/Assault` to `~/Games/assault-build/backup-installed-<time>/`, `bash build/install-mo2.sh`, `diff -rq -x meta.ini ~/Games/assault-build/Assault ~/Games/mo2-lint/mo2-fallout4-steam/mods/Assault` empty. Profile `Assaultron Test` (clean, own saves) with `Assault` ticked. Renders and throwaway scripts: `work/`. The owner tests in game and sends screenshots; terse, opinion first, replies about one screen.
+## Rules that bite
+
+- Ids are derived (`buildplugin.py` docstring). **After a release, ids and the points a model adds never change**; `kits.py` rows are append-only.
+- One change per round; say what was played and what was not. Never commit to `main`: typed branch, PR, merge when the owner asks (`gh` is `~/.local/bin/gh`).
