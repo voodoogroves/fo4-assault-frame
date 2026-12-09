@@ -517,6 +517,8 @@ def piece_records():
         by_piece.setdefault(p, []).append((k, name, model))
     lining_ap = {host: ap for _, _, ap, _, host in LINING_SLOTS}
     for p, (key, slot, suffix, label, piece_name, part) in enumerate(kits.PIECES):
+        if p in kits.DROPPED:
+            continue
         limb, side = key
         armo_id, ap, ma, recipe = piece_ids(p)
         short = side[:1] + limb
@@ -585,15 +587,32 @@ def hand_records():
     return [keyword(AP_HANDS, "ap_Assault_Hands", 2, "Hand Armor"), keyword(MA_HANDS, "ma_Assault_Hands", 5)], omods, miscs, cobjs
 
 
+WAIST_KITS = {1: ("Hydraulic", 3), 2: ("Primal", 4), 3: ("Factory Storage", 15), 4: ("Primal Storage", 16)}      # waist option -> (its row in docs/values.md, "Waist", and the kit number kits.EXTRAS uses for piece 6)
+
+
 def waist_records():
-    """The Waist slot on the frame (SLOT_TEST only): No Waist (adds nothing, the default) and the real waists, each adding 4 x its number to the AddonIndex. (keywords, omods, miscs, cobjs)"""
+    """The Waist slot on the frame (SLOT_TEST only): No Waist (adds nothing, the default) and the four waists, each adding 4 x its number to the AddonIndex plus what the Waist piece's model mod added: the
+    table's resistances and weight, the carry weight bonus, and the robot's own recipe (docs/values.md, the Waist rows; the numbers are unchanged from the piece). (keywords, omods, miscs, cobjs)"""
+    table = values.rows()
     omods, miscs, cobjs = [], [], []
     for i, name in enumerate(WAIST_NAMES):
+        edid_ = "AssaultWaist_%d" % i
+        if i == 0:
+            props, desc, parts = [], "The frame's own waist.", []
+        else:
+            key, kit = WAIST_KITS[i]
+            row = table[("Waist", key)]
+            carry = kits.EXTRAS.get((6, kit), (0, 0.0, 0.0))[0]
+            props = [p_int(7, 2, 4 * i)] + ([p_pair(10, kits.CARRY_WEIGHT_AV, float(carry))] if carry else []) \
+                + ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else []) + ([p_pair(9, RADIATION, float(row["rr"]))] if row["rr"] else []) \
+                + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
+            desc = model_description(row["effect"], carry, 0, 0, key, "Waist")
+            parts = ([recipe_parts(row)] if row["materials"] else []) + recipe_gates(row)
         omods.append(record("OMOD", WAIST_BASE + i, b"".join([
-            text("EDID", "AssaultWaist_%d" % i), text("FULL", name), text("DESC", "The frame's own waist." if i == 0 else "The robot's %s plate (look only so far: numbers come in a later round)." % name),
-            sub("DATA", omod_data(AP_WAIST, [p_int(7, 2, 4 * i)] if i else [])), sub("MNAM", struct.pack("<I", MA_WAIST)), sub("LNAM", struct.pack("<I", WAIST_BASE + 8 + i))])))
-        miscs.append(loose_mod(WAIST_BASE + 8 + i, "AssaultWaist_%d" % i, "%s (Frame Waist)" % name))
-        cobjs.append(record("COBJ", WAIST_BASE + 0x10 + i, b"".join([text("EDID", "co_AssaultWaist_%d" % i), sub("CNAM", struct.pack("<I", WAIST_BASE + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
+            text("EDID", edid_), text("FULL", name), text("DESC", desc),
+            sub("DATA", omod_data(AP_WAIST, props)), sub("MNAM", struct.pack("<I", MA_WAIST)), sub("LNAM", struct.pack("<I", WAIST_BASE + 8 + i))])))
+        miscs.append(loose_mod(WAIST_BASE + 8 + i, edid_, "%s (Frame Waist)" % name))
+        cobjs.append(record("COBJ", WAIST_BASE + 0x10 + i, b"".join([text("EDID", "co_" + edid_)] + parts + [sub("CNAM", struct.pack("<I", WAIST_BASE + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
     return [keyword(AP_WAIST, "ap_Assault_Waist", 2, "Waist"), keyword(MA_WAIST, "ma_Assault_Waist", 5)], omods, miscs, cobjs
 
 

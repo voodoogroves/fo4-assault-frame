@@ -20,6 +20,12 @@ PIECES = (
     (("Waist", ""), 57, "Waist", "Waist", "Assaultron Waist", 4),
 )
 
+# 1.2 (owner, 2026-12-09): with the waist on the frame (ASSAULT_SLOT_TEST=1 until the switch is retired) the released Waist piece (index 6) is DROPPED: nothing is written for it (no item, mods or recipes), so a
+# 1.0 save's waist disappears. Its row and its id block (0xD00 + 0x50 * 6, addons 0x900 + 0x20 * 6) stay: the ids are never reused, and the model names still count for the naming markers (prefixes() reads KITS).
+import os  # noqa: E402
+WAIST_ON_FRAME = os.environ.get("ASSAULT_SLOT_TEST", "0") == "1"
+DROPPED = (6,) if WAIST_ON_FRAME else ()
+
 # key (the writehydra tier, or "plates" for the factory plates made by writebody.py), model-file prefix, and the model's name for (front, arm, leg, back, waist): None = the kit has no such part in our set.
 # **The name is the robot workbench's, minus the side, the piece and the filler words (Armor, Plate, Frame)** (owner, 2026-12-06), and the variant word the workbench gives a part stays
 # (Spiked, Noxious, Serrated, Toxic). The Warmonger storage waist is the workbench's second "Mid Factory Storage Armor", whose plate is Primal's waist: named for its geometry.
@@ -121,6 +127,8 @@ def models():
     """Every (piece index, kit index, limb, side, slot, label, workbench name, model file stem)."""
     out = []
     for p, ((limb, side), slot, suffix, label, name, part) in enumerate(PIECES):
+        if p in DROPPED:
+            continue
         for k, (key, prefix, names) in enumerate(KITS):
             if names[part] is not None:
                 out.append((p, k, limb, side, slot, label, names[part], prefix + suffix))
