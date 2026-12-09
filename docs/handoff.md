@@ -13,7 +13,7 @@ Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
 
 ## State
 
-- **1.0 is released** (2026-12-07): Nexus and PlayStation (Bethesda.net). Record: `docs/releases/1.0.md`. Its Nexus upload URL is still blank, and the `v1.0` tag waits on it.
+- **1.0 is a version, tagged `v1.0`** (2026-12-09), and **released on PlayStation** (Bethesda.net, published 2026-12-07). **Nexus is not uploaded yet**; its URL and date in `docs/releases/1.0.md` are blank. The tag does not depend on Nexus (versions and channel releases are separate).
 - **1.1 (hands) is in progress.** The hands are a Hand Armor slot on the frame: Factory, Primal 10, Sinister 28, Hydraulic 50 / 50.
   - Merged in `main`: the slot plumbing (PR #33), with every option drawing the wetsuit gloves.
   - Primal, Sinister and Hydraulic Hand, all played (`build/writehands.py`; Hydraulic's paint is `build/handpaint.py`, merged in PR #40; the guard's outer plate takes the frame's paint, the trim keeps the recoloured vanilla metal; `makeforearm.py` is back in `build.sh`).
