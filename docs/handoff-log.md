@@ -33,7 +33,7 @@ Built in the Mechanist's silver. Tried and dropped, in order: the slot-60 claim 
 
 
 
-Updated: 2026-12-06, end of a long session, from VS Code on the Steam Deck. The 0.8 handoff is in git history (`git show 07884b4:docs/handoff.md`); 0.8's spec is `docs/tiers.md`; 0.8 is tagged `v0.8`.
+Updated: 2026-12-06, end of a long session, from VS Code on the Steam Deck. The 0.8 handoff is in git history (`git show 07884b4:docs/handoff.md`); 0.8's spec is `docs/archive/tiers.md`; 0.8 is tagged `v0.8`.
 
 Working name **FO4-Assault**. Repo `~/Repos/fo4-assault-frame` (all work lives here: `docs/` handoff and specs, `build/` scripts, `papyrus/` the probe, `work/` git-ignored for renders, proofs and throwaway scripts). Never commit game assets (Rhodes `docs/decisions.md`, 2026-11-24). Only the owner asks for commit, push and merge. **Never commit to `main`**: a typed branch, a PR, merge when asked (`gh` is `~/.local/bin/gh`, logged in).
 

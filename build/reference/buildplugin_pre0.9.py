@@ -561,12 +561,12 @@ ASSAULT_BUILD = Path(os.environ.get("ASSAULT_BUILD", str(Path.home() / "Games/as
 LOOSE_OBND, LOOSE_PTRN, LOOSE_KEYWORD = bytes.fromhex("f2fffcff00000e0005000700"), 0x00248769, 0x00135C17
 LOOSE_MODEL = "Props\\ModsPartBox\\ModCrate.nif"
 LOOSE_MODT = bytes.fromhex("0400000004000000000000000200000001000000a694eaf564647300ccd97ad77ff8ec9664647300")
-# The Armor options (owner, 2026-12-04: docs/tiers.md is the spec). Each option: look group, Pip-Boy totals (the build subtracts the frame's own 10 / 10 / 60), weight added, value, effects cloned from
+# The Armor options (owner, 2026-12-04: docs/archive/tiers.md is the spec). Each option: look group, Pip-Boy totals (the build subtracts the frame's own 10 / 10 / 60), weight added, value, effects cloned from
 # vanilla's legendary armor mods (EFFECTS below), recipe parts and the two perks that gate it. The groups: 1 factory plates (Armored, Invader, Infiltrator), 2 Actuated, 3 Hydraulic, 4 Voltaic,
 # 5 Merciless, 6 Devil, 7 Gorgon, 8 Fury, 9 Warmonger, 10 Grim (the Raider look). Effects that need our own records (bleed, poison, irradiate, energy damage, the Chinese suit's stealth, the EMP
 # field) are not built yet. IDs are in this order: do not reorder (saves hold them); the first three were the prototype's.
 FACTORY_ARMA = [0x03000809 + k for k in range(5)]
-FRAME_BASE = (10, 10, 60)                     # damage, energy, radiation of the bare frame (docs/tiers.md: Unarmored 10 / 10 / 60)
+FRAME_BASE = (10, 10, 60)                     # damage, energy, radiation of the bare frame (docs/archive/tiers.md: Unarmored 10 / 10 / 60)
 POISON_RESIST, POISON_DT = 25, 0x00060A84     # on the frame itself (owner): Poisoner's amount, the poison damage type
 PERK = {("A", 1): 0x0004B254, ("A", 2): 0x0004B255, ("A", 3): 0x0004B256, ("A", 4): 0x001797EA, ("B", 1): 0x0004B253, ("B", 2): 0x0004B26A, ("B", 3): 0x000264D8,
         ("S", 1): 0x000264D9, ("S", 2): 0x000264DA, ("S", 3): 0x000264DB, ("S", 4): 0x0016578F, ("R", 1): 0x0004D889, ("R", 2): 0x00065E64, ("R", 3): 0x001ACF96}

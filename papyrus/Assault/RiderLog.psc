@@ -69,7 +69,7 @@ string Function Option()
 EndFunction
 
 bool Function Expects(string effect)
-	; the riders each option should deliver on a melee hit (tiers.md)
+	; the riders each option should deliver on a melee hit (docs/archive/tiers.md)
 	If effect == "bleed"
 		return currentOption == "Merciless" || currentOption == "Fury"
 	EndIf
