@@ -14,16 +14,16 @@ Owner, 2026-12-09: **each release is bounded to one concept**; versions are chea
 
 ## Later (maybe; no order)
 
-- **Riders on unarmed melee only**, and **new unarmed hand weapons** (the robot's claw, shock claw, blades and so on): a pair. Notes in `docs/v1.1.md`, "Moved out of 1.1".
+- **Riders on unarmed melee only** as fast and very fast melee is likely over-powered
+- **new unarmed hand weapons** (the robot's claw, shock claw, blades and so on)
 - **A built backdoor to turn the mod on.** Today's answer is a workaround in the page text: a cheat terminal that unlocks all robot mods opens the gate (confirmed on PlayStation, owner, 2026-12-09). A built mechanism (a perk-or-unlock gate, a holotape) is open; notes in `docs/v1.1.md`.
 - **Body and quest:** the discovery quest and the frame as a body (a conversion), and clothing over the frame (`docs/post-v0.8.md`, items 1 and 3).
-- **Sets and balance:** the "Armageddon" set (Fury arms, legs and the rest peeled out of 1.0), the Tier slot (`docs/v0.9.md` wish list), carry weight penalties coming back, the base Assaultron limbs' own features (health +60, +20% melee), local tunings (`docs/v1.0.md`).
-- **Balance watch: Hydraulic Hand is 50 DR / 50 ER on its own** (owner, 2026-12-08): for defense many players may simply wear it, on any kit, so a Wasteland build (ER 0 to 5 a piece) gets 50 ER from two gloves, about a quarter of the "balanced" 200 to 250 band (Alexandria `fo4-survival-dr-er-benchmarks`). Left as the robot's own numbers for now; revisit on feedback.
-- **Hand armor and melee (checked 2026-12-08):** the robot's hand armors carry armor only (Hydraulic +25 DR and ER, Sinister +14 and Primal +5 with a carry weight penalty we drop), read from `DLCRobot.esm`; the +5% melee boost is on the Actuated, Voltaic and Hydraulic arms, which we already carry.
-- **Scripts:** reshaping pieces to fit, the survival rework.
-- **Looks:** Nukatron options (owner, 2026-12-07); a **clean paint option** with no wear or rust (owner, 2026-12-08); a synth (not-flesh) hand option (`docs/v1.1.md`, "Open").
-  - **Nukatron** is a different robot: separate part models (`meshes/actors/dlc04/nukatron/`, with the Nira variants) and their own materials, no paint record. Needs its own models. Not looked at.
-  - A Nuka-Girl-style helmet in place of the head, a stealth build, the left forearm plate, Fury's arms and legs.
+- **Survival** survival tuning - how does hunger, thirst, disease, chems, etc. work
+- A **Nuka-Girl-style helmet** in place of the head - possibly making it a full "set"
+- **Customizations**
+  - a stealth build
+  - a better end-game wasteland look
+  - "clean" armor paints
 - **Release notes' known limits:** pieces worn without the frame (Soon, above), clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes.md`).
 
 ## Not doing
