@@ -1,26 +1,31 @@
-# Roadmap after 1.0
+# Roadmap
 
-Owner, 2026-12-07. 1.0 (the base values release) shipped today. **Only 1.1 is scheduled; everything else is "later" and unordered.** Each later item has its notes where it was written; this page is the index.
+Owner, 2026-12-09: **each release is bounded to one concept**; versions are cheap, so a version holds one thing. Three tiers: **Now** (the version in hand), **Soon** (real, will do, in a rough order) and **Later** (maybe; unordered; each has its notes where it was written, this page is the index). Released: 1.0 (2026-12-07, tagged `v1.0`; PlayStation, Nexus pending).
 
-## 1.1: hands ([`docs/v1.1.md`](v1.1.md))
+## Now
 
-- **Hands (owner, 2026-12-08, redesigned):** a Hand Armor slot on the frame (Factory Hand, Primal Hand, Sinister Hand, Hydraulic Hand), each its own look and its own numbers for both hands (`docs/v1.1.md`, "The hands"). Factory, Primal and Sinister are played; Hydraulic (the Mechanist gauntlet and glove, both hands) is next.
-- Riders on unarmed melee only.
-- New hand weapons (unarmed).
-- **A backdoor to turn the mod on** (owner, 2026-12-07): skips the robot unlocks and the Automatron quest need, not the perks; replaces the old console batch file; mechanism not designed (`docs/v1.1.md`, item 5).
-- **Novatron look** (owner, 2026-12-07: "sure"): the Nuka-World Assaultron as a paint option, via `DLC04Spacebots` `010170C3`. Armor values: checked, it wears the plain Factory plates, so no new numbers (`docs/v1.1.md`).
+**1.1: hands** ([`docs/v1.1.md`](v1.1.md)). A Hand Armor slot on the frame: Factory Hand (default), Primal Hand (10), Sinister Hand (28), Hydraulic Hand (50 / 50), each its own look for both hands. Built, played and tested; the strap fix is in; the page text and changelog are drafted (`docs/release-notes.md`, `docs/changelog.md`); the packaging dry run passes. Left: the owner's rewrite of the page text, then tag `v1.1`. Deploy (the Bethesda description, `release-page.md`, the `docs/releases/` record, the uploads) is a separate step done when we release.
 
-## Later (not scheduled, no order)
+## Soon
 
-- **Waist onto the frame** (owner, 2026-12-08): move the waist from its own piece (slot 57) to a frame slot like the hands; would also fix bug #29 (no way back to default) with a real "none" option. Costs: one model per hand and waist combination (about 5 x 4), a second look slot on the frame (untested), and the released waist piece must stay in the plugin (ids are append-only), retired from recipes. Not designed.
+1. **1.2: the waist fix.** Move the waist from its own piece (slot 57) to a frame slot like the hands. That gives bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29) (no way back to default) a real "none" option. Costs: one model per hand and waist combination (about 5 x 4), a second look slot on the frame (untested), and the released waist piece must stay in the plugin (ids are append-only), retired from recipes. Not designed.
+2. **Novatron as its own piece** (owner, 2026-12-09; maybe 1.3 or 1.4): the Nuka-World Assaultron, not a paint option. It wears the plain Factory plates, so no new armor numbers; its look is probably the material swap `DLC04Spacebots` `010170C3` (notes moved to `docs/v1.1.md`, "Moved out of 1.1").
+3. **Equip only with the frame, and lock out other armor** (owner, 2026-12-09): the pieces refuse to wear without the frame, and other body armor does not layer over it. Version not set; needs a script (the mod has none today), which 1.0's notes advertise it does not need.
+
+## Later (maybe; no order)
+
+- **Riders on unarmed melee only**, and **new unarmed hand weapons** (the robot's claw, shock claw, blades and so on): a pair. Notes in `docs/v1.1.md`, "Moved out of 1.1".
+- **A built backdoor to turn the mod on.** Today's answer is a workaround in the page text: a cheat terminal that unlocks all robot mods opens the gate (confirmed on PlayStation, owner, 2026-12-09). A built mechanism (a perk-or-unlock gate, a holotape) is open; notes in `docs/v1.1.md`.
 - **Body and quest:** the discovery quest and the frame as a body (a conversion), and clothing over the frame (`docs/post-v0.8.md`, items 1 and 3).
 - **Sets and balance:** the "Armageddon" set (Fury arms, legs and the rest peeled out of 1.0), the Tier slot (`docs/v0.9.md` wish list), carry weight penalties coming back, the base Assaultron limbs' own features (health +60, +20% melee), local tunings (`docs/v1.0.md`).
 - **Balance watch: Hydraulic Hand is 50 DR / 50 ER on its own** (owner, 2026-12-08): for defense many players may simply wear it, on any kit, so a Wasteland build (ER 0 to 5 a piece) gets 50 ER from two gloves, about a quarter of the "balanced" 200 to 250 band (Alexandria `fo4-survival-dr-er-benchmarks`). Left as the robot's own numbers for now; revisit on feedback.
 - **Hand armor and melee (checked 2026-12-08):** the robot's hand armors carry armor only (Hydraulic +25 DR and ER, Sinister +14 and Primal +5 with a carry weight penalty we drop), read from `DLCRobot.esm`; the +5% melee boost is on the Actuated, Voltaic and Hydraulic arms, which we already carry.
-- **Legendary slot on the pieces** (owner, 2026-12-08): nearly all armor can take a legendary effect, even power armor (rarely), so the pieces could too. Vanilla gets one in two ways: (a) a random drop from the loot table, or (b) a function or mod that moves a legendary effect from one armor to another. For us (b) is the likely route; (a) only if a piece is in a loot list. **Which pieces (owner, 2026-12-08): at most the chest, each arm and each leg (five); not the back, waist, hands or the frame.** Open: how it interacts with the built-in effect each piece already has and with the one-on-hit-rider limit, and whether a transfer works on our records. Not designed; read Alexandria `fo4-modular-armor-mods` and the Creation Kit wiki first.
-- **Scripts:** the equip-only-with-frame script, reshaping pieces to fit, the survival rework.
+- **Scripts:** reshaping pieces to fit, the survival rework.
 - **Looks:** Nukatron options (owner, 2026-12-07); a **clean paint option** with no wear or rust (owner, 2026-12-08); a synth (not-flesh) hand option (`docs/v1.1.md`, "Open").
-  - **Novatron:** moved into 1.1 (above).
   - **Nukatron** is a different robot: separate part models (`meshes/actors/dlc04/nukatron/`, with the Nira variants) and their own materials, no paint record. Needs its own models. Not looked at.
   - A Nuka-Girl-style helmet in place of the head, a stealth build, the left forearm plate, Fury's arms and legs.
-- **Release notes' known limits:** pieces worn without the frame, clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes.md`).
+- **Release notes' known limits:** pieces worn without the frame (Soon, above), clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes.md`).
+
+## Not doing
+
+- **A legendary slot on the pieces** (owner, 2026-12-09; Rhodes `docs/decisions.md`). Dropped, not deferred. The earlier notes (which pieces, vanilla's two routes, the open questions) are in git history, `docs/roadmap.md` before 2026-12-09.

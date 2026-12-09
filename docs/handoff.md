@@ -13,20 +13,17 @@ Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
 
 ## State
 
-- **1.0 is a version, tagged `v1.0`** (2026-12-09), and **released on PlayStation** (Bethesda.net, published 2026-12-07). **Nexus is not uploaded yet**; its URL and date in `docs/releases/1.0.md` are blank. The tag does not depend on Nexus (versions and channel releases are separate).
-- **1.1 (hands) is in progress.** The hands are a Hand Armor slot on the frame: Factory, Primal 10, Sinister 28, Hydraulic 50 / 50.
-  - Merged in `main`: the slot plumbing (PR #33), with every option drawing the wetsuit gloves.
-  - Primal, Sinister and Hydraulic Hand, all played (`build/writehands.py`; Hydraulic's paint is `build/handpaint.py`, merged in PR #40; the guard's outer plate takes the frame's paint, the trim keeps the recoloured vanilla metal; `makeforearm.py` is back in `build.sh`).
-  - **Hydraulic Hand** (this round): the Mechanist gauntlet and glove on both hands in the Mechanist's own silver, **unpainted**. The left tube is out (it clipped through the Pip-Boy; the slot-60 claim does not hide the Pip-Boy on the frame, and a cut window was not clean). **Paint (played 2026-12-08, works):** the metal bits are their own shape under our own material name (`HandMetal.BGSM`); each paint mod carries a second material-swap property naming our own `MSWP` for that colour, which maps it to a tinted copy of the Mechanist diffuse (`build/handpaint.py`: 16 colours from an owner-editable table, hue kept and brightness from the texture, 1024 textures, about 11 MB; the cloth is never tinted; Original and No Paint leave the gunmetal). Colours tuned by eye against the chest pieces; all 16 judged good enough by the owner (the blues last). The back of the hand is gunmetal in every colour (intended). **Strap fixed (played 2026-12-09, PR #44):** the three small hand parts (right 28, 34, 47, left 29, 35, 49) are cloth: their UVs sit in the glove's own strip of the texture, so they no longer take the paint in first person. The Mechanist's own texture: `DLC01/Armor/Mechanist/Mechanist_d.dds`.
-- **Open bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29):** the Waist piece cannot go back to default. Idea (untested): a model-less None entry in `kits.py`. Probably 1.0.1.
+- **Scope is bounded per release** (owner, 2026-12-09): one concept each. Tiers in [`roadmap.md`](roadmap.md): **Now** 1.1 hands; **Soon** 1.2 waist fix, Novatron as its own piece (1.3 or 1.4), equip-only-with-frame; **Later** the rest. A legendary slot is not planned (decisions, 2026-12-09).
+- **1.0 is a version, tagged `v1.0`** (2026-12-09), and **released on PlayStation** (Bethesda.net, published 2026-12-07). **Nexus is not uploaded yet**; its URL and date in `docs/releases/1.0.md` are blank. A tag never waits on a channel.
+- **1.1 (hands) is built, played and tested; not tagged yet.** The Hand Armor slot on the frame: Factory (default), Primal 10, Sinister 28, Hydraulic 50 / 50 (`build/writehands.py`; Hydraulic's 16 paint colours are `build/handpaint.py`; the hand straps are cloth, so they stay unpainted). All owner checks passed 2026-12-08 and 2026-12-09, strap fix included (PR #44). Not tested: other mods' gloves in slots 33 to 40 (documented as an overlap). Page text `docs/release-notes.md` and `docs/changelog.md` are drafted (plain wording, the owner rewrites); the packaging dry run passes (`work/releases/1.1/`, zip not shipped).
+- **Open bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29):** the Waist piece cannot go back to default. Now folded into **1.2** (the waist onto the frame).
 - **Parked:** stagger on the Hydraulic chest (the owner: "I have no idea what is going on"). What is known is in the log, 2026-12-08, "Stagger: PARKED".
 
 ## Next, in order
 
-1. Release notes for the hands (1.0 frames lose gloves until a hand mod is installed; guards are right-only; Hydraulic's back-of-hand stays gunmetal in every colour) and a `package.py` dry run with the new hand files (not yet done).
-2. Hand checks passed (2026-12-08: frame from 1.0, Hydraulic first person, big arm pieces, repaint; 2026-12-09, owner: return to Factory and swaps while worn, Pip-Boy resistance numbers, the spec's test list, all 16 Hydraulic paints, unarmed and fist weapons, clean save). Other mods' gloves in slots 33 to 40 are not tested, only documented as an overlap. The first-person strap is fixed (2026-12-09).
-3. The rest of 1.1 (`roadmap.md`): riders on unarmed melee only, new unarmed hand weapons, the Novatron paint, a backdoor to turn the mod on.
-4. Bug #29 (1.0.1). Later: clean-paint option, synth hand.
+1. **Finish 1.1:** the owner rewrites the page text (`docs/release-notes.md`), then tag `v1.1` when declared. **Deploy is separate and done when we release:** regenerate `docs/bethesda-description.txt` (`build/make-bethesda-description.py`), update `docs/release-page.md`, add the channel records under `docs/releases/`, then the Creation Kit upload (1.0's content id is in `docs/releases/1.0.md`). Do not do these per version.
+2. **1.2: the waist fix** (roadmap, Soon, item 1). Needs a spec first (`docs/v1.2.md`): one model per hand and waist combination, a second look slot on the frame (untested), the released waist piece kept and retired from recipes.
+3. Soon after: Novatron as its own piece; equip-only-with-frame script. Everything else is Later.
 
 ## Dev install and testing
 

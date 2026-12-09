@@ -16,6 +16,7 @@
 - Hydraulic Hand takes 16 paint colors (Original and No Paint leave it gunmetal).
 - Hand armor is no longer folded into the arm pieces; it comes from this slot. [check: confirm arm resistances against `docs/values.md` before upload]
 - Frames crafted in 1.0 show your own hands until you install a hand option. New frames start with the Factory Hand.
+- **Unlocking without playing Automatron:** a cheat terminal that unlocks all robot mods opens the recipe gate (tested on PlayStation). Perk requirements still apply.
 
 **Known issues (new).**
 - The Primal and Sinister guards are on the **right** forearm only (the left has the Pip-Boy).
