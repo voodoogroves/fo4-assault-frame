@@ -9,6 +9,7 @@ Writes, in MODDIR: Materials/assaultron-armor/HandMetal.BGSM (the Mechanist's ow
 (Materials/assaultron-armor/HandPaint/<Name>.BGSM; normal and specular stay the Mechanist's). The plugin's own material swaps (buildplugin.hand_paint_swaps) map HandMetal to these on each paint mod.
 The cloth is a separate shape with the Mechanist's own material, which no swap names, so it is never tinted. The vanilla robot paints are palette remaps and cannot be applied to this texture: the
 colours below are our own table, picked to read as the workbench's names (owner: tune them in game). Output is game-derived: keep it out of every repo."""
+import math
 import os
 import struct
 import sys
@@ -22,8 +23,8 @@ M.SATURATION = 0.9         # makeforearm's 0.5 mutes the tint; a paint should re
 DIM = 1.0                  # kept as a global knob; the table below is already what reads right in game (2026-12-08)
 HAND_PAINT = {
     "GrayDk": (50, 50, 52), "Brown": (79, 55, 35), "Black": (20, 20, 22), "GreenDk": (37, 60, 37), "Pink": (137, 79, 101), "Yellow": (144, 108, 29),
-    "White": (225, 225, 222), "Red": (108, 27, 24), "Orange": (144, 72, 22), "Manila": (137, 122, 90), "Gray": (90, 91, 92), "GreenOlive": (76, 81, 43),
-    "BlueLt": (110, 175, 215), "BlueDk": (26, 42, 79), "Blue": (55, 145, 210), "Aqua": (110, 200, 205),
+    "White": (200, 198, 190), "Red": (108, 27, 24), "Orange": (144, 72, 22), "Manila": (200, 182, 135), "Gray": (90, 91, 92), "GreenOlive": (112, 118, 64),
+    "BlueLt": (105, 170, 215), "BlueDk": (26, 42, 79), "Blue": (55, 145, 210), "Aqua": (110, 200, 205),
 }
 SWAP_FROM = "assaultron-armor\\HandMetal.BGSM"            # what the metal shape names (the nif says Materials\ in front; the swap record does not, as the vanilla ones)
 
@@ -52,6 +53,22 @@ def with_diffuse(bgsm, new):
     return bgsm.replace(a, struct.pack("<I", len(new) + 1) + new + b"\0")
 
 
+def tone(rgb, gains):
+    """The colour the paint gives a texel: the paint's own hue, with the texel's brightness against the texture's mean.
+    (Scaling each channel instead pushed light paints into clipping and turned their hue; this keeps the hue.)"""
+    target, mean_lum = gains
+    f = min(LIFT, 255.0 / max(target))              # the easing below pulls the average down; lift the paint to make up, as far as 255 allows
+    target = tuple(t * f for t in target)
+    r = (0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]) / mean_lum
+    head = min(2.0, 255.0 / max(target))           # the most the brightest texel may lift the paint
+    k = head * (1 - math.exp(-r / head))           # r for dark texels, easing to head for bright ones
+    return tuple(t * k for t in target)
+
+
+M.tone = tone
+LIFT = 1.4
+
+
 def main():
     extracted, mod = sys.argv[1], sys.argv[2]
     src = os.path.join(extracted, "mechtex/textures/dlc01/armor/mechanist/mechanist_d.dds")
@@ -63,7 +80,7 @@ def main():
     os.makedirs(os.path.join(mat, "HandPaint"), exist_ok=True)
     open(os.path.join(mat, "HandMetal.BGSM"), "wb").write(bgsm)
     for name, want in HAND_PAINT.items():
-        out, swapped = M.recolour_bc1(data, [w * DIM / h for w, h in zip(want, have)])
+        out, swapped = M.recolour_bc1(data, (tuple(w * DIM for w in want), 0.299 * have[0] + 0.587 * have[1] + 0.114 * have[2]))
         open(os.path.join(tex, "HandPaint", name + "_d.dds"), "wb").write(drop_top_mip(out))
         open(os.path.join(mat, "HandPaint", name + ".BGSM"), "wb").write(with_diffuse(bgsm, "assaultron-armor/HandPaint/%s_d.dds" % name))
     print("  hand paint: %d colours (texture mean %.0f %.0f %.0f) in Textures and Materials/assaultron-armor/HandPaint" % (len(HAND_PAINT), *have))
