@@ -21,6 +21,7 @@
 - The Primal and Sinister guards are on the **right** forearm only (the left has the Pip-Boy).
 - Hydraulic Hand has no tube on the left arm: it clipped through the Pip-Boy.
 - Hydraulic Hand: the back of the hand stays gunmetal in every color, and in first person the strap on the back of the hand takes the paint.
+- The hands use slots 34 and 35, inside the frame's slots 33 to 40 (full list in the page notes, "Body slots in use"). Gloves or other gear from other mods in those slots will overlap with the frame; not tested.
 
 ## 1.0 (2026-12-07): first release
 

@@ -24,7 +24,7 @@ Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
 ## Next, in order
 
 1. Release notes for the hands (1.0 frames lose gloves until a hand mod is installed; guards are right-only; Hydraulic's back-of-hand stays gunmetal in every colour, and its first-person strap takes the paint) and a `package.py` dry run with the new hand files (not yet done).
-2. Hand checks (frame from 1.0, Hydraulic first person, big arm pieces, repaint) passed 2026-12-08. Left: fix the first-person strap (a metal-group part of the Hydraulic nif; move it into `writehands.CLOTH`, needs an in-game look).
+2. Hand checks passed (2026-12-08: frame from 1.0, Hydraulic first person, big arm pieces, repaint; 2026-12-09, owner: return to Factory and swaps while worn, Pip-Boy resistance numbers, the spec's test list, all 16 Hydraulic paints, unarmed and fist weapons, clean save). Other mods' gloves in slots 33 to 40 are not tested, only documented as an overlap. Left: fix the first-person strap (a metal-group part of the Hydraulic nif; move it into `writehands.CLOTH`, needs an in-game look).
 3. The rest of 1.1 (`roadmap.md`): riders on unarmed melee only, new unarmed hand weapons, the Novatron paint, a backdoor to turn the mod on.
 4. Bug #29 (1.0.1). Later: clean-paint option, synth hand.
 
