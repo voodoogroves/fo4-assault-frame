@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-09, 1.2 planned, then built
+
+Before the 1.2 work the handoff said: 1.2 needs a spec first, with the released Waist piece kept and retired from recipes. The owner chose to drop the piece instead (decisions, 2026-12-09), the two-slot test passed, and 1.2 was built (see the handoff).
+
 ## 2026-12-09, release record split per channel
 
 The handoff said "1.0 is released: Nexus and PlayStation" and "the `v1.0` tag waits on the Nexus URL"; `releases/1.0.md` and `release-page.md` also gated the tag on the Nexus upload. Wrong on both counts: Nexus was never uploaded, and a version tag does not wait on a channel (Rhodes `decisions.md`, 2026-12-05). Fixed: `v1.0` tagged on `b608ec9`; the record has a section per channel.

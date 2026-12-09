@@ -2,27 +2,27 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
+Updated: 2026-12-09. Mod name **assaultron-armor** (working name FO4-Assault).
 
 ## Start here
 
 1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-assault-frame`, read the "Read now" docs.
-2. This file, then [`roadmap.md`](roadmap.md) and the 1.1 spec [`v1.1.md`](v1.1.md) ("The hands").
+2. This file, then [`roadmap.md`](roadmap.md) and the 1.2 spec [`v1.2.md`](v1.2.md) (the waist).
 3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records and tables are.
 4. Numbers live in [`values.md`](values.md) (the build reads it); the model table is `build/kits.py`.
 
 ## State
 
-- **Scope is bounded per release** (owner, 2026-12-09): one concept each. Tiers in [`roadmap.md`](roadmap.md): **Now** 1.1 hands; **Soon** 1.2 waist fix, Novatron as its own piece (1.3 or 1.4), equip-only-with-frame; **Later** the rest. A legendary slot is not planned (decisions, 2026-12-09).
+- **Scope is bounded per release** (owner, 2026-12-09): one concept each. Tiers in [`roadmap.md`](roadmap.md): **Now** 1.2 waist fix; **Soon** Novatron as its own piece (1.3 or 1.4), equip-only-with-frame; **Later** the rest. A legendary slot is not planned (decisions, 2026-12-09).
 - **1.0 is a version, tagged `v1.0`** (2026-12-09), and **released on PlayStation** (Bethesda.net, published 2026-12-07). **Nexus is not uploaded yet**; its URL and date in `docs/releases/1.0.md` are blank. A tag never waits on a channel.
 - **1.1 (hands) is built, played and tested, and tagged `v1.1`** (2026-12-09, on `46fa6a4`; not deployed). The Hand Armor slot on the frame: Factory (default), Primal 10, Sinister 28, Hydraulic 50 / 50 (`build/writehands.py`; Hydraulic's 16 paint colours are `build/handpaint.py`; the hand straps are cloth, so they stay unpainted). All owner checks passed 2026-12-08 and 2026-12-09, strap fix included (PR #44). Not tested: other mods' gloves in slots 33 to 40 (documented as an overlap). Page text `docs/release-notes.md` and `docs/changelog.md` are drafted (plain wording, the owner rewrites); the packaging dry run passes (`work/releases/1.1/`, zip not shipped).
-- **Open bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29):** the Waist piece cannot go back to default. Now folded into **1.2** (the waist onto the frame).
+- **1.2 (waist) is built and played** on branch `feature/v1.2-slot-test` (PR #50, based on `docs/v1.2-spec`, PR #49): the frame has a Waist slot at the armor workbench (No Waist default, Hydraulic, Primal, Factory Storage, Primal Storage), 16 combined hand-and-waist models (`build/writewaist.py`), numbers and recipes carried over; the Waist piece is dropped (`kits.DROPPED`, ids stay reserved); bug #29 fixed. Owner checks all passed in game; the test switch is retired. Release text drafted (`docs/changelog.md`, `docs/release-notes.md`). Not done: final clean-save pass, packaging dry run, tag `v1.2` (owner's go-ahead).
 - **Parked:** stagger on the Hydraulic chest (the owner: "I have no idea what is going on"). What is known is in the log, 2026-12-08, "Stagger: PARKED".
 
 ## Next, in order
 
 1. **Deploy 1.1 when the owner says:** the owner rewrites the page text (`docs/release-notes.md`) first. **Deploy is separate and done when we release:** regenerate `docs/bethesda-description.txt` (`build/make-bethesda-description.py`), update `docs/release-page.md`, add the channel records under `docs/releases/`, then the Creation Kit upload (1.0's content id is in `docs/releases/1.0.md`). Do not do these per version.
-2. **1.2: the waist fix** (roadmap, Soon, item 1). Needs a spec first (`docs/v1.2.md`): one model per hand and waist combination, a second look slot on the frame (untested), the released waist piece kept and retired from recipes.
+2. **Finish 1.2:** merge PRs #49, #50 and Rhodes #99 when the owner asks; final clean-save pass; `python3 -B build/package.py 1.2`; tag `v1.2` when the owner declares it.
 3. Soon after: Novatron as its own piece; equip-only-with-frame script. Everything else is Later.
 
 ## Dev install and testing
