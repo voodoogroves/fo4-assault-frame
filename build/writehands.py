@@ -8,7 +8,6 @@ Sinister Hand is the same with the heavy metal armor's forearm and its hooked sp
 Primal Hand (owner, 2026-12-08): the wetsuit gloves (both hands, vanilla vertex bytes, weights and material) plus the light metal armor on the right forearm (`farmr_lite_1`, the 1.0 cuff:
 the left arm has the Pip-Boy). The guard takes the frame's own plating material, so a paint swap can reach it, as the 1.0 forearm did. The first-person model is the hands alone (the guard would
 fill the camera). Output is game-derived: keep it out of every repo."""
-import math
 import os
 import struct
 import sys
@@ -43,59 +42,25 @@ def hands(root, nodes, look=None):
     return WF.plate_item(path, lambda info: {p["k"] for p in info}, (material, "AssaultHandsWetsuit"), nodes, prefix="FGloves")
 
 
-# The metal bits of the gauntlet (right 10, 16, 18, 28, 34, 47; left 17, 19, 29, 35, 49) take the frame's plating and paint, projected from a worn grey stretch of its atlas (a flat spot came out as a solid neon block); the glove and cuff (right 2, 16; left 3, 17) stay the Mechanist's cloth.
+# The Hydraulic Hand is two shapes: the cloth (the glove and cuff: right 2, 16; left 3, 17) in the Mechanist's own material, and the metal bits of the gauntlet (right 10, 18, 28, 34, 47; left 19, 29, 35, 49)
+# in the Mechanist's own material under our own name (HandMetal.BGSM), which the paint mods swap for a tinted copy (handpaint.py). The shapes keep the Mechanist's own UVs: nothing is re-wrapped.
+# (The 2026-12-08 attempt to wrap an atlas patch of the frame's plating onto them melted from the side; it is gone, git has it.)
 # The left tube (11) is left out: it clipped through the Pip-Boy (owner, 2026-12-08).
-# the wide worn grey stretch of the plating atlas (u, v, width, height): mostly solid, light speckled corrosion
-METAL_SPOT = (0.49, 0.905, 0.24, 0.075)
-# Parked 2026-12-08 (owner): the painted metal looked right from the front but melted from the side and behind (a flat wrap of an atlas patch cannot follow the Mechanist's shapes), so the Hydraulic Hand
-# ships in the Mechanist's own silver, unpainted, for now. Set True to get the painted attempt back (best patch so far: METAL_SPOT below). Later: unwrap the pieces properly onto the plating atlas.
-PAINT_METAL = False
-METAL = {10, 18, 28, 34, 47, 16, 17, 19, 29, 35, 49}
+CLOTH = {2, 3, 16, 17}
 LEFT_TUBE = 11
+HAND_METAL_MATERIAL = "Materials\\assaultron-armor\\HandMetal.BGSM"
 
 
 def mechanist(root, nodes, look):
-    """The Mechanist gauntlet and glove, both hands (the suit's own vertex bytes and weights): the cloth in its own material, the metal bits in the frame's plating."""
+    """The Mechanist gauntlet and glove, both hands (the suit's own vertex bytes and weights): the cloth, and the metal as its own shape so the paint can tint it."""
     path = os.path.join(root, MECHANIST)
     src = n.Nif(path)
     rs = WF.raw_shape(src, "MechanistBody")
     material = src.string(struct.unpack_from("<i", WF.block_of(src, rs["shader"]), 4)[0])
     keep = MECHANIST_PARTS - {LEFT_TUBE}
-    if not PAINT_METAL:
-        return [WF.plate_item(path, lambda info: {p["k"] for p in info if p["k"] in keep}, (material, "AssaultHandsMechanist"), nodes, prefix="MechanistBody")]
-    cloth = WF.plate_item(path, lambda info: {p["k"] for p in info if p["k"] in keep - METAL}, (material, "AssaultHandsMechanist"), nodes, prefix="MechanistBody")
-    metal = WF.plate_item(path, lambda info: {p["k"] for p in info if p["k"] in keep & METAL}, (material, "AssaultHandsMechanistMetal"), nodes, prefix="MechanistBody")
-    fnif, fshader = look[2]
-    metal["nif"], metal["shader"], metal["no_colour"] = fnif, fshader, True
-    metal["material"] = fnif.string(struct.unpack_from("<i", WF.block_of(fnif, fshader), 4)[0])
-    stride = len(metal["body"]) // metal["count"]
-    body = bytearray(metal["body"])
-    u0, v0, w, h = METAL_SPOT
-    pts = metal["points"]
-    parent = list(range(len(pts)))
-    def find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]
-            i = parent[i]
-        return i
-    for t in metal["tris"]:
-        parent[find(t[0])] = find(t[1])
-        parent[find(t[1])] = find(t[2])
-    comp = {}
-    for i in range(len(pts)):
-        comp.setdefault(find(i), []).append(i)
-    for ids in comp.values():       # each loose part (tube, cuff, back of hand, bolts): round its own axis (the arm lies along x in the file), like the guard
-        cy = (min(pts[i][1] for i in ids) + max(pts[i][1] for i in ids)) / 2
-        cz = (min(pts[i][2] for i in ids) + max(pts[i][2] for i in ids)) / 2
-        ang = {i: abs(math.atan2(pts[i][2] - cz, pts[i][1] - cy)) for i in ids}       # |angle|: mirrored, so it has no seam to smear across
-        rad = {i: math.hypot(pts[i][2] - cz, pts[i][1] - cy) for i in ids}
-        xs = [abs(pts[i][0]) for i in ids]
-        ru = max(math.pi * max(rad.values()), 1e-3)
-        rv = max(max(xs) - min(xs), 1e-3)
-        dens = 0.95 * min(w / ru, h / rv)
-        for i in ids:
-            struct.pack_into("<2e", body, i * stride + 8, u0 + dens * ang[i] * max(rad.values()), v0 + dens * (abs(pts[i][0]) - min(xs)))
-    metal["body"] = bytes(body)
+    cloth = WF.plate_item(path, lambda info: {p["k"] for p in info if p["k"] in keep & CLOTH}, (material, "AssaultHandsMechanist"), nodes, prefix="MechanistBody")
+    metal = WF.plate_item(path, lambda info: {p["k"] for p in info if p["k"] in keep - CLOTH}, (material, "AssaultHandsMechanistMetal"), nodes, prefix="MechanistBody")
+    metal["material"] = HAND_METAL_MATERIAL
     return [cloth, metal]
 
 

@@ -45,6 +45,10 @@ python3 -I "$HERE/makeforearm.py" "$EXTRACT" "$MOD"
 mkdir -p "$EXTRACT/mechanist" "$EXTRACT/metalarm" && (cd "$EXTRACT/mechanist" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- dlc01/armor/mechanist/mechanistbody.nif >/dev/null)
 (cd "$EXTRACT/metalarm" && "$BAUNPACK" "$FO4/Data/Fallout4 - Meshes.ba2" -- armor/metal/farmr_lite_1.nif armor/metal/farmr_heavy_1.nif >/dev/null)
 python3 -I "$HERE/writehands.py" "$EXTRACT" "$MOD/Meshes/assaultron-armor/Armor"
+# the Hydraulic Hand's paint: the Mechanist diffuse and material, tinted once per paint colour (the metal shape's material swaps)
+mkdir -p "$EXTRACT/mechtex" && for A in "$FO4/Data/DLCRobot - Textures"*.ba2; do (cd "$EXTRACT/mechtex" && "$BAUNPACK" "$A" -- dlc01/armor/mechanist/mechanist_d >/dev/null); done
+(cd "$EXTRACT/mechanist" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- dlc01/armor/mechanist/mechanist.bgsm >/dev/null)
+python3 -I "$HERE/handpaint.py" "$EXTRACT" "$MOD"
 # the frame's ground and workbench model (a static copy of the chassis and plates in the shell of the wetsuit's own ground model)
 mkdir -p "$EXTRACT/coast" && (cd "$EXTRACT/coast" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/outfitgo.nif >/dev/null)
 python3 -I "$HERE/make_ground.py" "$MOD" "$EXTRACT/coast/meshes/dlc03/armor/combatunderarmor/outfitgo.nif"
