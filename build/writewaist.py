@@ -22,7 +22,7 @@ import writehands as WHN  # noqa: E402
 import hydraplace as HP  # noqa: E402
 
 HANDS = ("Factory", "Primal", "Sinister", "Hydraulic")      # hand tier 1 to 4 (buildplugin.HAND_NAMES)
-WAISTS = {1: ("HydraWaist", "10", "waistarmor")}              # waist option -> (name word, the writehydra kit, the part file); Hydraulic Waist first (docs/v1.2.md, step 3)
+WAISTS = {1: ("HydraWaist", "10", "waistarmor"), 2: ("PrimalWaist", "w01", "waistarmor")}              # waist option -> (name word, the writehydra kit, the part file); Hydraulic Waist first (docs/v1.2.md, step 3)
 
 
 def model_name(h, w):

@@ -124,11 +124,11 @@ HANDS_ADDON = OWN + 0x9E0                  # their addons: 0x9E0 + tier - 1
 HAND_ADDONS = {h: (HANDS_ADDON + h - 1 if h in HAND_MODELS else WETSUIT_GLOVES) for h in range(1, 5)}      # tier -> the addon the frame draws for it
 # The 1.2 waist on the frame (docs/v1.2.md; build with ASSAULT_SLOT_TEST=1, off by default, not shipped yet): a Waist slot beside the hands, both feeding one AddonIndex by ADD (the two-slot test passed in
 # game 2026-12-09). The hand mods ADD their tier (1 to 4); a waist mod adds 4 x its number, so a hand plus waist w lands on hand + 4w. Each such index lists a combined hand-and-waist addon (writewaist.py).
-# Round 1 (step 3): Hydraulic Waist only. Ids: attach point F73, keyword F75, waist mods from FC0 (omods +0..4, loose +8.., recipes +0x10..), combined addons 0x9F0 + 4 (w - 1) + (h - 1).
+# Rounds so far (step 3): Hydraulic Waist, Primal Waist. Ids: attach point F73, keyword F75, waist mods from FC0 (omods +0..4, loose +8.., recipes +0x10..), combined addons 0x9F0 + 4 (w - 1) + (h - 1).
 SLOT_TEST = os.environ.get("ASSAULT_SLOT_TEST", "0") == "1"
 AP_WAIST, MA_WAIST, WAIST_BASE = OWN + 0xF73, OWN + 0xF75, OWN + 0xFC0
-WAIST_NAMES = ("No Waist", "Hydraulic Waist")                      # waist 0 (the default, adds nothing) and 1; the rest come one round each
-WAIST_MODEL_WORDS = {1: "HydraWaist"}                              # waist -> the model name's word (writewaist.WAISTS)
+WAIST_NAMES = ("No Waist", "Hydraulic Waist", "Primal Waist")                      # waist 0 (the default, adds nothing) and 1; the rest come one round each
+WAIST_MODEL_WORDS = {1: "HydraWaist", 2: "PrimalWaist"}                              # waist -> the model name's word (writewaist.WAISTS)
 COMBO_ADDONS = OWN + 0x9F0
 WAIST_ADDONS = {h + 4 * w: COMBO_ADDONS + 4 * (w - 1) + h - 1 for w in WAIST_MODEL_WORDS for h in range(1, 5)}      # look index -> the combined addon
 COMBO_MODELS = {COMBO_ADDONS + 4 * (w - 1) + h - 1: "AssaultHands%s%s" % (("Factory", "Primal", "Sinister", "Hydraulic")[h - 1], word) for w, word in WAIST_MODEL_WORDS.items() for h in range(1, 5)}
@@ -590,7 +590,7 @@ def waist_records():
     omods, miscs, cobjs = [], [], []
     for i, name in enumerate(WAIST_NAMES):
         omods.append(record("OMOD", WAIST_BASE + i, b"".join([
-            text("EDID", "AssaultWaist_%d" % i), text("FULL", name), text("DESC", "The frame's own waist." if i == 0 else "The robot's Hydraulic waist ring (look only so far: numbers come in a later round)."),
+            text("EDID", "AssaultWaist_%d" % i), text("FULL", name), text("DESC", "The frame's own waist." if i == 0 else "The robot's %s plate (look only so far: numbers come in a later round)." % name),
             sub("DATA", omod_data(AP_WAIST, [p_int(7, 2, 4 * i)] if i else [])), sub("MNAM", struct.pack("<I", MA_WAIST)), sub("LNAM", struct.pack("<I", WAIST_BASE + 8 + i))])))
         miscs.append(loose_mod(WAIST_BASE + 8 + i, "AssaultWaist_%d" % i, "%s (Frame Waist)" % name))
         cobjs.append(record("COBJ", WAIST_BASE + 0x10 + i, b"".join([text("EDID", "co_AssaultWaist_%d" % i), sub("CNAM", struct.pack("<I", WAIST_BASE + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
