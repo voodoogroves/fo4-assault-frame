@@ -44,6 +44,7 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 - Several on-hit effects on one piece applied only one per hit in testing; the plugin shares one effect per piece. Poison does little against targets that resist it.
 - Vanilla female body only really tested.
 - The Hydraulic chest's chance to stagger a melee target (the robot's own, 15% a hit) did not show up in testing, so treat it as unconfirmed. The other on-hit effects (bleed, radiation, poison) were confirmed. 
+- **Body slots in use.** The frame takes slots 33 to 40 (the body, and the hands on 34 and 35); the pieces take 41 (chest), 42 and 43 (arms), 44 and 45 (legs), 56 (back) and 57 (waist). Anything else you wear in those slots will not wear together with the one that overlaps: gloves, other underarmor and body armor from other mods are the likely ones. Not tested against other mods.
 - **Backpacks and the Back and Waist pieces.** The Back and Waist pieces use body slots 56 and 57. A backpack worn with them can clip through the Back piece (seen with a survival backpack over the Factory Storage back), and mods that use those slots (Wearable Backpacks and Pouches uses 54 to 57) may conflict or hide a piece. Wear one or the other if it looks wrong.
 
 ## Please tell me what you think
