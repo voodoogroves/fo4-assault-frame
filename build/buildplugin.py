@@ -28,7 +28,8 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x03000800 a
   0xF71         the "Assaultron" recipe tab at the chemistry station (a category keyword)
   0xF72, 0xF74  the frame's Hand Armor slot (1.1): attach point F72, mod keyword F74; 0xF80..0xF97 its hand mods (omods +0..7, loose mods +8..F, recipes +0x10..0x17)
   0x9E0..0x9E3  the hand tiers' own addons (one per tier that has a model of its own)
-  0xF73, 0xF75..0xF7F, 0xF98..0xFFF  free
+  0xFA0..0xFBF  the Hydraulic Hand's own paint swaps (MSWP, one per paint at 0xFA0 + the paint's place in PAINTS; handpaint.py)
+  0xF73, 0xF75..0xF7F, 0xF98..0xF9F, 0xFC0..0xFFF  free
 """
 import os
 import struct
@@ -38,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, "/home/deck/Repos/Rhodes/scripts/esp")
 from esp import records, edid  # noqa: E402
+import handpaint  # noqa: E402
 import kits  # noqa: E402
 import values  # noqa: E402
 
@@ -104,6 +106,7 @@ MODULE_PREFIX = {"Tesla Coils": "Tesla", "Radiation Coils": "Radiation", "Infilt
 STRENGTH = 0x2C2                                          # the Strength actor value (the ActorValues property, proven by the rider values)
 FRAME_STRENGTH = 2.0                                      # owner, 2026-12-06
 OMOD_PAINT, COBJ_PAINT = OWN + 0x830, OWN + 0x850
+MSWP_HAND = OWN + 0xFA0       # the Hydraulic Hand's paint swaps: one MSWP per paint (handpaint.HAND_PAINT)
 ADDON_BASE, PIECE_BASE = OWN + 0x900, OWN + 0xD00
 OMOD_LINING, MISC_LINING, COBJ_LINING = OWN + 0xA00, OWN + 0xB00, OWN + 0xC00
 ADDON_BLOCK, PIECE_BLOCK = 0x20, 0x50
@@ -406,6 +409,8 @@ def paint_records():
         props = []
         if mswp is not None:
             props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", ROBOT_MSWP | mswp, 441) + bytes(4))      # MaterialSwaps, add
+        if edid_ in handpaint.HAND_PAINT:
+            props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", MSWP_HAND + i, 441) + bytes(4))      # the Hydraulic Hand's metal in the same colour (our own swap; the robot's swaps do not reach its material)
         omods.append(record("OMOD", OMOD_PAINT + i, b"".join([
             text("EDID", "AssaultPaint_" + edid_), text("FULL", name), text("DESC", desc or "%s, as the robot workbench." % name),
             sub("DATA", omod_data(AP_PAINT, props)), sub("MNAM", struct.pack("<I", MA_PAINT))])))
@@ -415,6 +420,12 @@ def paint_records():
     if len(PAINTS) > 32:
         raise SystemExit("FAIL: more paints than the id block holds (32)")
     return kws, omods, cobjs
+
+
+def hand_paint_swaps():
+    """One material swap per paint: the Hydraulic Hand's metal material to its tinted copy (handpaint.py)."""
+    return [record("MSWP", MSWP_HAND + i, b"".join([text("EDID", "AssaultHandPaint_" + edid_), text("BNAM", handpaint.SWAP_FROM), text("SNAM", handpaint.swap_to(edid_)), sub("CNAM", struct.pack("<f", 0.0))]))
+            for i, (edid_, name, mswp, desc) in enumerate(PAINTS) if edid_ in handpaint.HAND_PAINT]
 
 
 def base_recipe():
@@ -654,7 +665,7 @@ def build():
     h_kws, h_omods, h_miscs, h_cobjs = hand_records()
     s_spell, s_perk, s_mgef, s_ench = stagger_records() if STAGGER_OWN else (None, None, None, None)
     r_mgefs, r_ench = rider_records() if RIDER_TEST else ([], None)
-    groups = [("KYWD", [category_keyword()] + pa_kws + b_kws + c_kws + l_kws + p_kws + n_kws + h_kws), ("INNR", [n_innr]), ("SPEL", [s_spell] if s_spell else []), ("PERK", m_perks + ([s_perk] if s_perk else [])), ("MGEF", r_mgefs + m_mgefs + ([s_mgef] if s_mgef else [])), ("ENCH", ([r_ench] if r_ench else []) + m_enchs + [stealth_ench()] + ([s_ench] if s_ench else [])), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
+    groups = [("MSWP", hand_paint_swaps()), ("KYWD", [category_keyword()] + pa_kws + b_kws + c_kws + l_kws + p_kws + n_kws + h_kws), ("INNR", [n_innr]), ("SPEL", [s_spell] if s_spell else []), ("PERK", m_perks + ([s_perk] if s_perk else [])), ("MGEF", r_mgefs + m_mgefs + ([s_mgef] if s_mgef else [])), ("ENCH", ([r_ench] if r_ench else []) + m_enchs + [stealth_ench()] + ([s_ench] if s_ench else [])), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
               ("OMOD", [b_omod] + c_omods + pa_omods + l_omods + p_omods + h_omods), ("MISC", c_miscs + l_miscs + p_miscs + h_miscs), ("COBJ", [base_recipe()] + c_cobjs + pa_cobjs + l_cobjs + p_cobjs + h_cobjs)]
     # one id, one record: a collision would silently overwrite a record in game
     seen = {}
