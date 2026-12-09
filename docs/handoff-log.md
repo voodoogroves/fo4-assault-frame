@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-09, 1.2 planned, then built
+
+Before the 1.2 work the handoff said: 1.2 needs a spec first, with the released Waist piece kept and retired from recipes. The owner chose to drop the piece instead (decisions, 2026-12-09), the two-slot test passed, and 1.2 was built (see the handoff).
+
 ## 2026-12-09, release record split per channel
 
 The handoff said "1.0 is released: Nexus and PlayStation" and "the `v1.0` tag waits on the Nexus URL"; `releases/1.0.md` and `release-page.md` also gated the tag on the Nexus upload. Wrong on both counts: Nexus was never uploaded, and a version tag does not wait on a channel (Rhodes `decisions.md`, 2026-12-05). Fixed: `v1.0` tagged on `b608ec9`; the record has a section per channel.
@@ -29,13 +33,13 @@ Built in the Mechanist's silver. Tried and dropped, in order: the slot-60 claim 
 
 
 
-Updated: 2026-12-06, end of a long session, from VS Code on the Steam Deck. The 0.8 handoff is in git history (`git show 07884b4:docs/handoff.md`); 0.8's spec is `docs/tiers.md`; 0.8 is tagged `v0.8`.
+Updated: 2026-12-06, end of a long session, from VS Code on the Steam Deck. The 0.8 handoff is in git history (`git show 07884b4:docs/handoff.md`); 0.8's spec is `docs/archive/tiers.md`; 0.8 is tagged `v0.8`.
 
 Working name **FO4-Assault**. Repo `~/Repos/fo4-assault-frame` (all work lives here: `docs/` handoff and specs, `build/` scripts, `papyrus/` the probe, `work/` git-ignored for renders, proofs and throwaway scripts). Never commit game assets (Rhodes `docs/decisions.md`, 2026-11-24). Only the owner asks for commit, push and merge. **Never commit to `main`**: a typed branch, a PR, merge when asked (`gh` is `~/.local/bin/gh`, logged in).
 
 ### Latest (2026-12-08): 1.0 is released; the post-1.0 plan is written
 
-**Start here for post-1.0 work:** [`docs/roadmap.md`](roadmap.md) (1.1 and "later") and [`docs/v1.1.md`](v1.1.md) (the 1.1 spec, with every decision and what is unproven). `main` holds everything (1.0 shipped 2026-12-07). Branch per task, PR, merge when the owner asks.
+**Start here for post-1.0 work:** [`docs/roadmap.md`](roadmap.md) (1.1 and "later") and [`docs/v1.1.md`](archive/v1.1.md) (the 1.1 spec, with every decision and what is unproven). `main` holds everything (1.0 shipped 2026-12-07). Branch per task, PR, merge when the owner asks.
 
 **1.1 scope (owner):**
 1. **Hand armor slot** on each arm piece, with the robot's hand options (None / Primal 5 / Sinister 14 / Hydraulic 25 / 25) and new hand **models**: a base glove-plate, then the **Mechanist gauntlet** (hand left out), some with extras. The base is undecided between the Railroad Armored Coat gloves and Kellogg's gloves (Armored Coat read and drawn, Kellogg not looked at). The left arm addon claims slot 60 (the Pip-Boy's) as the Mechanist suit does (read from the records; untested on our pieces). The generated metal forearm comes out where the gauntlet goes. Details: `docs/v1.1.md`, "The hand models".

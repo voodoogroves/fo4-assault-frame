@@ -73,7 +73,7 @@ EXTRA = {"kfury": {"armleftarmor": "02", "armrightarmor": "02"}}
 CUFF_BY_KIT = {"w02": ("metal", "lite"), "w04": ("metal", "lite"), "w03": ("metal", "lite"), "w05": ("metal", "lite"), "w06": ("metal", "heavy"), "w07": ("metal", "heavy"), "w08": ("metal", "heavy"),      # owner, 2026-12-06: light up to Sinister (05), heavy from Savage (06) up
                 "w10": ("metal", "heavy"), "w09": ("metal", "heavy"), "kfury": ("metal", "heavy"),       # the higher-end frames (owner, 2026-12-03)
                "w01": ("metal", "lite")}                                  # the lower-end frames
-RIGHT_FOREARM = False       # 1.1 (owner, 2026-12-08): the right arm's generated metal forearm is gone; the hand slot's tiers take over that look (docs/v1.1.md). The code stays: the hand models reuse it.
+RIGHT_FOREARM = False       # 1.1 (owner, 2026-12-08): the right arm's generated metal forearm is gone; the hand slot's tiers take over that look (docs/archive/v1.1.md). The code stays: the hand models reuse it.
 GLOW = True                 # Voltaic's electric glow: the part's animated effect shape, copied with its shader and UV-scroll controllers
 CUFF_MODE = "plate"                 # "plate": the Raider arm piece (tier 02) shrunk onto the right forearm; "ring": the generated band (makecuff.py), too smooth and plain (owner, 2026-12-03)
 PLATE_TIER = "02"
@@ -95,6 +95,7 @@ def models(tier):
     arm = lambda nm: (nm,) + (((nm, "w" + extra[nm]),) if nm in extra else ())
     out = ((pre + "Front", ("frontarmor",)), (pre + "Back", ("reararmor",)), (pre + "Waist", ("waistarmor",)), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
            (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
+    out = tuple(m for m in out if not m[0].endswith("Waist"))      # 1.2: the waist is a frame option now (writewaist.py builds it with the hands); the Waist piece's models are not needed
     want = WANTED.get(tier)
     return tuple(m for m in out if m[0][len(pre):] in want) if want else out
 

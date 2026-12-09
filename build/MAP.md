@@ -7,11 +7,14 @@ Where things are, so a session reads the right twenty lines instead of the whole
 1. Unpack the vanilla parts with `baunpack` into `~/Games/assault-build/extracted/`.
 2. `writebody.py`: the frame (the robot's own torso, legs and arms as the body-slot suit).
 3. `writehydra.py`, once per kit (`01`, `09`, `sf`, `sw`, `w10` to `w01`, `kfury`, and the default `10`): each kit's piece models.
+3b. `writehands.py` (the hand models), then `writewaist.py` (the 16 combined waist-and-hand models, `AssaultHands<Hand><Waist>`; the waist shape must be the first shape in the file).
 4. `buildplugin.py`: the plugin `assaultron-armor.esp`.
 5. `make_ground.py`: the frame's ground and workbench model. `make1st.py`: trimmed first-person arms.
 6. Checks: `check_build.py` (every model the plugin names exists) and `check_values.py` (the plugin carries what `docs/values.md` says). Either one fails the build.
 
 Then `install-mo2.sh` (game closed) or `package.py VERSION` (release zip and archives).
+
+`kits.DROPPED = (6,)` is the retired Waist piece: no models, records or recipes, but its id block stays reserved. Waist options on the frame are in `buildplugin.py` (`WAIST_*`, `waist_records()`).
 
 ## Tables and data (edit these, not the code)
 
@@ -46,6 +49,7 @@ Record readers come from Rhodes `scripts/esp/esp.py`.
 | `writebody.py` | The frame suit (the chassis). |
 | `writehydra.py` | Piece models per kit (Hydraulic, Voltaic, Actuated, the Wasteland tiers, Fury). Holds `RIGHT_FOREARM`, `PLATE_PARTS` and the forearm and spike looks. |
 | `writehands.py` | 1.1 hand models (Primal, Sinister, Hydraulic; the Hydraulic metal is its own shape, `HandMetal.BGSM`). |
+| `writewaist.py` | 1.2 waist-on-frame models: a waist shape (same geometry as the old Waist piece) plus a hand's shapes, per hand and waist. Reuses `writehands.hand_items`. `check_skins()` fails on a bone-count mismatch. |
 | `handpaint.py` | The Hydraulic Hand's paint: tinted Mechanist textures and materials per colour (`HAND_PAINT`), and the swap names `buildplugin.hand_paint_swaps` uses. |
 | `fitlib.py` | Placing robot parts on the female body (a shared library). |
 | `makeforearm.py` | The recoloured metal forearm material and texture. |

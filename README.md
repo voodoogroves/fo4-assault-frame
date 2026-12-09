@@ -1,13 +1,13 @@
 # fo4-assault-frame
 
-Assaultron frames for Fallout 4, worn as underarmor on the Assaultron's own metal body: the game's own robot torso, legs and arms replace the player's body (the head, hands and a neck collar stay), and each frame (Assault Frame - Stealth with the factory armor plating, Assault Frame - Hydraulic with the Automatron Hydraulic frame; more to come) is one armor item with paint options from the robot workbench's colours. Vanilla female body only for now. Not power armor.
+Assaultron frames for Fallout 4, worn as underarmor on the Assaultron's own metal body: the game's own robot torso, legs and arms replace the player's body (the head and a neck collar stay), with armor pieces, hands, a waist, paint and linings as workbench options. Vanilla female body only for now. Not power armor.
 
-**Status: v0.8 (2026-12-04), playable.** One Assault Frame item, built at the chemistry station once the robot workbench is craftable (Armorer 1), with 12 Armor options, 18 paints and 52 linings as workbench mods; on-hit riders, Voltaic's energy and EMP field, Infiltrator's stealth and Hydraulic's jump are verified in game. No quest of its own yet. Not yet released: a shipping build turns the test logger off. Working name in the notes is "FO4-Assault".
+**Status: 1.2 (2026-12-09), playable.** The Assaultron Frame with six armor pieces over it, a Hand Armor slot and a Waist slot at the armor workbench, paint, linings and four modules. Released: 1.0 on PlayStation (Bethesda.net). 1.1 and 1.2 are built and tagged or pending, not deployed. Working name in the notes is "FO4-Assault".
 
 ## Start here
 
-- **Next version (0.9, a piece-based design): [`docs/v0.9.md`](docs/v0.9.md).** Version 0.8 stays frozen at its tag.
-- The handoff (in-flight state, next steps): [`docs/handoff.md`](docs/handoff.md). The spec, edited by the owner: [`docs/tiers.md`](docs/tiers.md). Ideas for after v0.8 (not scheduled): [`docs/post-v0.8.md`](docs/post-v0.8.md).
+- The handoff (current state, next steps): [`docs/handoff.md`](docs/handoff.md). Where it is going: [`docs/roadmap.md`](docs/roadmap.md). The current version's spec: [`docs/v1.2.md`](docs/v1.2.md). The numbers: [`docs/values.md`](docs/values.md). The build map: [`build/MAP.md`](build/MAP.md).
+- What the mod says on its pages: [`docs/mod-description.md`](docs/mod-description.md); what changed per version: [`docs/release-notes.md`](docs/release-notes.md). Old specs and notes are in [`docs/archive/`](docs/archive/).
 - Build and install: `build/build.sh`, then `build/install-mo2.sh` with the game closed. Papyrus: `build/compile.sh`, sources in `papyrus/`. Output goes to `~/Games/assault-build/`, outside git.
 - `work/` is git-ignored: renders in `work/renders/<topic>/`, proofs in `work/proofs/`, throwaway scripts in `work/scripts/`. Pictures go there, not to `~/Downloads`.
 

@@ -65,24 +65,43 @@ def mechanist(root, nodes, look):
     return [cloth, metal]
 
 
-def main():
-    root, outdir = sys.argv[1], sys.argv[2]
-    os.makedirs(outdir, exist_ok=True)
+def setup(root):
+    """What every hand model needs: the container (the Mechanist body file), its bone nodes, the arm's measurements and the frame's plating look. (mech, nodes, arm_info, look)"""
     wet = n.Nif(os.path.join(root, "wet/meshes/dlc03/armor/combatunderarmor/foutfit.nif"))        # for the arm's measurements
     mech = n.Nif(os.path.join(root, MECHANIST))                                                   # the container
     nodes = {mech.av_object(i)[0]: i for i, (k, _, _) in enumerate(mech.blocks) if k == "NiNode"}
     _, arm_info = WB.arm_fit(root, wet)
     plating = n.Nif(WH.part_path("armrightarmor", "01"))                                           # the frame's own plating material, for the guard
     look = (0.0, 0.0, (plating, WF.raw_shape(plating, nth=0)["shader"]), 0.004)
+    return mech, nodes, arm_info, look
+
+
+def hand_items(name, root, mech, nodes, arm_info, look):
+    """The shapes of one hand model, `name` from MODELS (or "AssaultHandsFactory": the wetsuit gloves alone, which the frame draws from the game's own addon)."""
+    base, kind = MODELS.get(name, ("wetsuit", None))
+    items = (hands if base == "wetsuit" else mechanist)(root, nodes, look)
+    items = items if isinstance(items, list) else [items]
+    if kind:
+        items += WH.metal_forearm(kind, mech, arm_info, look)
+    return items
+
+
+def first_person_items(name, root, nodes, look):
+    """The first-person model's shapes: the hands, or the gauntlet and glove (the guard would fill the camera)."""
+    build = mechanist if MODELS.get(name, ("wetsuit", None))[0] == "mechanist" else hands
+    b = build(root, nodes, look)
+    return b if isinstance(b, list) else [b]
+
+
+def main():
+    root, outdir = sys.argv[1], sys.argv[2]
+    os.makedirs(outdir, exist_ok=True)
+    mech, nodes, arm_info, look = setup(root)
     for name, (base, kind) in MODELS.items():
-        build = hands if base == "wetsuit" else mechanist
-        items = build(root, nodes, look)
-        items = items if isinstance(items, list) else [items]
-        if kind:
-            items += WH.metal_forearm(kind, mech, arm_info, look)
+        items = hand_items(name, root, mech, nodes, arm_info, look)
         out = os.path.join(outdir, name + ".nif")
         WF.write_piece(mech, items, name, out)
-        WF.write_piece(mech, (lambda b: b if isinstance(b, list) else [b])(build(root, nodes, look)), name + "_1st", os.path.join(outdir, name + "_1st.nif"))      # first person: the hands, or the gauntlet and glove (vanilla shows the suit's gauntlets there too)
+        WF.write_piece(mech, first_person_items(name, root, nodes, look), name + "_1st", os.path.join(outdir, name + "_1st.nif"))      # first person: the hands, or the gauntlet and glove (vanilla shows the suit's gauntlets there too)
         print("  %s: %d items (%s)" % (name, len(items), base + (" and the %s metal forearm" % kind if kind else "")))
 
 

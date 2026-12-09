@@ -91,6 +91,10 @@ def main():
         if (mats, perks, glob) != (want_mats, want_perks, want_glob):
             bad.append("%s / %s: the recipe has %s %s %s, the table says %s %s %s" % (label, name, mats, perks, glob, want_mats, want_perks, want_glob))
     for p, (key, slot, suffix, label, piece_name, part) in enumerate(kits.PIECES):
+        if p in kits.DROPPED:
+            if B.piece_ids(p)[0] in recs:
+                bad.append("%s: a dropped piece is still in the plugin" % label)
+            continue
         armo = B.piece_ids(p)[0]
         a = dict(recs[armo][1])
         if struct.unpack_from("<f", a["DATA"], 4)[0] != 0 or struct.unpack_from("<H", a["FNAM"], 0)[0] != 0:
@@ -110,22 +114,43 @@ def main():
         dr = sum(a for idx, vt, fn, a, f, g in got if idx == 6)
         er = sum(f for idx, vt, fn, a, f, g in got if idx == 9 and a == B.ENERGY)
         step = [(fn, a) for idx, vt, fn, a, f, g in got if idx == 7]
-        if (dr, round(er), step) != (row["dr"], row["er"], [(0, h)]):
+        if (dr, round(er), step) != (row["dr"], row["er"], [(B.HAND_FUNC, h)]):
             bad.append("hands / %s: the mod adds DR %s ER %s index %s, the table says %s %s and an index set to %d" % (name, dr, er, step, row["dr"], row["er"], h))
         mats, perks, glob = recipe(recs[B.HANDS_BASE + 0x10 + h - 1][1])
         want = (sorted((values.COMPONENTS[n], c) for n, c in row["materials"]), sorted(values.PERKS[x] for x in row["perks"]), values.UNLOCK_GLOBALS[row["unlock"]] if row["unlock"] else None)
         if (mats, perks, glob) != want:
             bad.append("hands / %s: the recipe has %s %s %s, the table says %s" % (name, mats, perks, glob, want))
+    if True:                                             # 1.2: the frame's Waist slot carries what the Waist piece's model mods carried
+        for i, (key, kit) in B.WAIST_KITS.items():
+            row = table[("Waist", key)]
+            om = recs.get(B.WAIST_BASE + i)
+            if om is None:
+                bad.append("waist / %s: no mod" % key)
+                continue
+            got = props(om[1])
+            dr = sum(a for idx, vt, fn, a, f, g in got if idx == 6)
+            er = sum(f for idx, vt, fn, a, f, g in got if idx == 9 and a == B.ENERGY)
+            rr = sum(f for idx, vt, fn, a, f, g in got if idx == 9 and a == B.RADIATION)
+            wt = sum(g for idx, vt, fn, a, f, g in got if idx == 4)
+            carry = sum(f for idx, vt, fn, a, f, g in got if idx == 10 and a == kits.CARRY_WEIGHT_AV)
+            step = [(fn, a) for idx, vt, fn, a, f, g in got if idx == 7]
+            want = (row["dr"], row["er"], row["rr"], round(row["weight"], 2), kits.EXTRAS.get((6, kit), (0, 0.0, 0.0))[0], [(2, 4 * i)])
+            if (dr, round(er), round(rr), round(wt, 2), round(carry), step) != want:
+                bad.append("waist / %s: the mod has DR %s ER %s RR %s weight %s carry %s index %s, expected %s" % (key, dr, er, rr, wt, carry, step, want))
+            mats, perks, glob = recipe(recs[B.WAIST_BASE + 0x10 + i][1])
+            wanted = (sorted((values.COMPONENTS[n], c) for n, c in row["materials"]), sorted(values.PERKS[x] for x in row["perks"]), values.UNLOCK_GLOBALS[row["unlock"]] if row["unlock"] else None)
+            if (mats, perks, glob) != wanted:
+                bad.append("waist / %s: the recipe has %s %s %s, the table says %s" % (key, mats, perks, glob, wanted))
     frame = dict(recs[B.FRAME_ARMO][1])
     inc = [struct.unpack_from("<I", frame["OBTS"], 18 + 7 * i)[0] for i in range(struct.unpack_from("<I", frame["OBTS"], 0)[0])]
-    if inc != [B.OMOD_BODY, B.HANDS_BASE]:
+    if inc != [B.OMOD_BODY, B.HANDS_BASE, B.WAIST_BASE]:
         bad.append("the frame's default template installs %s, expected the body mod and the wetsuit gloves" % [hex(x) for x in inc])
     idx_models = [(struct.unpack("<H", v)[0]) for t, v in recs[B.FRAME_ARMO][1] if t == "INDX"]
-    if idx_models != [0] + sorted(B.HAND_ADDONS):
+    if idx_models != [0] + sorted(list(B.HAND_ADDONS) + list(B.WAIST_ADDONS)):
         bad.append("the frame lists indices %s, expected the body (0) and the hand tiers %s" % (idx_models, sorted(B.HAND_ADDONS)))
     if bad:
         sys.exit("FAIL: the plugin differs from docs/values.md:\n  " + "\n  ".join(bad[:20]))
-    print("check_values: all %d models, %d pieces and the frame's hands match docs/values.md (resistances, weight, materials, perks, unlocks, the default glove)" % (len(kits.models()), len(kits.PIECES)))
+    print("check_values: all %d models, %d pieces and the frame's hands match docs/values.md (resistances, weight, materials, perks, unlocks, the default glove)" % (len(kits.models()), len([p for p in range(len(kits.PIECES)) if p not in kits.DROPPED])))
 
 
 if __name__ == "__main__":

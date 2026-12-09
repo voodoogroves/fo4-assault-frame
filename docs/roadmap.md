@@ -17,14 +17,14 @@ Owner, 2026-12-09: **each release is bounded to one concept**; versions are chea
 - **Riders on unarmed melee only** as fast and very fast melee is likely over-powered
 - **new unarmed hand weapons** (the robot's claw, shock claw, blades and so on)
 - **A built backdoor to turn the mod on.** Today's answer is a workaround in the page text: a cheat terminal that unlocks all robot mods opens the gate (confirmed on PlayStation, owner, 2026-12-09). A built mechanism (a perk-or-unlock gate, a holotape) is open; notes in `docs/v1.1.md`.
-- **Body and quest:** the discovery quest and the frame as a body (a conversion), and clothing over the frame (`docs/post-v0.8.md`, items 1 and 3).
+- **Body and quest:** the discovery quest and the frame as a body (a conversion), and clothing over the frame (`docs/archive/post-v0.8.md`, items 1 and 3).
 - **Survival** survival tuning - how does hunger, thirst, disease, chems, etc. work
 - A **Nuka-Girl-style helmet** in place of the head - possibly making it a full "set"
 - **Customizations**
   - a stealth build
   - a better end-game wasteland look
   - "clean" armor paints
-- **Release notes' known limits:** pieces worn without the frame (Soon, above), clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes.md`).
+- **Release notes' known limits:** pieces worn without the frame (Soon, above), clipping with bulky hardware, several on-hit effects on one piece (`docs/mod-description.md`).
 
 ## Not doing
 

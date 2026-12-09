@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build assaultron-armor.esp, the v0.9 plugin (the piece-based design, docs/v0.9.md). Standard library only.
+"""Build assaultron-armor.esp, the v0.9 plugin (the piece-based design, docs/archive/v0.9.md). Standard library only.
 
   python3 -I buildplugin.py OUT.esp
 
@@ -122,6 +122,16 @@ HAND_NAMES = ("Factory Hand", "Primal Hand", "Sinister Hand", "Hydraulic Hand") 
 HAND_MODELS = {2: "AssaultHandsPrimal", 3: "AssaultHandsSinister", 4: "AssaultHandsHydraulic"}      # hand tier -> the model written by writehands.py (a complete pair of hands); a tier not listed draws the wetsuit gloves
 HANDS_ADDON = OWN + 0x9E0                  # their addons: 0x9E0 + tier - 1
 HAND_ADDONS = {h: (HANDS_ADDON + h - 1 if h in HAND_MODELS else WETSUIT_GLOVES) for h in range(1, 5)}      # tier -> the addon the frame draws for it
+# The 1.2 waist on the frame (docs/v1.2.md): a Waist slot beside the hands, both feeding one AddonIndex by ADD (the two-slot test passed in
+# game 2026-12-09). The hand mods ADD their tier (1 to 4); a waist mod adds 4 x its number, so a hand plus waist w lands on hand + 4w. Each such index lists a combined hand-and-waist addon (writewaist.py).
+# Rounds so far (step 3): Hydraulic Waist, Primal Waist, Factory Storage Waist, Primal Storage Waist. Ids: attach point F73, keyword F75, waist mods from FC0 (omods +0..4, loose +8.., recipes +0x10..), combined addons 0x9F0 + 4 (w - 1) + (h - 1).
+AP_WAIST, MA_WAIST, WAIST_BASE = OWN + 0xF73, OWN + 0xF75, OWN + 0xFC0
+WAIST_NAMES = ("No Waist", "Hydraulic Waist", "Primal Waist", "Factory Storage Waist", "Primal Storage Waist")                      # waist 0 (the default, adds nothing) and 1; the rest come one round each
+WAIST_MODEL_WORDS = {1: "HydraWaist", 2: "PrimalWaist", 3: "FactoryStorageWaist", 4: "PrimalStorageWaist"}                              # waist -> the model name's word (writewaist.WAISTS)
+COMBO_ADDONS = OWN + 0x9F0
+WAIST_ADDONS = {h + 4 * w: COMBO_ADDONS + 4 * (w - 1) + h - 1 for w in WAIST_MODEL_WORDS for h in range(1, 5)}      # look index -> the combined addon
+COMBO_MODELS = {COMBO_ADDONS + 4 * (w - 1) + h - 1: "AssaultHands%s%s" % (("Factory", "Primal", "Sinister", "Hydraulic")[h - 1], word) for w, word in WAIST_MODEL_WORDS.items() for h in range(1, 5)}
+HAND_FUNC = 2                                  # 0 sets the AddonIndex, 2 adds into it
 RIDER_TEST = os.environ.get("ASSAULT_RIDER_TEST", "1") == "1"      # on by default since 2026-12-06 (owner: bleed, radiation and poison landed in game); ASSAULT_RIDER_TEST=0 builds without
 RIDER_AV = {"bleed": 0x02001254, "poison": 0x02001257, "rads": 0x02001256, "energy": 0x02001292, "stagger": 0x020012A3}      # DLC01Bot_*_AV in DLCRobot.esm (our third master)
 RIDER_PERKS = (0x0200128C, 0x02001291)                    # DLC01Bot_CommonArmorPerk and DLC01Bot_EnergyDamagePerk
@@ -147,7 +157,7 @@ BASE_RULE_INDEX = 0x2710                                 # YNAM of the rule for 
 LINING_SLOTS = (("Chest", "Chest", AP_CHEST, ("Torso_",), ("Chest", "")),
                 ("Left Arm", "LArm", AP_LARM, ("LimbArm_", "Limb_"), ("Arm", "Left")), ("Right Arm", "RArm", AP_RARM, ("LimbArm_", "Limb_"), ("Arm", "Right")),
                 ("Left Leg", "LLeg", AP_LLEG, ("LimbLeg_", "Limb_"), ("Leg", "Left")), ("Right Leg", "RLeg", AP_RLEG, ("LimbLeg_", "Limb_"), ("Leg", "Right")))
-LINING_EXCLUDE = {"LimbLeg_ReducedFallingDamage"}       # left out since 0.8's Hydraulic option carried falling damage; may come back as a lining or with the Hydraulic leg (docs/v0.9.md)
+LINING_EXCLUDE = {"LimbLeg_ReducedFallingDamage"}       # left out since 0.8's Hydraulic option carried falling damage; may come back as a lining or with the Hydraulic leg (docs/archive/v0.9.md)
 
 
 def piece_ids(p):
@@ -384,7 +394,7 @@ def frame_records():
     """(keywords, armo, armas): the bare frame. Its body addon is the robot body (slot 33, first person: forearms only); the gloves are Far Harbor's own."""
     body = addon(FRAME_BODY_ARMA, "AssaultFrameBodyAddon", 1 << 3, "AssaultChassis", True)
     value, weight, rating, rad = FRAME_STATS
-    kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_BODY, MA_HANDS)
+    kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_BODY, MA_HANDS) + (MA_WAIST,)
     armo = record("ARMO", FRAME_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assaultron Frame"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
@@ -392,13 +402,14 @@ def frame_records():
         text("DESC", FRAME_DESCRIPTION),
         sub("INRD", struct.pack("<I", NAMING_ID)),          # the same naming rule as the pieces: the module's word in front of "Assaultron Frame"
         sub("INDX", struct.pack("<H", 0)), sub("MODL", struct.pack("<I", FRAME_BODY_ARMA)),
-        b"".join(sub("INDX", struct.pack("<H", h)) + sub("MODL", struct.pack("<I", a)) for h, a in HAND_ADDONS.items()),      # the hands: one addon under each tier's index (the frame's group 0 is the body only)
+        b"".join(sub("INDX", struct.pack("<H", h)) + sub("MODL", struct.pack("<I", a)) for h, a in {**HAND_ADDONS, **WAIST_ADDONS}.items()),      # the hands (and the combined indices): one addon under each tier's index (the frame's group 0 is the body only)
         sub("DATA", struct.pack("<ifi", value, weight, 0)), sub("FNAM", struct.pack("<HHI", rating, 0, 0)),
         sub("DAMA", struct.pack("<IIIIII", ENERGY, rating, RADIATION, rad, POISON_DT, POISON_RESIST)),
-        sub("APPR", struct.pack("<4I", AP_PAINT, AP_BODY, AP_CHASSIS, AP_HANDS)),
-        default_template([OMOD_BODY, HANDS_BASE], "Assault Body")]))
+        sub("APPR", struct.pack("<5I", AP_PAINT, AP_BODY, AP_CHASSIS, AP_HANDS, AP_WAIST)),
+        default_template([OMOD_BODY, HANDS_BASE, WAIST_BASE], "Assault Body")]))
     hand_armas = [addon(HANDS_ADDON + h - 1, "AssaultHands%dAddon" % h, (1 << 4) | (1 << 5), model, True) for h, model in HAND_MODELS.items()]      # on slots 34 and 35, as the wetsuit gloves' own addon
-    return [], armo, [body] + hand_armas
+    combo_armas = [addon(a, "AssaultCombo%d" % (a - COMBO_ADDONS), (1 << 4) | (1 << 5), model, True) for a, model in COMBO_MODELS.items()]      # on slots 34 and 35 like the hands
+    return [], armo, [body] + hand_armas + combo_armas
 
 
 def paint_records():
@@ -505,6 +516,8 @@ def piece_records():
         by_piece.setdefault(p, []).append((k, name, model))
     lining_ap = {host: ap for _, _, ap, _, host in LINING_SLOTS}
     for p, (key, slot, suffix, label, piece_name, part) in enumerate(kits.PIECES):
+        if p in kits.DROPPED:
+            continue
         limb, side = key
         armo_id, ap, ma, recipe = piece_ids(p)
         short = side[:1] + limb
@@ -566,11 +579,40 @@ def hand_records():
         numbers = ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else [])
         omods.append(record("OMOD", HANDS_BASE + h - 1, b"".join([
             text("EDID", "AssaultHands_%d" % h), text("FULL", name), text("DESC", row["effect"] or "The frame's own hands: the wetsuit gloves."),
-            sub("DATA", omod_data(AP_HANDS, [p_int(7, 0, h)] + numbers)), sub("MNAM", struct.pack("<I", MA_HANDS)), sub("LNAM", struct.pack("<I", HANDS_BASE + 8 + h - 1))])))
+            sub("DATA", omod_data(AP_HANDS, [p_int(7, HAND_FUNC, h)] + numbers)), sub("MNAM", struct.pack("<I", MA_HANDS)), sub("LNAM", struct.pack("<I", HANDS_BASE + 8 + h - 1))])))
         miscs.append(loose_mod(HANDS_BASE + 8 + h - 1, "AssaultHands_%d" % h, "%s (Frame Hands)" % name))
         cobjs.append(record("COBJ", HANDS_BASE + 0x10 + h - 1, b"".join([text("EDID", "co_AssaultHands_%d" % h)] + ([recipe_parts(row)] if row["materials"] else []) + recipe_gates(row)
                                                                     + [sub("CNAM", struct.pack("<I", HANDS_BASE + h - 1)), sub("INTV", struct.pack("<HH", 1, 0))])))
     return [keyword(AP_HANDS, "ap_Assault_Hands", 2, "Hand Armor"), keyword(MA_HANDS, "ma_Assault_Hands", 5)], omods, miscs, cobjs
+
+
+WAIST_KITS = {1: ("Hydraulic", 3), 2: ("Primal", 4), 3: ("Factory Storage", 15), 4: ("Primal Storage", 16)}      # waist option -> (its row in docs/values.md, "Waist", and the kit number kits.EXTRAS uses for piece 6)
+
+
+def waist_records():
+    """The Waist slot on the frame: No Waist (adds nothing, the default) and the four waists, each adding 4 x its number to the AddonIndex plus what the Waist piece's model mod added: the
+    table's resistances and weight, the carry weight bonus, and the robot's own recipe (docs/values.md, the Waist rows; the numbers are unchanged from the piece). (keywords, omods, miscs, cobjs)"""
+    table = values.rows()
+    omods, miscs, cobjs = [], [], []
+    for i, name in enumerate(WAIST_NAMES):
+        edid_ = "AssaultWaist_%d" % i
+        if i == 0:
+            props, desc, parts = [], "The frame's own waist.", []
+        else:
+            key, kit = WAIST_KITS[i]
+            row = table[("Waist", key)]
+            carry = kits.EXTRAS.get((6, kit), (0, 0.0, 0.0))[0]
+            props = [p_int(7, 2, 4 * i)] + ([p_pair(10, kits.CARRY_WEIGHT_AV, float(carry))] if carry else []) \
+                + ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else []) + ([p_pair(9, RADIATION, float(row["rr"]))] if row["rr"] else []) \
+                + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
+            desc = model_description(row["effect"], carry, 0, 0, key, "Waist")
+            parts = ([recipe_parts(row)] if row["materials"] else []) + recipe_gates(row)
+        omods.append(record("OMOD", WAIST_BASE + i, b"".join([
+            text("EDID", edid_), text("FULL", name), text("DESC", desc),
+            sub("DATA", omod_data(AP_WAIST, props)), sub("MNAM", struct.pack("<I", MA_WAIST)), sub("LNAM", struct.pack("<I", WAIST_BASE + 8 + i))])))
+        miscs.append(loose_mod(WAIST_BASE + 8 + i, edid_, "%s (Frame Waist)" % name))
+        cobjs.append(record("COBJ", WAIST_BASE + 0x10 + i, b"".join([text("EDID", "co_" + edid_)] + parts + [sub("CNAM", struct.pack("<I", WAIST_BASE + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
+    return [keyword(AP_WAIST, "ap_Assault_Waist", 2, "Waist"), keyword(MA_WAIST, "ma_Assault_Waist", 5)], omods, miscs, cobjs
 
 
 # ---- the linings: vanilla's metal armor lining mods, cloned in our own slots (the effects players already know) ----
@@ -650,7 +692,8 @@ def lining_records():
 def addon_plan():
     """Every piece addon's (id, slot, model file stem, first-person): what the build checks against the written models (check_build.py)."""
     return [(addon_id(p, k), slot, model, limb == "Arm") for p, k, limb, side, slot, label, name, model in kits.models()] + \
-           [(HANDS_ADDON + h - 1, 34, model, True) for h, model in HAND_MODELS.items()]
+           [(HANDS_ADDON + h - 1, 34, model, True) for h, model in HAND_MODELS.items()] + \
+           [(a, 34, model, True) for a, model in COMBO_MODELS.items()]
 
 
 def build():
@@ -663,6 +706,8 @@ def build():
     m_perks, m_mgefs, m_enchs = melee_records()
     c_kws, c_omods, c_miscs, c_cobjs = chassis_records()
     h_kws, h_omods, h_miscs, h_cobjs = hand_records()
+    w_kws, w_omods, w_miscs, w_cobjs = waist_records()
+    h_kws, h_omods, h_miscs, h_cobjs = h_kws + w_kws, h_omods + w_omods, h_miscs + w_miscs, h_cobjs + w_cobjs
     s_spell, s_perk, s_mgef, s_ench = stagger_records() if STAGGER_OWN else (None, None, None, None)
     r_mgefs, r_ench = rider_records() if RIDER_TEST else ([], None)
     groups = [("MSWP", hand_paint_swaps()), ("KYWD", [category_keyword()] + pa_kws + b_kws + c_kws + l_kws + p_kws + n_kws + h_kws), ("INNR", [n_innr]), ("SPEL", [s_spell] if s_spell else []), ("PERK", m_perks + ([s_perk] if s_perk else [])), ("MGEF", r_mgefs + m_mgefs + ([s_mgef] if s_mgef else [])), ("ENCH", ([r_ench] if r_ench else []) + m_enchs + [stealth_ench()] + ([s_ench] if s_ench else [])), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
