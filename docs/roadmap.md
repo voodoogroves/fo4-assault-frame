@@ -4,7 +4,7 @@ Owner, 2026-12-09: **each release is bounded to one concept**; versions are chea
 
 ## Now
 
-**1.1: hands** ([`docs/archive/v1.1.md`](v1.1.md)). A Hand Armor slot on the frame: Factory Hand (default), Primal Hand (10), Sinister Hand (28), Hydraulic Hand (50 / 50), each its own look for both hands. Built, played and tested; the strap fix is in; the page text and changelog are drafted (`docs/release-notes.md`, `docs/release-notes.md`); the packaging dry run passes. Tagged `v1.1` (2026-12-09). Left: the owner's rewrite of the page text, at deploy. Deploy (the Bethesda description, `release-page.md`, the `docs/releases/` record, the uploads) is a separate step done when we release.
+**1.1: hands** ([`docs/archive/v1.1.md`](archive/v1.1.md)). A Hand Armor slot on the frame: Factory Hand (default), Primal Hand (10), Sinister Hand (28), Hydraulic Hand (50 / 50), each its own look for both hands. Built, played and tested; the strap fix is in; the page text and changelog are drafted (`docs/release-notes.md`, `docs/release-notes.md`); the packaging dry run passes. Tagged `v1.1` (2026-12-09). Left: the owner's rewrite of the page text, at deploy. Deploy (the Bethesda description, `release-page.md`, the `docs/releases/` record, the uploads) is a separate step done when we release.
 
 ## Soon
 
