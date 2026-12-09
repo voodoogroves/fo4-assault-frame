@@ -19,8 +19,9 @@ import makeforearm as M  # noqa: E402
 M.SATURATION = 0.9         # makeforearm's 0.5 mutes the tint; a paint should read as a colour
 
 # paint edid (buildplugin.PAINTS) -> the colour the texture's average is moved to (the Mechanist's metal is dark gunmetal, mean about 51 52 57, so these are mid tones)
+DIM = 0.72                 # the game lights the tint brighter than the target reads; owner saw it too bright (2026-12-08)
 HAND_PAINT = {
-    "GrayDk": (70, 70, 72), "Brown": (110, 76, 48), "Black": (28, 28, 30), "GreenDk": (52, 84, 52), "Pink": (190, 110, 140), "Yellow": (200, 165, 40),
+    "GrayDk": (70, 70, 72), "Brown": (110, 76, 48), "Black": (28, 28, 30), "GreenDk": (52, 84, 52), "Pink": (190, 110, 140), "Yellow": (200, 150, 40),
     "White": (205, 205, 200), "Red": (150, 38, 34), "Orange": (200, 100, 30), "Manila": (190, 170, 125), "Gray": (125, 126, 128), "GreenOlive": (105, 112, 60),
     "BlueLt": (110, 155, 190), "BlueDk": (36, 58, 110), "Blue": (52, 100, 175), "Aqua": (50, 160, 160),
 }
@@ -62,7 +63,7 @@ def main():
     os.makedirs(os.path.join(mat, "HandPaint"), exist_ok=True)
     open(os.path.join(mat, "HandMetal.BGSM"), "wb").write(bgsm)
     for name, want in HAND_PAINT.items():
-        out, swapped = M.recolour_bc1(data, [w / h for w, h in zip(want, have)])
+        out, swapped = M.recolour_bc1(data, [w * DIM / h for w, h in zip(want, have)])
         open(os.path.join(tex, "HandPaint", name + "_d.dds"), "wb").write(drop_top_mip(out))
         open(os.path.join(mat, "HandPaint", name + ".BGSM"), "wb").write(with_diffuse(bgsm, "assaultron-armor/HandPaint/%s_d.dds" % name))
     print("  hand paint: %d colours (texture mean %.0f %.0f %.0f) in Textures and Materials/assaultron-armor/HandPaint" % (len(HAND_PAINT), *have))
