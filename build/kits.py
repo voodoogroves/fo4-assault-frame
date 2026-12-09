@@ -46,9 +46,8 @@ KITS = (
     ("w10", "AssaultRough10", ("Warmonger Serrated", "Warmonger Serrated", "Warmonger Serrated", "Warmonger Toxic", None)),
     ("sf", "AssaultStoreFactory", ("Factory Storage", None, None, "Factory Storage", "Factory Storage")),
     ("sw", "AssaultStoreWarmonger", ("Warmonger Serrated Storage", None, None, "Warmonger Storage", "Primal Storage")),
-    # 1.3 (owner, 2026-12-09): the Novatron Factory tier. The Factory plates with the Nuka-World Assaultron's own materials (writebody.py makes the models). Round 1: the chest only; the
-    # other pieces join one at a time (docs/v1.3.md), then the names here change from None.
-    ("novatron", "AssaultNovatron", ("Novatron", None, None, None, None)),
+    # 1.3 (owner, 2026-12-09): the Novatron Factory tier. The Factory plates with the Nuka-World Assaultron's own materials (writebody.py makes the models). Round 1 was the chest; round 2 the arms, legs and back (docs/v1.3.md).
+    ("novatron", "AssaultNovatron", ("Novatron", "Novatron", "Novatron", "Novatron", None)),
 )
 # a crafted piece starts with the Factory model installed (owner, 2026-12-06). The waist has none: the game has no plain factory waist (the Assaultron's waist choices are the two storage waists, Hydraulic,
 # Primal and "No Mid Armor"; the storage waist is pouches and straps only), and a mesh-less addon as a bare default misbehaved in game, so a crafted waist starts with no model and shows nothing until one is installed.
