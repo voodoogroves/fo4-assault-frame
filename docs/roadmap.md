@@ -23,4 +23,4 @@ Owner, 2026-12-07. 1.0 (the base values release) shipped today. **Only 1.1 is sc
   - **Novatron:** moved into 1.1 (above).
   - **Nukatron** is a different robot: separate part models (`meshes/actors/dlc04/nukatron/`, with the Nira variants) and their own materials, no paint record. Needs its own models. Not looked at.
   - A Nuka-Girl-style helmet in place of the head, a stealth build, the left forearm plate, Fury's arms and legs.
-- **Release notes' known limits:** pieces worn without the frame, clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes-1.0.md`).
+- **Release notes' known limits:** pieces worn without the frame, clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes.md`).
