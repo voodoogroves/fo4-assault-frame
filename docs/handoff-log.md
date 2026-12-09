@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-09, release record split per channel
+
+The handoff said "1.0 is released: Nexus and PlayStation" and "the `v1.0` tag waits on the Nexus URL"; `releases/1.0.md` and `release-page.md` also gated the tag on the Nexus upload. Wrong on both counts: Nexus was never uploaded, and a version tag does not wait on a channel (Rhodes `decisions.md`, 2026-12-05). Fixed: `v1.0` tagged on `b608ec9`; the record has a section per channel.
+
 ## 2026-12-08, Hydraulic Hand paint (branch `feature/hand-paint`)
 
 Our own MSWP per paint plus a tinted Mechanist diffuse per colour; no UV re-wrap. Palette sampling of the robot paints gave nonsense, so the colours are a table. Per-channel scaling clipped pale paints and turned their hue; replaced by a hue-keeping tone (brightness from the texture, eased, lifted to hold the mean). Played: second swap property applies, the swap matches our material name, 7 post-build checks pass (Original/No Paint gunmetal, first person, 1.0 frame, both hands, repaint, big arm pieces). Open: first-person strap takes the paint.

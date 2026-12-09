@@ -64,4 +64,4 @@ Clean "Assaultron Test" profile, HUD off (`tm`), Steam + R1. **Never committed**
 
 ## After upload
 
-Fill in `docs/releases/1.0.md` (upload URL and date), tag the build commit `v1.0` and push the tag. PlayStation: see `docs/handoff.md` ("PlayStation").
+Fill in the Nexus section of `docs/releases/1.0.md` (upload URL and date). The version tag is separate and does not wait on this upload (`v1.0` is already tagged). PlayStation: see `docs/handoff.md` ("PlayStation").
