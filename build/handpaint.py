@@ -19,11 +19,11 @@ import makeforearm as M  # noqa: E402
 M.SATURATION = 0.9         # makeforearm's 0.5 mutes the tint; a paint should read as a colour
 
 # paint edid (buildplugin.PAINTS) -> the colour the texture's average is moved to (the Mechanist's metal is dark gunmetal, mean about 51 52 57, so these are mid tones)
-DIM = 0.72                 # the game lights the tint brighter than the target reads; owner saw it too bright (2026-12-08)
+DIM = 1.0                  # kept as a global knob; the table below is already what reads right in game (2026-12-08)
 HAND_PAINT = {
-    "GrayDk": (70, 70, 72), "Brown": (110, 76, 48), "Black": (28, 28, 30), "GreenDk": (52, 84, 52), "Pink": (190, 110, 140), "Yellow": (200, 150, 40),
-    "White": (205, 205, 200), "Red": (150, 38, 34), "Orange": (200, 100, 30), "Manila": (190, 170, 125), "Gray": (125, 126, 128), "GreenOlive": (105, 112, 60),
-    "BlueLt": (110, 155, 190), "BlueDk": (36, 58, 110), "Blue": (52, 100, 175), "Aqua": (50, 160, 160),
+    "GrayDk": (50, 50, 52), "Brown": (79, 55, 35), "Black": (20, 20, 22), "GreenDk": (37, 60, 37), "Pink": (137, 79, 101), "Yellow": (144, 108, 29),
+    "White": (225, 225, 222), "Red": (108, 27, 24), "Orange": (144, 72, 22), "Manila": (137, 122, 90), "Gray": (90, 91, 92), "GreenOlive": (76, 81, 43),
+    "BlueLt": (110, 175, 215), "BlueDk": (26, 42, 79), "Blue": (55, 145, 210), "Aqua": (110, 200, 205),
 }
 SWAP_FROM = "assaultron-armor\\HandMetal.BGSM"            # what the metal shape names (the nif says Materials\ in front; the swap record does not, as the vanilla ones)
 
