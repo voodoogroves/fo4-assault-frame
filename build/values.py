@@ -17,7 +17,8 @@ PERKS = {("Armorer", 1): 0x0004B254, ("Armorer", 2): 0x0004B255, ("Armorer", 3):
          ("Blacksmith", 1): 0x0004B253, ("Blacksmith", 2): 0x0004B26A, ("Blacksmith", 3): 0x000264D8,
          ("Robotics Expert", 1): 0x0004D889, ("Robotics Expert", 2): 0x00065E64, ("Robotics Expert", 3): 0x001ACF96}
 # the robot workbench's own unlock globals (DLCRobot.esm; its ids, with the 02 of our third master): Construction (the Actuated, Voltaic and Hydraulic frames), Wasteland (the plate kits)
-UNLOCK_GLOBALS = {"Construction": 0x0200DE32, "Wasteland": 0x02002A74}
+# "Nuka-World" (1.3): `co_DLC04Bot_Torso_Nukatron_Global` `010496F6` in DLCNukaWorld.esm, our fourth master (03): set to 1 when the player first picks up a Nuka-World robot part
+UNLOCK_GLOBALS = {"Construction": 0x0200DE32, "Wasteland": 0x02002A74, "Nuka-World": 0x030496F6}
 
 
 def _number(cell, default=0.0):

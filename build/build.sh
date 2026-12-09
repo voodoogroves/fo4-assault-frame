@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build FO4-Assault from the installed game: models and plugin, laid out as an MO2 mod.
 # Everything built is game-derived and goes outside git (default ~/Games/assault-build).
-# Needs: Fallout 4 with Automatron and Far Harbor, and baunpack (Rhodes scripts/fo76utils/build-baunpack.sh).
+# Needs: Fallout 4 with all the DLCs (Automatron, Far Harbor, Nuka-World; 1.3), and baunpack (Rhodes scripts/fo76utils/build-baunpack.sh).
 # Environment overrides: FO4, BAUNPACK, ASSAULT_BUILD
 #
 # v0.9 (cleaned up 2026-12-06): the Assault Frame (the robot body as underarmor) and seven pieces over it, each with a Model slot of robot-workbench kits (kits.py is the

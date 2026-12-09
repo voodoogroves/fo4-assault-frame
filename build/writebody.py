@@ -187,6 +187,9 @@ def arm_fit(root, body_nif):
 
 
 SLEEVE_FROM, SLEEVE_TO = 0.84, 1.16       # the wetsuit's forearm, from just past the robot arm's end (0.89) to the wrist, along the arm (0 shoulder, 1 wrist)
+# the Novatron materials (DLCNukaWorld.esm, `DLC04Spacebots`' own targets), by plate model suffix
+_NOVA = "Materials\\Actors\\DLC04\\BotColors\\DLC04Assaultron%s.BGSM"
+NOVATRON_MATERIAL = {"Front": _NOVA % "Torso", "Back": _NOVA % "Torso", "ArmLeft": _NOVA % "Arms", "ArmRight": _NOVA % "Arms", "LegLeft": _NOVA % "Legs", "LegRight": _NOVA % "Legs"}
 PLATES = (("AssaultPlateChest", (("frontarmorassaultron.nif",), ("reararmorassaultron.nif",))),      # Chest: front and rear in one model, only the source of the frame's ground model (make_ground.py)
           ("AssaultPlateFront", (("frontarmorassaultron.nif",),)), ("AssaultPlateBack", (("reararmorassaultron.nif",),)),      # Front: the v0.9 chest piece, the front plate alone
           ("AssaultPlateArmLeft", (("armleftassaultronarmor.nif",),)), ("AssaultPlateArmRight", (("armrightassaultronarmor.nif",),)),
@@ -396,6 +399,12 @@ def main():
             print("  %s shape %d (%s): %d vertices, %d triangles, turned %d round" % (name, k, "+".join(files), len(v), len(t), turned))
             items.append({"kind": "frame", "name": "%sShape%d" % (name, k), "vertices": v, "tris": t, "shader_from": sh})
         WF.write_piece(body_nif, items, name, os.path.join(outdir, name + ".nif"))
+        # 1.3: the Novatron copy of each plate: the same geometry with the Nuka-World Assaultron's own materials named in the model. A paint swap matches the base Assaultron paths, so
+        # a model that names these is never repainted (docs/v1.3.md).
+        suffix = name[len("AssaultPlate"):]
+        if suffix in NOVATRON_MATERIAL:
+            nova = [dict(it, material=NOVATRON_MATERIAL[suffix]) for it in items]
+            WF.write_piece(body_nif, nova, "AssaultNovatron" + suffix, os.path.join(outdir, "AssaultNovatron%s.nif" % suffix))
 
 
 if __name__ == "__main__":

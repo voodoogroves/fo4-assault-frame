@@ -35,6 +35,7 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Piece | Model | DR | ER | RR | Weight | Value | Robot effect (the game's words) | Ours | Materials (robot recipe) | Perks | Robot unlock | Earliest level | Note |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Chest | Factory | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | none | 15 |  |
+| Chest | Novatron | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | Nuka-World | 15 | 1.3 round 1: Factory's numbers; the tier's own numbers and perks come later (docs/v1.3.md). Gated on co_DLC04Bot_Torso_Nukatron_Global |
 | Chest | Actuated | 16 | 16 | | 3 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 2 steel, 2 rubber, 2 ceramic, 1 adhesive | none | Construction | 15 |  |
 | Chest | Voltaic | 20 | 20 | | 4.5 | | Improves Damage and Energy Resistance. Increases Energy damage and carrying capacity. | | 4 steel, 4 rubber, 4 ceramic, 2 adhesive | Armorer 2 | Construction | 15 |  |
 | Chest | Hydraulic | 25 | 25 | | 6 | | Chance for increased stagger on melee targets. Improves Damage and Energy Resistance. Increases carrying capacity. | | 8 steel, 8 rubber, 8 ceramic, 4 adhesive | Armorer 3 | Construction | 25 |  |

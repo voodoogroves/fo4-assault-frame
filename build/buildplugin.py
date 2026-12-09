@@ -14,7 +14,7 @@ armor linings, cloned at build time). Model files come from writebody.py and wri
 The 0.8 whole-frame Armor options, their hit effects and the old frame records are gone (owner, 2026-12-06: fresh start); the builder that made them is kept for reference in
 `reference/buildplugin_pre0.9.py` and is not run.
 
-Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x03000800 and up, the 03 being our file's own number among three masters):
+Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x04000800 and up, the 04 being our file's own number among four masters):
   0x800..0x81F  frame: ARMO 800, its body addon 801, the base recipe 802; keywords: paint AP 808, paint MA 809, lining attach points 80A..80E (chest, left arm, right arm, left leg, right leg)
   0x810..0x812  the frame's built-in body mod: attach point 810, mod association keyword 811, the mod (OMOD) 812 (+2 Strength; no loose mod, so it cannot be removed)
   0x813..0x81F  the frame's module slot: attach point 813, modules 814..817 (Null, Tesla Coils, Radiation Coils, Infiltration Systems), their loose mods 818..81B, recipes 81C..81F
@@ -49,7 +49,7 @@ COAST = DATA_DIR / "DLCCoast.esm"
 ASSAULT_BUILD = Path(os.environ.get("ASSAULT_BUILD", str(Path.home() / "Games/assault-build")))
 
 FORM_VERSION = 131
-OWN = 0x03000000                          # our file's number: three masters before it
+OWN = 0x04000000                          # our file's number: four masters before it (1.3 added DLCNukaWorld.esm; a light plugin's saved ids are the low 12 bits, so nothing in a save moves)
 HUMAN = 0x00013746                        # RNAM: Human race
 OTHER_RACES = (0x000EAFB6, 0x000E8D09, 0x0010BD65)       # as the Chinese Stealth addon lists
 OBJECT_TYPE_ARMOR = 0x000F4AE9            # keyword
@@ -728,7 +728,8 @@ def build():
         sub("HEDR", struct.pack("<fiI", 1.0, count, 0x900)), text("CNAM", "voodoogroves"),
         text("MAST", "Fallout4.esm"), sub("DATA", bytes(8)),
         text("MAST", "DLCCoast.esm"), sub("DATA", bytes(8)),
-        text("MAST", "DLCRobot.esm"), sub("DATA", bytes(8))]), flags=0x200)
+        text("MAST", "DLCRobot.esm"), sub("DATA", bytes(8)),
+        text("MAST", "DLCNukaWorld.esm"), sub("DATA", bytes(8))]), flags=0x200)      # 1.3: the fourth master, last so the 02 references do not move
     return header + b"".join(group(tag, r) for tag, r in groups)
 
 
