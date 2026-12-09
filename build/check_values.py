@@ -121,7 +121,7 @@ def main():
     if inc != [B.OMOD_BODY, B.HANDS_BASE] + ([B.WAIST_BASE] if B.SLOT_TEST else []):
         bad.append("the frame's default template installs %s, expected the body mod and the wetsuit gloves" % [hex(x) for x in inc])
     idx_models = [(struct.unpack("<H", v)[0]) for t, v in recs[B.FRAME_ARMO][1] if t == "INDX"]
-    if idx_models != [0] + sorted(list(B.HAND_ADDONS) + (list(B.WAIST_TEST_ADDONS) if B.SLOT_TEST else [])):
+    if idx_models != [0] + sorted(list(B.HAND_ADDONS) + (list(B.WAIST_ADDONS) if B.SLOT_TEST else [])):
         bad.append("the frame lists indices %s, expected the body (0) and the hand tiers %s" % (idx_models, sorted(B.HAND_ADDONS)))
     if bad:
         sys.exit("FAIL: the plugin differs from docs/values.md:\n  " + "\n  ".join(bad[:20]))
