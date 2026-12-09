@@ -23,8 +23,8 @@ M.SATURATION = 0.9         # makeforearm's 0.5 mutes the tint; a paint should re
 DIM = 1.0                  # kept as a global knob; the table below is already what reads right in game (2026-12-08)
 HAND_PAINT = {
     "GrayDk": (50, 50, 52), "Brown": (79, 55, 35), "Black": (20, 20, 22), "GreenDk": (37, 60, 37), "Pink": (137, 79, 101), "Yellow": (144, 108, 29),
-    "White": (200, 198, 190), "Red": (108, 27, 24), "Orange": (144, 72, 22), "Manila": (200, 182, 135), "Gray": (90, 91, 92), "GreenOlive": (112, 118, 64),
-    "BlueLt": (105, 170, 215), "BlueDk": (26, 42, 79), "Blue": (55, 145, 210), "Aqua": (110, 200, 205),
+    "White": (194, 194, 192), "Red": (108, 27, 24), "Orange": (144, 72, 22), "Manila": (218, 204, 158), "Gray": (90, 91, 92), "GreenOlive": (112, 118, 64),
+    "BlueLt": (125, 190, 212), "BlueDk": (26, 42, 79), "Blue": (72, 136, 195), "Aqua": (122, 208, 196),
 }
 SWAP_FROM = "assaultron-armor\\HandMetal.BGSM"            # what the metal shape names (the nif says Materials\ in front; the swap record does not, as the vanilla ones)
 
