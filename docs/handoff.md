@@ -2,17 +2,18 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-09. Mod name **assaultron-armor** (working name FO4-Assault).
+Updated: 2026-12-09 (1.3 started). Mod name **assaultron-armor** (working name FO4-Assault).
 
 ## Start here
 
 1. Context prep: `python3 ~/Repos/Rhodes/scripts/memory/memindex.py ~/Repos/fo4-assault-frame`, read the "Read now" docs.
-2. This file, then [`roadmap.md`](roadmap.md) and the 1.2 spec [`v1.2.md`](v1.2.md) (the waist).
+2. This file, then [`roadmap.md`](roadmap.md) and the 1.3 spec [`v1.3.md`](v1.3.md) (Novatron).
 3. **Before reading code, read [`build/MAP.md`](../build/MAP.md)**: which script makes what, where the records and tables are.
 4. Numbers live in [`values.md`](values.md) (the build reads it); the model table is `build/kits.py`.
 
 ## State
 
+- **1.3 = the Novatron Factory tier** (owner, 2026-12-09), branch `feature/v1.3-novatron`, spec `docs/v1.3.md` written, nothing built yet. Own kit of six Factory-geometry pieces with the Nuka-World material in the model (paint-proof), gated on `co_DLC04Bot_Torso_Nukatron_Global`, `DLCNukaWorld.esm` as the fourth master (all DLCs; Rhodes decisions, 2026-12-09). Next: round 1, the chest only. Numbers and perks come later; Factory's 4 / 2 for now.
 - **Scope is bounded per release** (owner, 2026-12-09): one concept each. Tiers in [`roadmap.md`](roadmap.md): **Now** 1.2 waist fix; **Soon** Novatron as its own piece (1.3 or 1.4), equip-only-with-frame; **Later** the rest. A legendary slot is not planned (decisions, 2026-12-09).
 - **1.0 is a version, tagged `v1.0`** (2026-12-09), and **released on PlayStation** (Bethesda.net, published 2026-12-07). **Nexus is not uploaded yet**; its URL and date in `docs/releases/1.0.md` are blank. A tag never waits on a channel.
 - **1.1 (hands) is built, played and tested, and tagged `v1.1`** (2026-12-09, on `46fa6a4`; not deployed). The Hand Armor slot on the frame: Factory (default), Primal 10, Sinister 28, Hydraulic 50 / 50 (`build/writehands.py`; Hydraulic's 16 paint colours are `build/handpaint.py`; the hand straps are cloth, so they stay unpainted). All owner checks passed 2026-12-08 and 2026-12-09, strap fix included (PR #44). Not tested: other mods' gloves in slots 33 to 40 (documented as an overlap). Page text `docs/release-notes.md` and `docs/release-notes.md` are drafted (plain wording, the owner rewrites); the packaging dry run passes (`work/releases/1.1/`, zip not shipped).
