@@ -85,7 +85,10 @@ PAINTS = (("Original", "Original Finish", None, "Default; dark weathered metal."
           ("White", "White Paint", 0x00AE29, ""), ("Red", "Red Paint", 0x00AE35, ""), ("Orange", "Orange Paint", 0x00AE34, ""),
           ("Manila", "Manila Paint", 0x00AE31, ""), ("Gray", "Gray Paint", 0x00AE30, ""), ("GreenOlive", "Olive Green Paint", 0x00AE2E, ""),
           ("BlueLt", "Light Blue Paint", 0x00AE2F, ""), ("BlueDk", "Dark Blue Paint", 0x00AE32, ""), ("Blue", "Blue Paint", 0x00AE36, ""),
-          ("Aqua", "Aqua Paint", 0x00AE33, ""))
+          ("Aqua", "Aqua Paint", 0x00AE33, ""),
+          # 1.3 round 3: the Nuka-World Assaultron's own swap (`DLC04Spacebots`, DLCNukaWorld.esm, our fourth master 03): the frame body and the Factory plates take it; the Novatron pieces name the
+          # materials directly and the other kits use other materials, so it does not reach them. A full form id (the robot paints are ids inside DLCRobot.esm).
+          ("Novatron", "Novatron Paint", 0x030170C3, "The Nuka-World Assaultron's look: the frame and the Factory plates."))
 
 # ---- ids (see the layout in the docstring) ----
 FRAME_ARMO, FRAME_BODY_ARMA, BASE_RECIPE = OWN + 0x800, OWN + 0x801, OWN + 0x802
@@ -419,7 +422,7 @@ def paint_records():
     for i, (edid_, name, mswp, desc) in enumerate(PAINTS):
         props = []
         if mswp is not None:
-            props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", ROBOT_MSWP | mswp, 441) + bytes(4))      # MaterialSwaps, add
+            props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", mswp if mswp >> 24 else ROBOT_MSWP | mswp, 441) + bytes(4))      # MaterialSwaps, add
         if edid_ in handpaint.HAND_PAINT:
             props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", MSWP_HAND + i, 441) + bytes(4))      # the Hydraulic Hand's metal in the same colour (our own swap; the robot's swaps do not reach its material)
         omods.append(record("OMOD", OMOD_PAINT + i, b"".join([
