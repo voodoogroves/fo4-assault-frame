@@ -30,7 +30,7 @@ Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
 
 ## Dev install and testing
 
-- Build `bash build/build.sh`. Install only once the owner says the game is closed: `bash build/install-mo2.sh` checks that Fallout 4 is not running, does a clean copy into the MO2 mod `Assault` and diffs it. Back up `mods/Assault` first to `~/Games/assault-build/backup-installed-<time>/`.
+- Build `bash build/build.sh`. **Standing order (owner, 2026-12-06 and 2026-12-09): when a build is ready and the game is not running, install it in the same turn; do not ask the owner to say it is closed.** `bash build/install-mo2.sh` is the check (it refuses while Fallout 4 runs), then does a clean copy into the MO2 mod `Assault` and diffs it. If the game is running, ask them to close it. Back up `mods/Assault` first to `~/Games/assault-build/backup-installed-<mmdd-hhmm>/`.
 - Profile **Assaultron Test**: `Assault` ticked, `assaultron-armor` and `assaultron-armor loose` unticked. After a rename, MO2 lists the plugin unticked: tick it. Unlock with `bat assault_unlock`.
 - Release: `python3 -B build/package.py VERSION` after a build without `ASSAULT_RIDER_TEST` (writes `work/releases/VERSION/`).
 
