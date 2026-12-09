@@ -1,6 +1,6 @@
 # Release page: assaultron-armor
 
-The text and settings for the Nexus upload (draft 2026-12-07, version 1.0). The long description is `docs/release-notes-1.0.md`; the zip carries it as its readme.
+The text and settings for the Nexus upload (draft 2026-12-07, version 1.0). The long description is `docs/release-notes.md`; the zip carries it as its readme.
 
 ## Upload settings
 
@@ -24,7 +24,7 @@ Cosplay as an assaultron! Wear assaultron armor, from default Factory to Warmong
 
 ## Description
 
-Paste `docs/release-notes-1.0.md` from "What it is" down (headings as bold text). Lead with the first two paragraphs of "What it is".
+Paste `docs/release-notes.md` from "What it is" down (headings as bold text). Lead with the first two paragraphs of "What it is".
 
 ## Tagline (Bethesda.net, limit 180; 178 used; the owner's wording, 2026-12-07)
 
@@ -45,7 +45,7 @@ Cosplay as an Assaultron - Assaultron body underarmor, seven armor locations, 81
 Known issues: Hydraulic chest stagger is unconfirmed; pieces can be worn without the frame; backpacks can clip through the Back piece.
 ```
 
-The Full Description for that page is `docs/bethesda-description.txt` (generated from `docs/release-notes-1.0.md`; the title image is 1280 x 723, made with `build/title/make-title.sh SHOT OUT 70`).
+The Full Description for that page is `docs/bethesda-description.txt` (generated from `docs/release-notes.md`; the title image is 1280 x 723, made with `build/title/make-title.sh SHOT OUT 70`).
 
 ## Title image (chosen 2026-12-07)
 

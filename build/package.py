@@ -8,7 +8,7 @@ Takes the finished build (build/build.sh WITHOUT ASSAULT_RIDER_TEST=1, so the ri
     if a model the plugin names is missing, or if a file in the build is not named by the plugin or by a material;
   - packs "assaultron-armor - Main.ba2" (meshes and materials) and "assaultron-armor - Textures.ba2" with xEdit's BSArch through Proton's Wine (flatpak-spawn on the host),
     unpacks both with baunpack and compares them with the sources;
-  - writes assaultron-armor-VERSION.zip (the plugin, the two archives and a readme made from docs/release-notes-1.0.md) and prints the plugin's SHA-256.
+  - writes assaultron-armor-VERSION.zip (the plugin, the two archives and a readme made from docs/release-notes.md) and prints the plugin's SHA-256.
 Everything is written under work/releases/VERSION/ (git-ignored): the archives hold Bethesda-derived art and must NOT be committed (Rhodes docs/decisions.md, 2026-11-24 and 2026-12-05).
 Run it from the VS Code sandbox. Needs baunpack and Rhodes scripts/esp/esp.py. Modelled on fo4-regalia-of-mystery build/package.py.
 """
@@ -30,7 +30,7 @@ NAME = 'assaultron-armor'         # the plugin's file name (assaultron-armor.esp
 MOD_NAME = 'assaultron-armor'    # the mod's name (owner, 2026-12-07): the zip, the MO2 folder, the page
 REPO = Path(__file__).resolve().parent.parent
 BUILD = HOME / 'Games/assault-build/Assault'
-NOTES = REPO / 'docs/release-notes-1.0.md'
+NOTES = REPO / 'docs/release-notes.md'
 RELEASE = REPO / 'work/releases'
 TOOLS = HOME / 'Games/mo2-lint/tools'
 BSARCH = TOOLS / 'xEdit-4.1.5f/BSArch.exe'

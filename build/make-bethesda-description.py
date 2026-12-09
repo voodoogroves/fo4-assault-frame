@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Make docs/bethesda-description.txt (the Full Description for the Bethesda.net page) from docs/release-notes-1.0.md: plain text, without the Nexus install steps, credits and AI sections,
+"""Make docs/bethesda-description.txt (the Full Description for the Bethesda.net page) from docs/release-notes.md: plain text, without the Nexus install steps, credits and AI sections,
 with a PlayStation note on top. Rerun after the notes change:  python3 build/make-bethesda-description.py"""
 import re
 from pathlib import Path
 root = Path(__file__).resolve().parent.parent
-src = (root / 'docs/release-notes-1.0.md').read_text(encoding='utf-8')
+src = (root / 'docs/release-notes.md').read_text(encoding='utf-8')
 parts = re.split(r'^## ', src, flags=re.M)
 secs = {p.split('\n', 1)[0].strip(): p.split('\n', 1)[1] for p in parts[1:]}
 plain = lambda t: re.sub(r'\n{3,}', '\n\n', t.replace('**', '').replace('`', '').replace('*', '').strip())

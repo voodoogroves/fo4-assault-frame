@@ -1,6 +1,6 @@
 # assaultron-armor: changelog
 
-**Newest first.** One entry per version; add the next version above the last. This is the source for the Nexus changelog and the Bethesda.net release-notes field. The long page text (what the mod is, install, known issues) is [`release-notes-1.0.md`](release-notes-1.0.md); the per-channel upload records are in [`releases/`](releases/). Facts tagged "check" in square brackets need confirming before upload.
+**Newest first.** One entry per version; add the next version above the last. This is the source for the Nexus changelog and the Bethesda.net release-notes field. The long page text (what the mod is, install, known issues) is [`release-notes.md`](release-notes.md); the per-channel upload records are in [`releases/`](releases/). Facts tagged "check" in square brackets need confirming before upload.
 
 ## 1.1 (in progress; draft 2026-12-09, hands only so far)
 
