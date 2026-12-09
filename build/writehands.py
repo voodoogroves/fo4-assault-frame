@@ -42,11 +42,12 @@ def hands(root, nodes, look=None):
     return WF.plate_item(path, lambda info: {p["k"] for p in info}, (material, "AssaultHandsWetsuit"), nodes, prefix="FGloves")
 
 
-# The Hydraulic Hand is two shapes: the cloth (the glove and cuff: right 2, 16; left 3, 17) in the Mechanist's own material, and the metal bits of the gauntlet (right 10, 18, 28, 34, 47; left 19, 29, 35, 49)
+# The Hydraulic Hand is two shapes: the cloth (the glove, the cuff and the hand straps: right 2, 16, 28, 34, 47; left 3, 17, 29, 35, 49) in the Mechanist's own material, and the metal bits of the gauntlet (right 10, 18; left 19)
 # in the Mechanist's own material under our own name (HandMetal.BGSM), which the paint mods swap for a tinted copy (handpaint.py). The shapes keep the Mechanist's own UVs: nothing is re-wrapped.
 # (The 2026-12-08 attempt to wrap an atlas patch of the frame's plating onto them melted from the side; it is gone, git has it.)
+# The straps (28, 34, 47 and their left twins) took the paint in first person until 2026-12-09: their UVs sit in the glove's own strip of the texture (u 0.97 to 1.0, warm brown, like the glove), not in the cool grey of the tube and ring.
 # The left tube (11) is left out: it clipped through the Pip-Boy (owner, 2026-12-08).
-CLOTH = {2, 3, 16, 17}
+CLOTH = {2, 3, 16, 17, 28, 29, 34, 35, 47, 49}
 LEFT_TUBE = 11
 HAND_METAL_MATERIAL = "Materials\\assaultron-armor\\HandMetal.BGSM"
 
