@@ -16,16 +16,17 @@ Updated: 2026-12-08. Mod name **assaultron-armor** (working name FO4-Assault).
 - **1.0 is released** (2026-12-07): Nexus and PlayStation (Bethesda.net). Record: `docs/releases/1.0.md`. Its Nexus upload URL is still blank, and the `v1.0` tag waits on it.
 - **1.1 (hands) is in progress.** The hands are a Hand Armor slot on the frame: Factory, Primal 10, Sinister 28, Hydraulic 50 / 50.
   - Merged in `main`: the slot plumbing (PR #33), with every option drawing the wetsuit gloves.
-  - **Played, not merged:** Primal Hand and Sinister Hand (`build/writehands.py`; the guard's outer plate takes the frame's paint, the trim keeps the recoloured vanilla metal; `makeforearm.py` is back in `build.sh`). Branch `feature/hand-hydraulic` carries them (2 commits ahead of `main`), **with uncommitted changes** to `buildplugin.py` and `writehands.py` as of 2026-12-08: the Hydraulic round had started.
+  - Primal Hand and Sinister Hand (`build/writehands.py`; the guard's outer plate takes the frame's paint, the trim keeps the recoloured vanilla metal; `makeforearm.py` is back in `build.sh`).
+  - **Hydraulic Hand** (this round): the Mechanist gauntlet and glove on both hands in the Mechanist's own silver, **unpainted**. The left tube is out (it clipped through the Pip-Boy; the slot-60 claim does not hide the Pip-Boy on the frame, and a cut window was not clean). Paint is parked: the frame's paint swaps only reach the robot-kit materials, and every flat wrap of an atlas patch (`writehands.PAINT_METAL`, `METAL_SPOT`) looked right from the front and melted from the side. Later: unwrap the pieces properly onto the plating atlas, or borrow a kit limb's UV islands. The Mechanist's own texture: `DLC01/Armor/Mechanist/Mechanist_d.dds`.
 - **Open bug [#29](https://github.com/voodoogroves/fo4-assault-frame/issues/29):** the Waist piece cannot go back to default. Idea (untested): a model-less None entry in `kits.py`. Probably 1.0.1.
 - **Parked:** stagger on the Hydraulic chest (the owner: "I have no idea what is going on"). What is known is in the log, 2026-12-08, "Stagger: PARKED".
 
 ## Next, in order
 
-1. **Hydraulic Hand:** the Mechanist gauntlet and glove on both hands. Pick up on `feature/hand-hydraulic` (look at its uncommitted diff first).
-2. Merge the hands when the owner says; a 1.0 frame in a save has no hand mod (release note).
+1. Release notes for the hands (1.0 frames lose gloves until a hand mod is installed; guards are right-only; Hydraulic is unpainted) and a `package.py` dry run with the new hand files (not yet done).
+2. Checks not yet done: a frame crafted in 1.0 (slot, numbers); Hydraulic in first person; clipping with big arm pieces.
 3. The rest of 1.1 (`roadmap.md`): riders on unarmed melee only, new unarmed hand weapons, the Novatron paint, a backdoor to turn the mod on.
-4. Bug #29 (1.0.1).
+4. Bug #29 (1.0.1). Later: clean-paint option, painted Hydraulic, synth hand.
 
 ## Dev install and testing
 

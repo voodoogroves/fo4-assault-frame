@@ -159,6 +159,7 @@ def forearm_plate(bi, bases, left_arm, arm_info, plate_scale=None):
 
 
 FOREARM_LOOK = "barrel"      # the winner (owner, 2026-12-03: Primal's looked best); "recolour" is the other option (needs makeforearm.py: FOREARM_RECOLOUR=1 build.sh)
+BARREL_SPOT = None           # (u, v, width, height) of a plain panel to wrap the guard from; None: the Warmonger drum island. writehands.py sets it for the hand guards
 FOREARM_LOOK_BY_KIT = {}     # per-frame overrides, for comparing looks on different frames
 # "barrel": the frame's own material (so it takes paint), UVs wrapped round the forearm from the middle of the flattest large UV island of Warmonger's back drum, at the plating's
 # texel density (owner: "use a pattern from the middle of a larger piece and wrap it in that")
@@ -166,6 +167,7 @@ FOREARM_LOOK_BY_KIT = {}     # per-frame overrides, for comparing looks on diffe
 # The heavy forearm's spike (owner, 2026-12-03: "leave the metal spike itself in the original"): a hooked ring (7), a spine along the forearm (28) and the blade tip beyond the wrist (9).
 # They keep the vanilla material and UVs; the rest of the forearm takes the barrel wrap. Part numbers as plate_item counts them (n.all_parts order).
 SPIKE_PARTS = {"heavy": {7, 9, 28, 17, 20, 18, 19}}      # the spike's ring, spine and tip, and the four clasps that hold it on (two at each end)
+PLATE_PARTS = {"lite": {2, 8}, "heavy": {5, 15}}      # the outer plate of each guard (part numbers as plate_item counts them): the one piece that takes the frame's material and paint (1.1)
 SPIKE_LOOK = "recolour"      # "original": the vanilla material (brown); "recolour": its own UVs with the recoloured, less saturated copy (makeforearm.py) (owner: "un-brown it")
 ELBOW_MARGIN = 2.0         # a metal armor part whose middle is not this far past the elbow joint along the forearm is the elbow piece, and is left out
 
@@ -218,8 +220,16 @@ def metal_forearm(kind, body_nif, arm_info, look, mode=None):
                 keep.add(p["k"])
         return keep
     spike = SPIKE_PARTS.get(kind, set())
-    item = WF.plate_item(path, lambda info: rule(info) - spike, (material, "AssaultForearmMetal"), nodes, prefix="FArm")
-    extra = []
+    plate = PLATE_PARTS.get(kind)
+    if plate:       # 1.1 (owner, 2026-12-08: "the paint is on the other pieces wrapping the inside, not just the plate"): only the outer plate takes the frame's material and paint; the inner tube, straps, rings, rivets and the spike keep the vanilla UVs with the recoloured vanilla material
+        item = WF.plate_item(path, lambda info: rule(info) & plate, (material, "AssaultForearmMetal"), nodes, prefix="FArm")
+        trim = WF.plate_item(path, lambda info: rule(info) - plate, (material, "AssaultForearmTrim"), nodes, prefix="FArm")
+        trim["material"] = "Materials\\assaultron-armor\\ForearmMetal.BGSM"
+        print("  forearm trim (%s): %d parts, %d vertices, material %s" % (kind, trim["kept"], trim["count"], trim["material"]))
+        spike, extra = set(), [trim]
+    else:
+        item = WF.plate_item(path, lambda info: rule(info) - spike, (material, "AssaultForearmMetal"), nodes, prefix="FArm")
+        extra = []
     if spike:
         sp = WF.plate_item(path, lambda info: rule(info) & spike, (material, "AssaultForearmSpike"), nodes, prefix="FArm")
         if SPIKE_LOOK == "recolour":
@@ -236,6 +246,8 @@ def metal_forearm(kind, body_nif, arm_info, look, mode=None):
     spot, (fnif, fshader), dens = look[:2], look[2], look[3]
     if mode == "barrel":                                      # the barrel's island: its centre, its texel density, shrunk if the forearm's patch (about 22 x 18 units) would not fit
         spot, dens, ext = barrel_look()
+        if BARREL_SPOT:                                       # 1.1: a chosen plain panel instead of the drum island (which straddled two panels and took in a bolt slot and worn patches)
+            spot, ext = BARREL_SPOT[:2], BARREL_SPOT[2:]
         dens = min(dens, 0.9 * ext[0] / (2 * math.pi * 3.5), 0.9 * ext[1] / 18.0)
     item["nif"], item["shader"], item["no_colour"] = fnif, fshader, True
     item["material"] = fnif.string(struct.unpack_from("<i", WF.block_of(fnif, fshader), 4)[0])

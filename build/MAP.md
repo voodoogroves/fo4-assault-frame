@@ -45,7 +45,7 @@ Record readers come from Rhodes `scripts/esp/esp.py`.
 |---|---|
 | `writebody.py` | The frame suit (the chassis). |
 | `writehydra.py` | Piece models per kit (Hydraulic, Voltaic, Actuated, the Wasteland tiers, Fury). Holds `RIGHT_FOREARM`, `PLATE_PARTS` and the forearm and spike looks. |
-| `writehands.py` | 1.1 hand models (on the `feature/hand-*` branches until merged). |
+| `writehands.py` | 1.1 hand models (Primal, Sinister, Hydraulic; `PAINT_METAL` parks the painted Mechanist). |
 | `fitlib.py` | Placing robot parts on the female body (a shared library). |
 | `makeforearm.py` | The recoloured metal forearm material and texture. |
 | `make_ground.py`, `make1st.py` | Ground model; first-person arms. |

@@ -27,6 +27,7 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x03000800 a
   0xF30..0xF6F  naming-rule marker keywords (one per distinct model name, 64 of them),  0xF70  the naming rule (INNR)
   0xF71         the "Assaultron" recipe tab at the chemistry station (a category keyword)
   0xF72, 0xF74  the frame's Hand Armor slot (1.1): attach point F72, mod keyword F74; 0xF80..0xF97 its hand mods (omods +0..7, loose mods +8..F, recipes +0x10..0x17)
+  0x9E0..0x9E3  the hand tiers' own addons (one per tier that has a model of its own)
   0xF73, 0xF75..0xF7F, 0xF98..0xFFF  free
 """
 import os
@@ -115,7 +116,9 @@ RECIPE_CATEGORY = OWN + 0xF71                              # our own tab at the 
 # and its built-in enchantment is probably ignored. Round 2: every model that adds points also carries the enchantment through its mod's Enchantments property, as 0.8 did and as the robot's parts do.
 AP_HANDS, MA_HANDS, HANDS_BASE = OWN + 0xF72, OWN + 0xF74, OWN + 0xF80      # the frame's Hand Armor slot (1.1): attach point, mod keyword, and its hand mods (omods +0..7, loose +8..F, recipes +0x10..0x17)
 HAND_NAMES = ("Factory Hand", "Primal Hand", "Sinister Hand", "Hydraulic Hand")      # tier h = 1..4: the 1.0 wetsuit gloves (default, adds nothing), then the robot's own hand armors
-HAND_ADDONS = {1: WETSUIT_GLOVES, 2: WETSUIT_GLOVES, 3: WETSUIT_GLOVES, 4: WETSUIT_GLOVES}      # tier -> the addon the frame draws for it; one complete pair of hands each. Plumbing round: all the wetsuit gloves; each tier's own model replaces its entry, one per round
+HAND_MODELS = {2: "AssaultHandsPrimal", 3: "AssaultHandsSinister", 4: "AssaultHandsHydraulic"}      # hand tier -> the model written by writehands.py (a complete pair of hands); a tier not listed draws the wetsuit gloves
+HANDS_ADDON = OWN + 0x9E0                  # their addons: 0x9E0 + tier - 1
+HAND_ADDONS = {h: (HANDS_ADDON + h - 1 if h in HAND_MODELS else WETSUIT_GLOVES) for h in range(1, 5)}      # tier -> the addon the frame draws for it
 RIDER_TEST = os.environ.get("ASSAULT_RIDER_TEST", "1") == "1"      # on by default since 2026-12-06 (owner: bleed, radiation and poison landed in game); ASSAULT_RIDER_TEST=0 builds without
 RIDER_AV = {"bleed": 0x02001254, "poison": 0x02001257, "rads": 0x02001256, "energy": 0x02001292, "stagger": 0x020012A3}      # DLC01Bot_*_AV in DLCRobot.esm (our third master)
 RIDER_PERKS = (0x0200128C, 0x02001291)                    # DLC01Bot_CommonArmorPerk and DLC01Bot_EnergyDamagePerk
@@ -391,7 +394,8 @@ def frame_records():
         sub("DAMA", struct.pack("<IIIIII", ENERGY, rating, RADIATION, rad, POISON_DT, POISON_RESIST)),
         sub("APPR", struct.pack("<4I", AP_PAINT, AP_BODY, AP_CHASSIS, AP_HANDS)),
         default_template([OMOD_BODY, HANDS_BASE], "Assault Body")]))
-    return [], armo, [body]
+    hand_armas = [addon(HANDS_ADDON + h - 1, "AssaultHands%dAddon" % h, (1 << 4) | (1 << 5), model, True) for h, model in HAND_MODELS.items()]      # on slots 34 and 35, as the wetsuit gloves' own addon
+    return [], armo, [body] + hand_armas
 
 
 def paint_records():
@@ -634,7 +638,8 @@ def lining_records():
 
 def addon_plan():
     """Every piece addon's (id, slot, model file stem, first-person): what the build checks against the written models (check_build.py)."""
-    return [(addon_id(p, k), slot, model, limb == "Arm") for p, k, limb, side, slot, label, name, model in kits.models()]
+    return [(addon_id(p, k), slot, model, limb == "Arm") for p, k, limb, side, slot, label, name, model in kits.models()] + \
+           [(HANDS_ADDON + h - 1, 34, model, True) for h, model in HAND_MODELS.items()]
 
 
 def build():
