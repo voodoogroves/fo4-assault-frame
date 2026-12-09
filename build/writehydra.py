@@ -95,8 +95,7 @@ def models(tier):
     arm = lambda nm: (nm,) + (((nm, "w" + extra[nm]),) if nm in extra else ())
     out = ((pre + "Front", ("frontarmor",)), (pre + "Back", ("reararmor",)), (pre + "Waist", ("waistarmor",)), (pre + "ArmLeft", arm("armleftarmor")), (pre + "ArmRight", arm("armrightarmor")),
            (pre + "LegLeft", ("leftlegarmor",)), (pre + "LegRight", ("rightlegarmor",)))
-    if os.environ.get("ASSAULT_SLOT_TEST", "0") == "1":      # 1.2: the waist is a frame option now (writewaist.py builds it with the hands); the Waist piece's models are not needed
-        out = tuple(m for m in out if not m[0].endswith("Waist"))
+    out = tuple(m for m in out if not m[0].endswith("Waist"))      # 1.2: the waist is a frame option now (writewaist.py builds it with the hands); the Waist piece's models are not needed
     want = WANTED.get(tier)
     return tuple(m for m in out if m[0][len(pre):] in want) if want else out
 

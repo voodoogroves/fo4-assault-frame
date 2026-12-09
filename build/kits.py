@@ -20,11 +20,9 @@ PIECES = (
     (("Waist", ""), 57, "Waist", "Waist", "Assaultron Waist", 4),
 )
 
-# 1.2 (owner, 2026-12-09): with the waist on the frame (ASSAULT_SLOT_TEST=1 until the switch is retired) the released Waist piece (index 6) is DROPPED: nothing is written for it (no item, mods or recipes), so a
+# 1.2 (owner, 2026-12-09): the waist is on the frame, so the released Waist piece (index 6) is DROPPED: nothing is written for it (no item, mods or recipes), so a
 # 1.0 save's waist disappears. Its row and its id block (0xD00 + 0x50 * 6, addons 0x900 + 0x20 * 6) stay: the ids are never reused, and the model names still count for the naming markers (prefixes() reads KITS).
-import os  # noqa: E402
-WAIST_ON_FRAME = os.environ.get("ASSAULT_SLOT_TEST", "0") == "1"
-DROPPED = (6,) if WAIST_ON_FRAME else ()
+DROPPED = (6,)
 
 # key (the writehydra tier, or "plates" for the factory plates made by writebody.py), model-file prefix, and the model's name for (front, arm, leg, back, waist): None = the kit has no such part in our set.
 # **The name is the robot workbench's, minus the side, the piece and the filler words (Armor, Plate, Frame)** (owner, 2026-12-06), and the variant word the workbench gives a part stays
