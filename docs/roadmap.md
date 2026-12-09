@@ -24,7 +24,7 @@ Owner, 2026-12-09: **each release is bounded to one concept**; versions are chea
 - **Looks:** Nukatron options (owner, 2026-12-07); a **clean paint option** with no wear or rust (owner, 2026-12-08); a synth (not-flesh) hand option (`docs/v1.1.md`, "Open").
   - **Nukatron** is a different robot: separate part models (`meshes/actors/dlc04/nukatron/`, with the Nira variants) and their own materials, no paint record. Needs its own models. Not looked at.
   - A Nuka-Girl-style helmet in place of the head, a stealth build, the left forearm plate, Fury's arms and legs.
-- **Release notes' known limits:** pieces worn without the frame (Soon, above), clipping with bulky hardware, several on-hit effects on one piece (`docs/release-notes.md`).
+- **Release notes' known limits:** pieces worn without the frame (Soon, above), clipping with bulky hardware, several on-hit effects on one piece (`docs/mod-description.md`).
 
 ## Not doing
 
