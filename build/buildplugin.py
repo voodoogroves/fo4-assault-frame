@@ -129,7 +129,7 @@ HAND_ADDONS = {h: (HANDS_ADDON + h - 1 if h in HAND_MODELS else WETSUIT_GLOVES) 
 # game 2026-12-09). The hand mods ADD their tier (1 to 4); a waist mod adds 4 x its number, so a hand plus waist w lands on hand + 4w. Each such index lists a combined hand-and-waist addon (writewaist.py).
 # Rounds so far (step 3): Hydraulic Waist, Primal Waist, Factory Storage Waist, Primal Storage Waist. Ids: attach point F73, keyword F75, waist mods from FC0 (omods +0..4, loose +8.., recipes +0x10..), combined addons 0x9F0 + 4 (w - 1) + (h - 1).
 AP_WAIST, MA_WAIST, WAIST_BASE = OWN + 0xF73, OWN + 0xF75, OWN + 0xFC0
-WAIST_NAMES = ("No Waist", "Hydraulic Waist", "Primal Waist", "Factory Storage Waist", "Primal Storage Waist")                      # waist 0 (the default, adds nothing) and 1; the rest come one round each
+WAIST_NAMES = ("Standard Torso", "Hydraulic Waist", "Primal Waist", "Factory Storage Waist", "Primal Storage Waist", "Novatron Torso")                      # waist 0 (the default, adds nothing) and 1; the rest come one round each
 WAIST_MODEL_WORDS = {1: "HydraWaist", 2: "PrimalWaist", 3: "FactoryStorageWaist", 4: "PrimalStorageWaist"}                              # waist -> the model name's word (writewaist.WAISTS)
 COMBO_ADDONS = OWN + 0x9F0
 WAIST_ADDONS = {h + 4 * w: COMBO_ADDONS + 4 * (w - 1) + h - 1 for w in WAIST_MODEL_WORDS for h in range(1, 5)}      # look index -> the combined addon
@@ -589,7 +589,8 @@ def hand_records():
     return [keyword(AP_HANDS, "ap_Assault_Hands", 2, "Hand Armor"), keyword(MA_HANDS, "ma_Assault_Hands", 5)], omods, miscs, cobjs
 
 
-WAIST_KITS = {1: ("Hydraulic", 3), 2: ("Primal", 4), 3: ("Factory Storage", 15), 4: ("Primal Storage", 16)}      # waist option -> (its row in docs/values.md, "Waist", and the kit number kits.EXTRAS uses for piece 6)
+WAIST_KITS = {1: ("Hydraulic", 3), 2: ("Primal", 4), 3: ("Factory Storage", 15), 4: ("Primal Storage", 16), 5: ("Novatron", 17)}
+WAIST_LOOK = {5: 0}                      # 1.3: the Novatron Torso draws the frame's own waist (the base-armour shape), so it adds nothing to the AddonIndex; the other options add 4 x their number      # waist option -> (its row in docs/values.md, "Waist", and the kit number kits.EXTRAS uses for piece 6)
 
 
 def waist_records():
@@ -600,12 +601,12 @@ def waist_records():
     for i, name in enumerate(WAIST_NAMES):
         edid_ = "AssaultWaist_%d" % i
         if i == 0:
-            props, desc, parts = [], "The frame's own waist.", []
+            props, desc, parts = [], "The frame's own waist. Fits all the waist options; the Novatron Torso is the one that locks it.", []
         else:
             key, kit = WAIST_KITS[i]
             row = table[("Waist", key)]
             carry = kits.EXTRAS.get((6, kit), (0, 0.0, 0.0))[0]
-            props = [p_int(7, 2, 4 * i)] + ([p_pair(10, kits.CARRY_WEIGHT_AV, float(carry))] if carry else []) \
+            props = [p_int(7, 2, 4 * WAIST_LOOK.get(i, i))] + ([p_pair(10, kits.CARRY_WEIGHT_AV, float(carry))] if carry else []) \
                 + ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else []) + ([p_pair(9, RADIATION, float(row["rr"]))] if row["rr"] else []) \
                 + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
             desc = model_description(row["effect"], carry, 0, 0, key, "Waist")
@@ -615,7 +616,7 @@ def waist_records():
             sub("DATA", omod_data(AP_WAIST, props)), sub("MNAM", struct.pack("<I", MA_WAIST)), sub("LNAM", struct.pack("<I", WAIST_BASE + 8 + i))])))
         miscs.append(loose_mod(WAIST_BASE + 8 + i, edid_, "%s (Frame Waist)" % name))
         cobjs.append(record("COBJ", WAIST_BASE + 0x10 + i, b"".join([text("EDID", "co_" + edid_)] + parts + [sub("CNAM", struct.pack("<I", WAIST_BASE + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
-    return [keyword(AP_WAIST, "ap_Assault_Waist", 2, "Waist"), keyword(MA_WAIST, "ma_Assault_Waist", 5)], omods, miscs, cobjs
+    return [keyword(AP_WAIST, "ap_Assault_Waist", 2, "Torso"), keyword(MA_WAIST, "ma_Assault_Waist", 5)], omods, miscs, cobjs
 
 
 # ---- the linings: vanilla's metal armor lining mods, cloned in our own slots (the effects players already know) ----

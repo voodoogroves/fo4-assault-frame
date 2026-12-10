@@ -121,6 +121,7 @@ The **starting values are the robot workbench's own** (owner, 2026-12-06: "to st
 | Waist | Primal | 5 | 0 | | 3.5 | | Improves Damage Resistance. Reduces carrying capacity. | | 2 steel, 1 screws, 2 copper | none | Wasteland | 15 |  |
 | Waist | Factory Storage | 4 | 2 | | 3.5 | | Improves Damage and Energy Resistance. Increases carrying capacity. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber, 3 cloth | Armorer 1 | none | 15 | verified against the part's own enchantment |
 | Waist | Primal Storage | 5 | 0 | | 4 | | Improves Damage Resistance. Increases carrying capacity. | | 2 steel, 1 screws, 2 copper, 3 cloth | none | Wasteland | 15 | verified against the part's own enchantment |
+| Waist | Novatron | 4 | 2 | | 2.5 | | Improves Damage and Energy Resistance. | | 4 steel, 2 ceramic, 2 adhesive, 3 rubber | none | Nuka-World | 15 | 1.3 round 5: the frame's Torso slot (the waist renamed); looks like the frame's own waist; Factory's numbers for now. Gated on co_DLC04Bot_Torso_Nukatron_Global |
 
 ## Every hand (1.1)
 
