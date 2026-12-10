@@ -19,7 +19,7 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x04000800 a
   0x810..0x812  the frame's built-in body mod: attach point 810, mod association keyword 811, the mod (OMOD) 812 (+2 Strength; no loose mod, so it cannot be removed)
   0x813..0x81F  the frame's module slot: attach point 813, modules 814..817 (Null, Tesla Coils, Radiation Coils, Infiltration Systems), their loose mods 818..81B, recipes 81C..81F
   0x830..0x84F  paint mods (18 of 32),   0x850..0x86F  their recipes
-  0x880..0x8FF  reserved: built-in effects (the 0.8 hit effects came from here; not built)
+  0x880..0x8FF  built-in effects: 0x89B..0x89D the Novatron set perk, effect and enchantment (1.3); the rest reserved
   0x900..0x9DF  piece addons: 32 per piece (piece p at 0x900 + 0x20 * p, kit k at + k)
   0xA00..0xAFF  lining mods,  0xB00..0xBFF their loose mods,  0xC00..0xCFF their recipes (52 of 256 each)
   0xD00..0xF2F  pieces: 0x50 per piece (piece p at 0xD00 + 0x50 * p): +0 ARMO, +1 model attach point, +2 model mod keyword, +3 piece recipe,
@@ -29,7 +29,7 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x04000800 a
   0xF72, 0xF74  the frame's Hand Armor slot (1.1): attach point F72, mod keyword F74; 0xF80..0xF97 its hand mods (omods +0..7, loose mods +8..F, recipes +0x10..0x17)
   0x9E0..0x9E3  the hand tiers' own addons (one per tier that has a model of its own)
   0xFA0..0xFBF  the Hydraulic Hand's own paint swaps (MSWP, one per paint at 0xFA0 + the paint's place in PAINTS; handpaint.py)
-  0xF76..0xF7F, 0xF98..0xF9F  free
+  0xF76 free, 0xF77..0xF7D Novatron set keywords (1.3), 0xF7E..0xF7F, 0xF98..0xF9F  free
 """
 import os
 import struct
@@ -149,6 +149,11 @@ BIG_LEAGUES = 0x0004A0B5
 # Hydraulic chest takes 0.8's delivery instead: our own perk (entry point 51, apply combat hit spell, melee weapons) and hit spell holding vanilla's legendary Staggering effect (the melee entry of
 # `0023AD16`, magnitude 4) at the robot's 15% chance. ids: spell 0x897, perk 0x898, add-perk effect 0x899, enchantment 0x89A.
 STAGGER_SPELL, STAGGER_PERK, STAGGER_MGEF, STAGGER_ENCH = OWN + 0x897, OWN + 0x898, OWN + 0x899, OWN + 0x89A
+# 1.3 Novatron set bonus: a hidden perk (x1.25 damage) given by the Novatron Torso's enchantment, live only while all seven set keywords are worn: one per Novatron piece (0xF77 + piece 0..5) and the torso (0xF7D)
+NOVA_PERK, NOVA_MGEF, NOVA_ENCH = OWN + 0x89B, OWN + 0x89C, OWN + 0x89D
+NOVA_SET_KW, NOVA_TORSO_KW = OWN + 0xF77, OWN + 0xF7D
+NOVA_DAMAGE = 1.25
+WORN_HAS_KEYWORD = 682
 HIT_SPELL, LEGENDARY_STAGGER, HAS_KEYWORD = 0x0014615A, 0x0023AD16, 560
 STAGGER_OWN = os.environ.get("ASSAULT_STAGGER_OWN", "0") == "1"      # off: the Hydraulic chest uses the robot's own stagger rung (one perk and spell for every rider). On: our own chain below, which worked on a clean save at 100% (2026-12-06); kept as the fallback.
 STAGGER_CHANCE = float(os.environ.get("ASSAULT_STAGGER_CHANCE", "15"))      # 15 is the robot's; a test build sets 100 to see whether the effect fires at all
@@ -321,6 +326,24 @@ def melee_records():
             text("EDID", "AssaultMeleeEnch" + side), sub("OBND", bytes(12)), text("FULL", "Arm melee damage"), sub("ENIT", vanilla[ADD_PERK_ENCH]["ENIT"]),
             sub("EFID", struct.pack("<I", MELEE_MGEFS[n])) + sub("EFIT", struct.pack("<fII", 0.0, 0, 0))])))
     return perks, mgefs, enchs
+
+
+def novatron_records():
+    """(keywords, perk, mgef, ench): the Novatron set bonus. The perk is Big Leagues' own damage entry (entry point 35, multiply) with its weapon conditions replaced by WornHasKeyword on the attacker tab, one per set part."""
+    want = {ADD_PERK_EFFECT, ADD_PERK_ENCH}
+    vanilla = {fid: dict(subs) for sig, fid, subs in records(str(GAME), {"MGEF", "ENCH"}) if fid in want}
+    kw = lambda k: sub("CTDA", struct.pack("<B3xfH2xIIIIi", 0, 1.0, WORN_HAS_KEYWORD, k, 0, 0, 0, -1))
+    parts = [NOVA_SET_KW + p for p in range(6)] + [NOVA_TORSO_KW]
+    perk = record("PERK", NOVA_PERK, b"".join([
+        text("EDID", "AssaultNovatronSetPerk"), text("FULL", "Novatron Set: Damage"), text("DESC", "The full Novatron set: +25% damage."), sub("DATA", bytes.fromhex("0000010001")),
+        sub("PRKE", bytes.fromhex("020000")), sub("DATA", bytes.fromhex("230303")), sub("PRKC", b"\x00")] + [kw(k) for k in parts]
+        + [sub("EPFT", b"\x01"), sub("EPFB", bytes(2)), sub("EPFD", struct.pack("<f", NOVA_DAMAGE)), sub("PRKF", b"")]))
+    mgef = record("MGEF", NOVA_MGEF, b"".join([text("EDID", "AssaultNovatronAddPerk"), text("FULL", "Novatron set damage"),
+                                               sub("DATA", vanilla[ADD_PERK_EFFECT]["DATA"].replace(struct.pack("<I", VANILLA_PERK), struct.pack("<I", NOVA_PERK))), sub("SNDD", b""), sub("DNAM", bytes(4))]))
+    ench = record("ENCH", NOVA_ENCH, b"".join([text("EDID", "AssaultNovatronSetEnch"), sub("OBND", bytes(12)), text("FULL", "Novatron set damage"), sub("ENIT", vanilla[ADD_PERK_ENCH]["ENIT"]),
+                                               sub("EFID", struct.pack("<I", NOVA_MGEF)), sub("EFIT", struct.pack("<fII", 0.0, 0, 0))]))
+    kws = [keyword(NOVA_SET_KW + p, "ma_Assault_NovatronSet%d" % p, 5) for p in range(6)] + [keyword(NOVA_TORSO_KW, "ma_Assault_NovatronTorso", 5)]
+    return kws, perk, mgef, ench
 
 
 def body_records():
@@ -563,7 +586,7 @@ def piece_records():
                 + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
             omods.append(record("OMOD", base + 0x08 + k, b"".join([
                 text("EDID", "AssaultPiece%s_%s" % (short, model)), text("FULL", name), text("DESC", desc),
-                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)] if not (STAGGER_OWN and av == "stagger")] if RIDER_TEST and (p, k) in kits.RIDERS else []) + numbers)), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
+                sub("DATA", omod_data(ap, [p_int(7, 0, k + 1), p_form(3, marker_id(name))] + ([p_form(3, NOVA_SET_KW + p)] if name == "Novatron" else []) + ([p_form(0, RIDER_ENCH)] + [p_pair(10, RIDER_AV[av], float(points)) for av, points in kits.RIDERS[(p, k)] if not (STAGGER_OWN and av == "stagger")] if RIDER_TEST and (p, k) in kits.RIDERS else []) + numbers)), sub("MNAM", struct.pack("<I", ma)), sub("LNAM", struct.pack("<I", base + 0x20 + k))])))
             miscs.append(loose_mod(base + 0x20 + k, "AssaultPiece%s_%s" % (short, model), "%s (%s Armor Model)" % (name, label)))
             if (p, k) not in kits.HIDDEN:
               cobjs.append(record("COBJ", base + 0x38 + k, b"".join([      # the workbench lists a piece only if its model mods have a recipe: the robot workbench's own materials, perks and unlock (docs/values.md)
@@ -609,6 +632,8 @@ def waist_records():
             props = [p_int(7, 2, 4 * WAIST_LOOK.get(i, i))] + ([p_pair(10, kits.CARRY_WEIGHT_AV, float(carry))] if carry else []) \
                 + ([p_int(6, 2, row["dr"])] if row["dr"] else []) + ([p_pair(9, ENERGY, float(row["er"]))] if row["er"] else []) + ([p_pair(9, RADIATION, float(row["rr"]))] if row["rr"] else []) \
                 + ([p_float(4, 2, row["weight"])] if row["weight"] else []) + ([p_int(5, 2, row["value"])] if row["value"] else [])
+            if key == "Novatron":
+                props += [p_form(3, NOVA_TORSO_KW), p_form(0, NOVA_ENCH)]
             desc = model_description(row["effect"], carry, 0, 0, key, "Waist")
             parts = ([recipe_parts(row)] if row["materials"] else []) + recipe_gates(row)
         omods.append(record("OMOD", WAIST_BASE + i, b"".join([
@@ -713,8 +738,9 @@ def build():
     w_kws, w_omods, w_miscs, w_cobjs = waist_records()
     h_kws, h_omods, h_miscs, h_cobjs = h_kws + w_kws, h_omods + w_omods, h_miscs + w_miscs, h_cobjs + w_cobjs
     s_spell, s_perk, s_mgef, s_ench = stagger_records() if STAGGER_OWN else (None, None, None, None)
+    nv_kws, nv_perk, nv_mgef, nv_ench = novatron_records()
     r_mgefs, r_ench = rider_records() if RIDER_TEST else ([], None)
-    groups = [("MSWP", hand_paint_swaps()), ("KYWD", [category_keyword()] + pa_kws + b_kws + c_kws + l_kws + p_kws + n_kws + h_kws), ("INNR", [n_innr]), ("SPEL", [s_spell] if s_spell else []), ("PERK", m_perks + ([s_perk] if s_perk else [])), ("MGEF", r_mgefs + m_mgefs + ([s_mgef] if s_mgef else [])), ("ENCH", ([r_ench] if r_ench else []) + m_enchs + [stealth_ench()] + ([s_ench] if s_ench else [])), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
+    groups = [("MSWP", hand_paint_swaps()), ("KYWD", [category_keyword()] + pa_kws + nv_kws + b_kws + c_kws + l_kws + p_kws + n_kws + h_kws), ("INNR", [n_innr]), ("SPEL", [s_spell] if s_spell else []), ("PERK", [nv_perk] + m_perks + ([s_perk] if s_perk else [])), ("MGEF", [nv_mgef] + r_mgefs + m_mgefs + ([s_mgef] if s_mgef else [])), ("ENCH", [nv_ench] + ([r_ench] if r_ench else []) + m_enchs + [stealth_ench()] + ([s_ench] if s_ench else [])), ("ARMO", [f_armo] + p_armos), ("ARMA", f_armas + p_armas),
               ("OMOD", [b_omod] + c_omods + pa_omods + l_omods + p_omods + h_omods), ("MISC", c_miscs + l_miscs + p_miscs + h_miscs), ("COBJ", [base_recipe()] + c_cobjs + pa_cobjs + l_cobjs + p_cobjs + h_cobjs)]
     # one id, one record: a collision would silently overwrite a record in game
     seen = {}
