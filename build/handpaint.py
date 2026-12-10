@@ -30,23 +30,37 @@ HAND_PAINT = {
 SWAP_FROM = "assaultron-armor\\HandMetal.BGSM"            # what the metal shape names (the nif says Materials\ in front; the swap record does not, as the vanilla ones)
 
 
+WASTE_SWAP_FROM = "Actors\\Robot\\WastelandRobotKit.BGSM"         # the Wasteland kit's material (the guards': the nif says Materials\\Actors\\Robot\\WAstelandRobotKit.BGSM)
+WASTE_SWAP_TO = "assaultron-armor\\HandPaint\\NovatronWasteland.BGSM"
+
+
 def swap_to(name):
     return "assaultron-armor\\HandPaint\\%s.BGSM" % name
 
 
-def drop_top_mip(data):
-    """A 2048 BC1 DDS (DX10 header) as a 1024 one: the first mip cut off."""
+def drop_top_mip(data, bc3=False):
+    """A 2048 BC1 (or BC3) DDS (DX10 header) as a 1024 one: the first mip cut off."""
     w = struct.unpack_from("<I", data, 16)[0]
-    if w != 2048 or struct.unpack_from("<I", data, 128)[0] not in (71, 72):
-        raise SystemExit("FAIL: the Mechanist diffuse is not the 2048 BC1 expected")
+    if w != 2048 or struct.unpack_from("<I", data, 128)[0] not in ((77, 78) if bc3 else (71, 72)):
+        raise SystemExit("FAIL: the diffuse is not the 2048 %s expected" % ("BC3" if bc3 else "BC1"))
+    per = 16 if bc3 else 8
     head = bytearray(data[:M.HEADER])
-    struct.pack_into("<IIII", head, 12, 1024, 1024, 1024 * 1024 // 2, 0)       # height, width, linear size, depth
+    struct.pack_into("<IIII", head, 12, 1024, 1024, 1024 * 1024 // 16 * per, 0)       # height, width, linear size, depth
     struct.pack_into("<I", head, 28, struct.unpack_from("<I", head, 28)[0] - 1)
-    return bytes(head) + data[M.HEADER + 2048 * 2048 // 2:]
+    return bytes(head) + data[M.HEADER + 2048 * 2048 // 16 * per:]
 
 
-def with_diffuse(bgsm, new):
-    old = b"DLC01/Armor/Mechanist/Mechanist_d.dds"
+def recolour_bc3(data, gains):
+    """recolour_bc1 for a BC3 texture: the colour half of each 16 byte block is recoloured, the alpha half kept."""
+    body = data[M.HEADER:]
+    alpha = [body[o:o + 8] for o in range(0, len(body), 16)]
+    colour = b"".join(body[o + 8:o + 16] for o in range(0, len(body), 16))
+    out, _ = M.recolour_bc1(data[:M.HEADER] + colour, gains)
+    out = out[M.HEADER:]
+    return data[:M.HEADER] + b"".join(alpha[i] + out[8 * i:8 * i + 8] for i in range(len(alpha)))
+
+
+def with_diffuse(bgsm, new, old=b"DLC01/Armor/Mechanist/Mechanist_d.dds"):
     a = struct.pack("<I", len(old) + 1) + old + b"\0"
     if bgsm.count(a) != 1:
         raise SystemExit("FAIL: the diffuse path is not in the Mechanist material exactly once")
@@ -84,6 +98,15 @@ def main():
         out, swapped = M.recolour_bc1(data, (tuple(w * DIM for w in want), 0.299 * have[0] + 0.587 * have[1] + 0.114 * have[2]))
         open(os.path.join(tex, "HandPaint", name + "_d.dds"), "wb").write(drop_top_mip(out))
         open(os.path.join(mat, "HandPaint", name + ".BGSM"), "wb").write(with_diffuse(bgsm, "assaultron-armor/HandPaint/%s_d.dds" % name))
+    # 1.3: the Primal and Sinister guards (and any Wasteland-kit plating) use the Wasteland robot kit's material, which the Novatron paint's own swap does not name: it stayed rusty yellow.
+    # A tinted copy in the Novatron hand colour, swapped in by buildplugin (WASTE_SWAP_FROM)
+    wsrc = os.path.join(extracted, "texcmp/textures/actors/sentrybot/wastelandrobotkit_d.dds")
+    wbgsm = open(os.path.join(extracted, "matcmp/materials/actors/robot/wastelandrobotkit.bgsm"), "rb").read()
+    whave = M.mean_colour(wsrc, 16)
+    wdata = open(wsrc, "rb").read()
+    wout = recolour_bc3(wdata, (HAND_PAINT["Novatron"], 0.299 * whave[0] + 0.587 * whave[1] + 0.114 * whave[2]))
+    open(os.path.join(tex, "HandPaint", "NovatronWasteland_d.dds"), "wb").write(drop_top_mip(wout, True))
+    open(os.path.join(mat, "HandPaint", "NovatronWasteland.BGSM"), "wb").write(with_diffuse(wbgsm, "assaultron-armor/HandPaint/NovatronWasteland_d.dds", b"Actors/SentryBot/WastelandRobotKit_d.dds"))
     print("  hand paint: %d colours (texture mean %.0f %.0f %.0f) in Textures and Materials/assaultron-armor/HandPaint" % (len(HAND_PAINT), *have))
 
 
