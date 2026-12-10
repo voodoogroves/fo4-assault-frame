@@ -403,7 +403,7 @@ def main():
         # a model that names these is never repainted (docs/v1.3.md).
         suffix = name[len("AssaultPlate"):]
         if suffix in NOVATRON_MATERIAL:
-            nova = [dict(it, material=NOVATRON_MATERIAL[suffix]) for it in items]
+            nova = items      # 1.3: the same plates as Factory, base materials, so every paint reaches them (the white and gold come from the Novatron Paint)
             WF.write_piece(body_nif, nova, "AssaultNovatron" + suffix, os.path.join(outdir, "AssaultNovatron%s.nif" % suffix))
 
 

@@ -29,7 +29,7 @@ Id layout (light plugin: object ids 0x800 to 0xFFF, written here as 0x04000800 a
   0xF72, 0xF74  the frame's Hand Armor slot (1.1): attach point F72, mod keyword F74; 0xF80..0xF97 its hand mods (omods +0..7, loose mods +8..F, recipes +0x10..0x17)
   0x9E0..0x9E3  the hand tiers' own addons (one per tier that has a model of its own)
   0xFA0..0xFBF  the Hydraulic Hand's own paint swaps (MSWP, one per paint at 0xFA0 + the paint's place in PAINTS; handpaint.py)
-  0xF76 frame-only paint keyword (1.3 test); 0xF77..0xF7F, 0xF98..0xF9F  free
+  0xF76..0xF7F, 0xF98..0xF9F  free
 """
 import os
 import struct
@@ -88,13 +88,11 @@ PAINTS = (("Original", "Original Finish", None, "Default; dark weathered metal."
           ("Aqua", "Aqua Paint", 0x00AE33, ""),
           # 1.3 round 3: the Nuka-World Assaultron's own swap (`DLC04Spacebots`, DLCNukaWorld.esm, our fourth master 03): the frame body and the Factory plates take it; the Novatron pieces name the
           # materials directly and the other kits use other materials, so it does not reach them. A full form id (the robot paints are ids inside DLCRobot.esm).
-          ("Novatron", "Novatron Paint", 0x030170C3, "The Nuka-World Assaultron's gold, on the frame."),
-          ("NovatronPlate", "Novatron Paint", 0x030170C3, "The Nuka-World Assaultron's white, on Factory plates."))
+          ("Novatron", "Novatron Paint", 0x030170C3, "The Nuka-World Assaultron's look: the frame and the plates."))
 
 # ---- ids (see the layout in the docstring) ----
 FRAME_ARMO, FRAME_BODY_ARMA, BASE_RECIPE = OWN + 0x800, OWN + 0x801, OWN + 0x802
 AP_PAINT, MA_PAINT = OWN + 0x808, OWN + 0x809
-KW_FRAME_ONLY = OWN + 0xF76                       # on the frame alone (1.3 test): lets a paint list on the frame and not on the pieces
 AP_CHEST, AP_LARM, AP_RARM, AP_LLEG, AP_RLEG = (OWN + 0x80A + i for i in range(5))
 AP_BODY, MA_BODY, OMOD_BODY = OWN + 0x810, OWN + 0x811, OWN + 0x812      # the frame's built-in body mod (+2 Strength): attach point, mod association keyword, the mod
 AP_CHASSIS = OWN + 0x813                                  # the frame's module slot (owner, 2026-12-06): Null, Tesla Coils, Radiation Coils, Infiltration Systems (later)
@@ -399,7 +397,7 @@ def frame_records():
     """(keywords, armo, armas): the bare frame. Its body addon is the robot body (slot 33, first person: forearms only); the gloves are Far Harbor's own."""
     body = addon(FRAME_BODY_ARMA, "AssaultFrameBodyAddon", 1 << 3, "AssaultChassis", True)
     value, weight, rating, rad = FRAME_STATS
-    kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_BODY, MA_HANDS, KW_FRAME_ONLY) + (MA_WAIST,)
+    kws = (OBJECT_TYPE_ARMOR, MA_PAINT, MA_BODY, MA_HANDS) + (MA_WAIST,)
     armo = record("ARMO", FRAME_ARMO, b"".join([
         text("EDID", "AssaultFrameModular"), sub("OBND", BOUNDS), sub("PTRN", struct.pack("<I", PREVIEW)), text("FULL", "Assaultron Frame"),
         text("MOD2", FRAME_GROUND), sub("BOD2", struct.pack("<I", wetsuit_slots())), sub("RNAM", struct.pack("<I", HUMAN)),
@@ -417,18 +415,9 @@ def frame_records():
     return [], armo, [body] + hand_armas + combo_armas
 
 
-# 1.3 test: a paint's target keywords (the mod's MNAM); default is every piece and the frame. "Novatron" lists on the frame alone, "NovatronPlate" on the pieces that have the Factory model.
-def paint_targets(edid_):
-    if edid_ == "Novatron":
-        return (KW_FRAME_ONLY,)
-    if edid_ == "NovatronPlate":
-        return (marker_id("Factory"),)
-    return (MA_PAINT,)
-
-
 def paint_records():
     """The paint keywords, the 18 paint mods (a material swap each) and their free recipes."""
-    kws = [keyword(AP_PAINT, "ap_Assault_Paint", 2, "Paint"), keyword(MA_PAINT, "ma_Assault_Paint", 5), keyword(KW_FRAME_ONLY, "ma_Assault_FrameOnly", 5)]
+    kws = [keyword(AP_PAINT, "ap_Assault_Paint", 2, "Paint"), keyword(MA_PAINT, "ma_Assault_Paint", 5)]
     omods, cobjs = [], []
     for i, (edid_, name, mswp, desc) in enumerate(PAINTS):
         props = []
@@ -438,7 +427,7 @@ def paint_records():
             props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", MSWP_HAND + i, 441) + bytes(4))      # the Hydraulic Hand's metal in the same colour (our own swap; the robot's swaps do not reach its material)
         omods.append(record("OMOD", OMOD_PAINT + i, b"".join([
             text("EDID", "AssaultPaint_" + edid_), text("FULL", name), text("DESC", desc or "%s, as the robot workbench." % name),
-            sub("DATA", omod_data(AP_PAINT, props)), sub("MNAM", struct.pack("<%dI" % len(paint_targets(edid_)), *paint_targets(edid_)))])))
+            sub("DATA", omod_data(AP_PAINT, props)), sub("MNAM", struct.pack("<I", MA_PAINT))])))
         cobjs.append(record("COBJ", COBJ_PAINT + i, b"".join([
             text("EDID", "co_AssaultPaint_" + edid_), sub("DESC", bytes(4)),     # free, as the robot workbench and power armor paints are
             sub("CNAM", struct.pack("<I", OMOD_PAINT + i)), sub("INTV", struct.pack("<HH", 1, 0))])))
