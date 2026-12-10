@@ -420,9 +420,9 @@ def frame_records():
 # 1.3 test: a paint's target keywords (the mod's MNAM); default is every piece and the frame. "Novatron" lists on the frame alone, "NovatronPlate" on the pieces that have the Factory model.
 def paint_targets(edid_):
     if edid_ == "Novatron":
-        return (MA_PAINT, KW_FRAME_ONLY)
+        return (KW_FRAME_ONLY,)
     if edid_ == "NovatronPlate":
-        return (MA_PAINT, marker_id("Factory"))
+        return (marker_id("Factory"),)
     return (MA_PAINT,)
 
 
