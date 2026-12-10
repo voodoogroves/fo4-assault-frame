@@ -2,6 +2,10 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-10: 1.3 rounds 1 to 3 (replaced in the handoff)
+
+- **1.3 = the Novatron Factory tier** (owner, 2026-12-09), branch `feature/v1.3-novatron`, PR #52, spec `docs/v1.3.md`. **Rounds 1 to 3 built, installed and played (2026-12-09):** the Novatron kit (`kits.py`, all six pieces, Factory's 4 / 2 for now, gate `co_DLC04Bot_Torso_Nukatron_Global` as the "Nuka-World" unlock), `DLCNukaWorld.esm` as the fourth master (`OWN` is 04), and a "Novatron Paint" (`DLC04Spacebots` `030170C3`, the 19th paint). Played: the pieces list and look right and no paint changes them. **Finding (screenshot): the white plates are the pieces, the gold is the frame body, so the Novatron look needs the paint on the frame.** The back's antenna took gold from the paint. **Open (owner is thinking):** whether Factory plates plus the Novatron paint look the same as the Novatron pieces (if so the kit adds the gate, paint-proofing and the tier's numbers, not a new look), and whether to rethink the plan. Later rounds: the tier's own numbers and perks, release text.
+
 ## 2026-12-09, 1.2 planned, then built
 
 Before the 1.2 work the handoff said: 1.2 needs a spec first, with the released Waist piece kept and retired from recipes. The owner chose to drop the piece instead (decisions, 2026-12-09), the two-slot test passed, and 1.2 was built (see the handoff).
