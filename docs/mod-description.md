@@ -1,6 +1,6 @@
-# assaultron-armor: mod description (1.3 draft)
+# assaultron-armor 1.3
 
-**Version 1.3.** Written for the people who will download the mod. Facts tagged "check" in square brackets need confirming before upload; the mod is called **assaultron-armor**. What changed in each version is in [`release-notes.md`](release-notes.md).
+**Version 1.3.** What changed in each version is in the release notes.
 
 ## What it is
 
@@ -23,21 +23,21 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 
 ## Getting started
 
-- Craft the frame and  pieces at a **Chemistry Station**, in the **MISC - ASSAULTRON ARMOR** tab. All pieces need the Automatron unlock for the piece, including the base frame (Assaultron unlock), should cost what the robot piece costs on the Robot Workbench. Everything unlocks at the end of Automatron. **To skip that** (or if you never played Automatron): the gate is the robot mod unlocks; you can use something like the Cheat Terminal that unlocks all robot mods (tested on PlayStation) to fastpath. The perk requirements (Armorer and so on) still apply. 
+- Craft the frame and pieces at a **Chemistry Station**, in the **MISC - ASSAULTRON ARMOR** tab. All pieces need the Automatron unlock for the piece, including the base frame (Assaultron unlock), should cost what the robot piece costs on the Robot Workbench. Everything unlocks at the end of Automatron. **To skip that** (or if you never played Automatron): the gate is the robot mod unlocks; you can use something like the Cheat Terminal that unlocks all robot mods (tested on PlayStation) to fastpath. The perk requirements (Armorer and so on) still apply. 
 - Once the base pieces are created, they can be modified at the armor workbench. Recipes cost what the robot workbench charges for that part, with the same perks and unlock requirements. 
 - Tesla Coils, Radiation Coils and Infiltration Systems are crafted at the armor workbench, on the frame, with the robot torso mods' recipes (Infiltration borrows the Stealth Field recipe).
 
 ## What the pieces do
 
-- **Base frame**  gives +2 Strength, 10 damage and energy resistance, 500 radiation resistance (a damaged Hazmat Suit's value) and 25 poison resistance. Assaultrons are immune to radiation and poison, but that seemed too much; I may  adjust in later versions based on feedback.
-- - **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger (unconfirmed, see Known issues). Every model's description says what it adds, with the numbers.
-- **Hands.** The frame has a **Hand Armor** slot at the armor workbench; each option replaces both of the frame's hands and adds the robot's own hand armor numbers for the pair:
+- **Base frame** gives +2 Strength, 10 damage and energy resistance, 500 radiation resistance (a damaged Hazmat Suit's value) and 25 poison resistance. Assaultrons are immune to radiation and poison, but that seemed too much; I may adjust in later versions based on feedback.
+- **Resistance, weight and effects** are from the robot parts' values: damage and energy resistance per piece, melee targets bleed / are irradiated / are poisoned on the spiked, toxic and noxious plates, Voltaic's extra energy damage, Hydraulic's chance to stagger (unconfirmed, see Known issues). Every model's description says what it adds, with the numbers.
+- **Hands.** The frame has a **Hand Armor** slot at the armor workbench; each option replaces both of the frame's hands and adds the robot's own hand armor numbers for the pair. The options are Factory Hand (the default), Primal Hand, Sinister Hand and Hydraulic Hand.
 - **Torso and waist.** The frame has a **Torso** slot at the armor workbench (the waist slot): **Standard Torso** (the default), Hydraulic, Primal, Factory Storage, Primal Storage or Novatron.
 - **Novatron (needs Nuka-World).** A set built on the Factory plates: six Novatron pieces (chest, back, both arms, both legs) and the **Novatron Torso** on the frame. Each gives increased ER/DR and needs the Nuka-World robot-part unlock. The whole set (six pieces and the Novatron Torso) gives **+25% damage** (you need to equip all Novatron pieces to get this bonus). You can paint them other colors; they are essentially the factory shape but a later-level boost. 
 
 ## Known issues
 
-- The Primal and Sinister guards are on the **right** forearm only (the left has the Pip-Boy). Hydraulic Hand has no tube on the left arm: it clipped through the Pip-Boy. On Hydraulic Hand the back of the hand stays gunmetal in every paint color.
+- The Primal and Sinister guards are on the **right** forearm only (the left has the Pip-Boy). Hydraulic Hand has no bracer on the left arm: it clipped through the Pip-Boy. On Hydraulic Hand the back of the hand stays gunmetal in every paint color.
 - Idle and some weapon animations can clip through the bulkier hardware; there is no fix, just an FYI. Many of the frames and pieces are big and bulky.
 - Pieces can be worn without the frame; they then sit over your own body. Some of the Wasteland plates look fine that way because they are kinda honking big; the Factory, Actuated, Hydraulic and Voltaic legs look worst. Later version I may put in a script to hard-require the underarmor be equipped - but I wanted to test this look and behavior on my PlayStation first. 
 - The frame replaces the body slot, so other body armor does not layer with it well, and will clip / look funky. 
@@ -48,7 +48,7 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
 
 ## Please tell me what you think
 
-Things I'd like other player's opinoins on
+Things I'd like other players' opinions on
 
 1. **Locking the pieces to the frame** underarmor, or leaving them usable over other underarmors. Refitting other armors on top of the Assaultron body, while fun, would be tedious. I am considering a small mechanic that helps activate the on/off capability lock.
 2. **Keeping or dropping the armor linings** (Weighted, Strengthened, Dense, Pocketed, Deep Pocketed, Lighter Build, Ultra-Light Build and the rest). Some may be too strong; however some may be necessary to really deal with weight in survival. 

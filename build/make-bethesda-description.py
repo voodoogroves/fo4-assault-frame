@@ -12,8 +12,8 @@ out = ["INITIAL PLAYSTATION RELEASE: I build and test on a PC (Steam Deck) and c
 for k in ['What it is', 'What you need', 'Getting started', 'What the pieces do', 'Known issues', 'Please tell me what you think', 'Permissions and credits']:
     body = plain(secs[k])
     if k == 'What you need':
-        body = re.sub(r"\s*\(the plugin.s masters are[^)]*\)", '', body).replace(' No script extender.', '')
-        body = body.replace('- No scripts and no other mods. A light plugin (ESL-flagged); it adds no Papyrus.', '- No scripts and no other mods needed.')
+        body = re.sub(r";\s*the plugin.s masters are[^)]*\)", ')', body).replace(' No script extender.', '')
+        body = body.replace('- No scripts and no other mods. A light plugin (ESL-flagged); no Papyrus.', '- No scripts and no other mods needed.')
     out += [k.upper(), body, '']
 txt = '\n'.join(out).strip() + '\n'
 txt = txt.replace('THIS MATERIAL IS NOT MADE, GUARANTEED OR SUPPORTED BY ZENIMAX OR ITS AFFILIATES.', '').replace(' DLC .', ' DLC.').rstrip() + '\n'
