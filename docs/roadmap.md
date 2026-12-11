@@ -4,9 +4,9 @@ Owner, 2026-12-09: **each release is bounded to one concept**; versions are chea
 
 ## Now
 
-**1.3: the Novatron Factory tier** (owner, 2026-12-09; spec [`v1.3.md`](v1.3.md)). Not a paint: a real kit of six pieces on the Factory plate geometry with the Nuka-World Assaultron materials named in the model (so no paint changes them), gated on the Nuka-World robot-part unlock (`co_DLC04Bot_Torso_Nukatron_Global`). Requires all the DLCs (Rhodes `docs/decisions.md`, 2026-12-09). Pieces first, numbers and perks after. Branch `feature/v1.3-novatron`.
+**1.3: the Novatron Factory tier** (done, owner 2026-12-10; spec [`v1.3.md`](v1.3.md)). Six Novatron pieces on the Factory plate geometry (paintable; 14 DR / 8 ER; Armorer 4 + Robotics Expert 3; Nuka-World unlock), a Novatron Torso on the frame (the waist slot renamed Torso), the full-set +25% damage, and a cosmetic Novatron Paint that also tints the hands and guards.
 
-Earlier: 1.1 (hands) and 1.2 (waist) are built, played and tested; 1.1 is tagged `v1.1`, 1.2 is waiting for the owner's tag. Deploy is a separate step done when we release.
+Earlier: 1.1 (hands), 1.2 (waist) and 1.3 (Novatron) are built, played, tested and tagged. Deploy is a separate step done when we release.
 
 ## Soon
 
