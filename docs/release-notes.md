@@ -14,7 +14,9 @@ Newest first. One short section per version, a few lines each; add the next vers
 - Removed the Waist piece from the Chemistry Station; a Waist piece in a 1.0 save disappears on load. Install a waist on the frame instead.
 
 ## 1.1
-- Added a Hand Armor slot on the frame: Factory Hand (default), Primal Hand, Sinister Hand, Hydraulic Hand. Hydraulic Hand takes 16 paint colors. Hand armor values are now tied to this slot.
+- Added a Hand Armor slot on the frame: Factory Hand (default), Primal Hand, Sinister Hand, Hydraulic Hand. They should take all basic paint colors. Hand armor values are now tied to this slot.
+- Since the robot hand models and armor are all geared around non-human-like hands, I'm just using metal armor forearm for Primal, heavy metal fore arm (with the spike) for Sinister and the Mechanist gloves for Hydraulic.
+- The Hydraulic shows on the left hand, but not the wrist / fore-arm to leave room for the PipBoy. All of them show on the right arm. 
 - Known: the Primal and Sinister guards only show on the right forearm; Hydraulic has no bracer on the left arm. Gotta leave room for that PipBoy!
 
 ## 1.0 (2026-12-07): initial release
