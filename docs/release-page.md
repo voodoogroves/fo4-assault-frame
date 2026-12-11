@@ -8,8 +8,8 @@ The text and settings for the Nexus upload (draft 2026-12-07, version 1.0; updat
 |---|---|
 | Name | assaultron-armor |
 | Author | voodoogroves |
-| Version | 1.0 |
-| File | `assaultron-armor-1.0.zip` (about 5.5 MB; build and checksums in `docs/releases/1.0.md`) |
+| Version | 1.3 |
+| File | `assaultron-armor-1.3.zip` (about 16 MB; build and checksums in `docs/releases/1.3.md`) |
 | Requirement | All the DLCs (Automatron, Far Harbor, Nuka-World) |
 | AI tags | **AI-Generated Content** Scripts were written with Claude; No AI-generated media used - only in-game content |
 | AI training permission | Ask Me |

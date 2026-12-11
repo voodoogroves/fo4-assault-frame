@@ -2,6 +2,15 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-10: 1.4 put on hold (replaced the "Next: 1.4" section of the handoff)
+
+Old section, "Next: 1.4 = equip only with the frame, and lock out other armor":
+
+Owner's words (2026-12-09): the pieces refuse to wear without the frame, and other body armor does not layer over it. Not started: write `docs/v1.4.md` first (rounds, what is played), then a branch `feature/v1.4-...`.
+- **Needs a script; the mod has none today** (1.0's page text says it needs none: update the text). Base Papyrus has no F4SE: it cannot list worn items, but an item's `ActiveMagicEffect` (`OnEffectStart` on equip), `WornHasKeyword`, `IsEquipped` and `UnequipItem` work (Alexandria `fo4-modular-armor-mods`, "Testing riders: a Papyrus logger"). Look at `papyrus/Assault/RiderLog.psc` and `RiderProbe.psc` for a working pattern, and how `build/` compiles and ships them (`compile.sh`; the rider probe is NOT shipped).
+- Open questions for the spec: the frame carries `ma_Assault_*` keywords and slots 33 to 40; the pieces 41 to 45 and 56. Test what an engine-only answer (slot conflicts, an exclusion list) can do before writing a script. The pieces and the frame must still work with a cheat terminal's unlocks.
+- Not in 1.4: the other Later items in [`roadmap.md`](roadmap.md).
+
 ## 2026-12-10: handoff after 1.3 (state as of tag v1.3, replaced)
 
 - **1.3 (Novatron Factory tier) is done and tagged `v1.3`** (owner, 2026-12-10), branch `feature/v1.3-novatron`, PR #52 (open), spec `docs/v1.3.md`. Six paintable Novatron pieces (14 DR / 8 ER, Armorer 4 + Robotics Expert 3, level 44, Nuka-World unlock, priced from the vanilla Nukatron torso), the frame's Torso slot (waist renamed) with a Novatron Torso, the full-set +25% damage (hidden perk, seven worn keywords), and one cosmetic Novatron Paint that tints the frame gold, the plates white, the Hydraulic Hand and the Primal and Sinister guards cream-grey (guard swap names the Construction kit). Packaging dry run passed (2026-12-10, `docs/releases/1.3.md`, zip in `work/releases/1.3/`); release notes, mod description, release page and Bethesda description updated for 1.3 (factual edits only: the owner rewrites the page voice). Nothing uploaded.
