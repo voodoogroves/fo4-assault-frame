@@ -2,6 +2,20 @@
 
 History, newest first. **Not the current state**: read [`handoff.md`](handoff.md) for that. When a handoff is rewritten, the entries it no longer needs move here, dated, at the top. Nothing here is deleted; git history has the rest.
 
+## 2026-12-11: 1.3 uploaded (replaced the "State" and "Next" sections of the handoff)
+
+Old "State" and "Next: publish 1.3 (prep)":
+
+- **Released versions: 1.0, 1.1, 1.2, 1.3, all tagged** (`v1.0` to `v1.3`), all merged to `main` (last PR #52). Only **1.0 is uploaded** (Bethesda.net, PlayStation, 2026-12-07; Nexus not yet). **Owner, 2026-12-10: no upload at 1.3; we may upload after 1.4.** A tag never waits on a channel.
+- **1.3 = Novatron** (details in `docs/v1.3.md`, `docs/releases/1.3.md`): six paintable Novatron pieces (14 DR / 8 ER, Armorer 4 + Robotics Expert 3, level 44, Nuka-World unlock); the frame's Torso slot (the waist renamed) with a Novatron Torso; +25% damage while the full set (six pieces and the torso) is worn (hidden perk, seven keywords); a cosmetic Novatron Paint (frame gold, plates white, Hydraulic Hand and the Primal and Sinister guards cream-grey). **All DLCs are required from 1.3** (four masters). Packaging dry run passed; release notes, description, page facts and Bethesda text are updated for 1.3 (the owner rewrites the page voice).
+- **Parked:** stagger on the Hydraulic chest (the owner: "I have no idea what is going on"; log, 2026-12-08, "Stagger: PARKED"). No legendary slot (decisions, 2026-12-09). Scope is one concept per release (owner, 2026-12-09).
+
+## Next: publish 1.3 (prep), 1.4 on hold
+
+Owner, 2026-12-10: hold 1.4 and prep a publish at 1.3 instead. Why: 1.4 is the first version with a script, and PlayStation (the owner's real test bed) cannot be tested until something is uploaded; 1.0 to 1.3 were all records and models. Nothing else is queued ([`roadmap.md`](roadmap.md): Soon is empty).
+- Prep is the deploy list in "Dev install and testing" below: the owner rewrites the page voice, then `build/make-bethesda-description.py`, `docs/release-page.md` (already set to 1.3), `docs/releases/1.3.md` (fill the channel rows after upload), then the Creation Kit upload. The zip is rebuilt from `v1.3`.
+- The 1.4 draft is [`v1.4.md`](v1.4.md): no engine-only answer exists (slots cannot do it); one `FrameGuard` script on the frame and every piece, round 0 is a probe. Its first steps are the old plan below, kept in the log.
+
 ## 2026-12-10: 1.4 put on hold (replaced the "Next: 1.4" section of the handoff)
 
 Old section, "Next: 1.4 = equip only with the frame, and lock out other armor":

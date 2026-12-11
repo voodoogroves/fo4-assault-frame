@@ -1,6 +1,6 @@
 # Roadmap
 
-Owner, 2026-12-09: **each release is bounded to one concept**; versions are cheap, so a version holds one thing. Three tiers: **Now** (the version in hand), **Soon** (real, will do, in a rough order) and **Later** (maybe; unordered; each has its notes where it was written, this page is the index). Released: 1.0 (2026-12-07, tagged `v1.0`; PlayStation, Nexus pending).
+Owner, 2026-12-09: **each release is bounded to one concept**; versions are cheap, so a version holds one thing. Three tiers: **Now** (the version in hand), **Soon** (real, will do, in a rough order) and **Later** (maybe; unordered; each has its notes where it was written, this page is the index). Released: 1.0 (2026-12-07, tagged `v1.0`) and 1.3 with 1.1 and 1.2 (2026-12-11, tagged `v1.3`), both on PlayStation (Bethesda.net); Nexus pending.
 
 ## Now
 
