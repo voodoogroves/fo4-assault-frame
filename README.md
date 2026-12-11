@@ -2,7 +2,7 @@
 
 Assaultron frames for Fallout 4, worn as underarmor on the Assaultron's own metal body: the game's own robot torso, legs and arms replace the player's body (the head and a neck collar stay), with armor pieces, hands, a waist, paint and linings as workbench options. Vanilla female body only for now. Not power armor.
 
-**Status: 1.3 (2026-12-10), playable.** The Assaultron Frame with six armor pieces over it, a Hand Armor slot and a Torso slot at the armor workbench, paint, linings, four modules and the Novatron set (needs Nuka-World). Released: 1.0 on PlayStation (Bethesda.net). 1.1 to 1.3 are built and tagged (`v1.1` to `v1.3`), not deployed; the next step is publishing 1.3. 1.4 (equip only with the frame) is drafted and on hold. Working name in the notes is "FO4-Assault".
+**Status: 1.3 (2026-12-10), playable.** The Assaultron Frame with six armor pieces over it, a Hand Armor slot and a Torso slot at the armor workbench, paint, linings, four modules and the Novatron set (needs Nuka-World). Released: 1.0 on PlayStation (Bethesda.net). 1.1 to 1.3 are tagged (`v1.1` to `v1.3`); **1.3 (with 1.1 and 1.2) was uploaded to Bethesda.net PlayStation on 2026-12-11**, page publish pending; Nexus not yet. 1.4 (equip only with the frame) is drafted and on hold. Working name in the notes is "FO4-Assault".
 
 ## Start here
 
