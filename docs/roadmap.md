@@ -10,7 +10,7 @@ Earlier: 1.1 (hands), 1.2 (waist) and 1.3 (Novatron) are built, played, tested a
 
 ## Soon
 
-1. **Equip only with the frame, and lock out other armor** (owner, 2026-12-09): the pieces refuse to wear without the frame, and other body armor does not layer over it. Version not set; needs a script (the mod has none today), which 1.0's notes advertise it does not need.
+1. **1.4: equip only with the frame, and lock out other armor** (owner, 2026-12-09; next, handoff written 2026-12-10): the pieces refuse to wear without the frame, and other body armor does not layer over it. Needs a script (the mod has none today), which 1.0's notes advertise it does not need.
 
 ## Later (maybe; no order)
 
