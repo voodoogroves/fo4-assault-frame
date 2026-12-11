@@ -134,7 +134,7 @@ def main():
             wt = sum(g for idx, vt, fn, a, f, g in got if idx == 4)
             carry = sum(f for idx, vt, fn, a, f, g in got if idx == 10 and a == kits.CARRY_WEIGHT_AV)
             step = [(fn, a) for idx, vt, fn, a, f, g in got if idx == 7]
-            want = (row["dr"], row["er"], row["rr"], round(row["weight"], 2), kits.EXTRAS.get((6, kit), (0, 0.0, 0.0))[0], [(2, 4 * i)])
+            want = (row["dr"], row["er"], row["rr"], round(row["weight"], 2), kits.EXTRAS.get((6, kit), (0, 0.0, 0.0))[0], [(2, 4 * B.WAIST_LOOK.get(i, i))])
             if (dr, round(er), round(rr), round(wt, 2), round(carry), step) != want:
                 bad.append("waist / %s: the mod has DR %s ER %s RR %s weight %s carry %s index %s, expected %s" % (key, dr, er, rr, wt, carry, step, want))
             mats, perks, glob = recipe(recs[B.WAIST_BASE + 0x10 + i][1])

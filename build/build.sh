@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build FO4-Assault from the installed game: models and plugin, laid out as an MO2 mod.
 # Everything built is game-derived and goes outside git (default ~/Games/assault-build).
-# Needs: Fallout 4 with Automatron and Far Harbor, and baunpack (Rhodes scripts/fo76utils/build-baunpack.sh).
+# Needs: Fallout 4 with all the DLCs (Automatron, Far Harbor, Nuka-World; 1.3), and baunpack (Rhodes scripts/fo76utils/build-baunpack.sh).
 # Environment overrides: FO4, BAUNPACK, ASSAULT_BUILD
 #
 # v0.9 (cleaned up 2026-12-06): the Assault Frame (the robot body as underarmor) and seven pieces over it, each with a Model slot of robot-workbench kits (kits.py is the
@@ -38,7 +38,8 @@ ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/assaultron-armor.es
 # the metal armor's recoloured material and texture (matched to the plating's colour): the heavy forearm's spike and clasps use it (Sinister Hand)
 mkdir -p "$EXTRACT/matcmp" "$EXTRACT/texcmp"
 (cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/Fallout4 - Materials.ba2" -- materials/armor/metal/metalarmor1 >/dev/null)
-for A in "$FO4/Data/Fallout4 - Textures"*.ba2; do (cd "$EXTRACT/texcmp" && "$BAUNPACK" "$A" -- armor/metal/metalarmor1_d actors/sentrybot/wastelandrobotkit_d >/dev/null); done
+(cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- materials/actors/robot/constructionrobotkit >/dev/null)
+for A in "$FO4/Data/Fallout4 - Textures"*.ba2; do (cd "$EXTRACT/texcmp" && "$BAUNPACK" "$A" -- armor/metal/metalarmor1_d actors/sentrybot/wastelandrobotkit_d actors/sentrybot/constructionrobotkit_d >/dev/null); done
 python3 -I "$HERE/makeforearm.py" "$EXTRACT" "$MOD"
 # the hand models (1.1): the wetsuit gloves, the metal armor's forearm and the Mechanist body (the container with every bone)
 (cd "$EXTRACT/wet" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/fgloves.nif >/dev/null)
