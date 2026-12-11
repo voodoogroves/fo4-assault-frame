@@ -1,6 +1,6 @@
-# assaultron-armor: mod description (1.2 draft)
+# assaultron-armor: mod description (1.3 draft)
 
-**Version 1.2.** Written for the people who will download the mod. Facts tagged "check" in square brackets need confirming before upload; the mod is called **assaultron-armor**. What changed in each version is in [`release-notes.md`](release-notes.md).
+**Version 1.3.** Written for the people who will download the mod. Facts tagged "check" in square brackets need confirming before upload; the mod is called **assaultron-armor**. What changed in each version is in [`release-notes.md`](release-notes.md).
 
 ## What it is
 
@@ -14,7 +14,7 @@ Vanilla female body only for now, though this also works on the Vanilla male - y
 
 ## What you need
 
-- Fallout 4 with the **Automatron** and **Far Harbor** DLC (the plugin's masters are Fallout4.esm, DLCCoast.esm and DLCRobot.esm). No script extender.
+- Fallout 4 with **all the DLCs** (Automatron, Far Harbor and Nuka-World are the ones this mod uses; the plugin's masters are Fallout4.esm, DLCRobot.esm, DLCCoast.esm and DLCNukaWorld.esm). No script extender.
 - No scripts and no other mods. A light plugin (ESL-flagged); it adds no Papyrus.
 
 ## Install
@@ -36,7 +36,9 @@ Add the zip with your mod manager, or copy `assaultron-armor.esp` and the two `.
   - **Sinister Hand:** gloves plus the heavy metal guard and its hooked spike. Adds 28 damage resistance. Needs Armorer 4.
   - **Hydraulic Hand:** the Mechanist's steel gauntlet and glove on both hands. Adds 50 damage and 50 energy resistance. Needs Armorer 3.
   Hydraulic Hand takes the paint colors (16 of them; Original and No Paint leave it gunmetal). The arm pieces no longer carry hand armor of their own; it comes from this slot. I've kept real hands on the frame so you can, you know, use a weapon.
-- **Waist.** The frame has a **Waist** slot at the armor workbench: **No Waist** (the default), Hydraulic, Primal, Factory Storage or Primal Storage, with these numbers (Hydraulic: 25 damage and energy resistance, +10 carry weight, Armorer 3; Primal: 5 damage resistance; Factory Storage: 4 and 2, +20 carry weight, Armorer 1; Primal Storage: 5, +20 carry weight). Because it is a frame option, you can always go back to No Waist, and the waist and the hands are chosen independently. Paint colors apply to every waist.
+- **Torso and waist.** The frame has a **Torso** slot at the armor workbench (the waist slot): **Standard Torso** (the default), Hydraulic, Primal, Factory Storage, Primal Storage or Novatron (below), with these numbers (Hydraulic: 25 damage and energy resistance, +10 carry weight, Armorer 3; Primal: 5 damage resistance; Factory Storage: 4 and 2, +20 carry weight, Armorer 1; Primal Storage: 5, +20 carry weight). Because it is a frame option, you can always go back to Standard Torso, and the waist and the hands are chosen independently. Paint colors apply to every waist.
+- **Novatron (needs Nuka-World).** A set built on the Factory plates: six Novatron pieces (chest, back, both arms, both legs) and the **Novatron Torso** on the frame. Each gives 14 damage and 8 energy resistance (the full set 98 and 56), costs steel, rubber, ceramic, adhesive, a screw and circuitry (the torso adds nuclear material), and needs **Armorer 4 and Robotics Expert 3** (level 44) and the Nuka-World robot-part unlock. Wear the whole set (six pieces and the Novatron Torso) for **+25% damage**; take any one off and the bonus goes. The pieces take every paint color like any other model.
+- **Novatron Paint.** A cosmetic paint: the frame goes gold and the plates white, and the Hydraulic Hand and the Primal and Sinister guards take the same cream-grey. It can go on any piece; it does not unlock the bonus.
 - **Melee damage:** +5% on each Actuated, Voltaic and Hydraulic arm, on one-handed, two-handed and unarmed weapons. NOTE: I suspect some of the riders will be too powerful on fast / very fast melee weapons and may re-scope to just work with unarmed (and make an unarmed version of the assaultron blade). 
 - **Carry weight:** Actuated, Voltaic, storage and Hydraulic pieces add capacity as the robot's do. **The robot's carry-weight penalty on the Wasteland plates is not used.** It would leave a survival-mode player with no ability to carry anything; see the questions below.
 - **Speed:** the Actuated legs make you a little faster - 5% each (this is the value from the robot workbench mod) and together are 10%. 
@@ -75,7 +77,7 @@ Claude (Anthropic) wrote the build scripts that make the models, materials, text
 
 ## Credits
 
-Bethesda: Fallout 4 and the Automatron and Far Harbor DLC, whose models and textures this mod uses and recolors.
+Bethesda: Fallout 4 and the Automatron, Far Harbor and Nuka-World DLC, whose models and textures this mod uses and recolors.
 BSArch and FO4Edit: ElminsterAU and the xEdit team. baunpack, from fo76utils: used to read the game's archives.
 Claude (Anthropic): build scripts.
 

@@ -1,6 +1,6 @@
 # Release page: assaultron-armor
 
-The text and settings for the Nexus upload (draft 2026-12-07, version 1.0). The long description is `docs/mod-description.md`; the zip carries it as its readme.
+The text and settings for the Nexus upload (draft 2026-12-07, version 1.0; updated for 1.3 on 2026-12-10: requirement and file name still to be set at upload). The long description is `docs/mod-description.md`; the zip carries it as its readme.
 
 ## Upload settings
 
@@ -10,7 +10,7 @@ The text and settings for the Nexus upload (draft 2026-12-07, version 1.0). The 
 | Author | voodoogroves |
 | Version | 1.0 |
 | File | `assaultron-armor-1.0.zip` (about 5.5 MB; build and checksums in `docs/releases/1.0.md`) |
-| Requirement | Automatron and Far Harbor DLC |
+| Requirement | All the DLCs (Automatron, Far Harbor, Nuka-World) |
 | AI tags | **AI-Generated Content** Scripts were written with Claude; No AI-generated media used - only in-game content |
 | AI training permission | Ask Me |
 | Forks / parallel versions | Ask Me |
@@ -28,7 +28,7 @@ Paste `docs/mod-description.md` from "What it is" down (headings as bold text). 
 
 ## Tagline (Bethesda.net, limit 180; 178 used; the owner's wording, 2026-12-07)
 
-Cosplay as an Assaultron - Assaultron body underarmor, seven armor locations, 81 models, 18 paints, and Tesla, Radiation or Infiltration modules. Needs Automatron and Far Harbor.
+Cosplay as an Assaultron - Assaultron body underarmor, seven armor locations, 81 models, 18 paints, and Tesla, Radiation or Infiltration modules. Needs all the DLCs.
 
 ## Bethesda.net: the release notes field (draft 2026-12-07)
 
