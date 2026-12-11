@@ -38,7 +38,8 @@ ASSAULT_BUILD="$OUT" python3 -I "$HERE/buildplugin.py" "$MOD/assaultron-armor.es
 # the metal armor's recoloured material and texture (matched to the plating's colour): the heavy forearm's spike and clasps use it (Sinister Hand)
 mkdir -p "$EXTRACT/matcmp" "$EXTRACT/texcmp"
 (cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/Fallout4 - Materials.ba2" -- materials/armor/metal/metalarmor1 >/dev/null)
-for A in "$FO4/Data/Fallout4 - Textures"*.ba2; do (cd "$EXTRACT/texcmp" && "$BAUNPACK" "$A" -- armor/metal/metalarmor1_d actors/sentrybot/wastelandrobotkit_d >/dev/null); done
+(cd "$EXTRACT/matcmp" && "$BAUNPACK" "$FO4/Data/DLCRobot - Main.ba2" -- materials/actors/robot/constructionrobotkit >/dev/null)
+for A in "$FO4/Data/Fallout4 - Textures"*.ba2; do (cd "$EXTRACT/texcmp" && "$BAUNPACK" "$A" -- armor/metal/metalarmor1_d actors/sentrybot/wastelandrobotkit_d actors/sentrybot/constructionrobotkit_d >/dev/null); done
 python3 -I "$HERE/makeforearm.py" "$EXTRACT" "$MOD"
 # the hand models (1.1): the wetsuit gloves, the metal armor's forearm and the Mechanist body (the container with every bone)
 (cd "$EXTRACT/wet" && "$BAUNPACK" "$FO4/Data/DLCCoast - Main.ba2" -- dlc03/armor/combatunderarmor/fgloves.nif >/dev/null)

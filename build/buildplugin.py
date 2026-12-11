@@ -109,7 +109,7 @@ MODULE_PREFIX = {"Tesla Coils": "Tesla", "Radiation Coils": "Radiation", "Infilt
 STRENGTH = 0x2C2                                          # the Strength actor value (the ActorValues property, proven by the rider values)
 FRAME_STRENGTH = 2.0                                      # owner, 2026-12-06
 OMOD_PAINT, COBJ_PAINT = OWN + 0x830, OWN + 0x850
-MSWP_WASTE = OWN + 0xFBF      # the Novatron paint's swap for the Wasteland kit material (1.3; the last of the hand swap block)
+MSWP_GUARD = OWN + 0xFBF      # the Novatron paint's swap for the Construction kit material (1.3; the last of the hand swap block)
 MSWP_HAND = OWN + 0xFA0       # the Hydraulic Hand's paint swaps: one MSWP per paint (handpaint.HAND_PAINT)
 ADDON_BASE, PIECE_BASE = OWN + 0x900, OWN + 0xD00
 OMOD_LINING, MISC_LINING, COBJ_LINING = OWN + 0xA00, OWN + 0xB00, OWN + 0xC00
@@ -450,7 +450,7 @@ def paint_records():
         if edid_ in handpaint.HAND_PAINT:
             props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", MSWP_HAND + i, 441) + bytes(4))      # the Hydraulic Hand's metal in the same colour (our own swap; the robot's swaps do not reach its material)
         if edid_ == "Novatron":
-            props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", MSWP_WASTE, 441) + bytes(4))      # the Wasteland kit's metal (the Primal and Sinister guards) in the Novatron hand colour
+            props.append(struct.pack("<III", 4, 2, 13) + struct.pack("<II", MSWP_GUARD, 441) + bytes(4))      # the Construction kit's metal (the Primal and Sinister guards) in the Novatron hand colour
         omods.append(record("OMOD", OMOD_PAINT + i, b"".join([
             text("EDID", "AssaultPaint_" + edid_), text("FULL", name), text("DESC", desc or "%s, as the robot workbench." % name),
             sub("DATA", omod_data(AP_PAINT, props)), sub("MNAM", struct.pack("<I", MA_PAINT))])))
@@ -463,9 +463,9 @@ def paint_records():
 
 
 def hand_paint_swaps():
-    """One material swap per paint: the Hydraulic Hand's metal material to its tinted copy (handpaint.py), and the Wasteland kit's for the Novatron paint."""
+    """One material swap per paint: the Hydraulic Hand's metal material to its tinted copy (handpaint.py), and the Construction kit's for the Novatron paint."""
     assert len(PAINTS) < 32
-    return [record("MSWP", MSWP_WASTE, b"".join([text("EDID", "AssaultWastePaint_Novatron"), text("BNAM", handpaint.WASTE_SWAP_FROM), text("SNAM", handpaint.WASTE_SWAP_TO), sub("CNAM", struct.pack("<f", 0.0))]))] + [record("MSWP", MSWP_HAND + i, b"".join([text("EDID", "AssaultHandPaint_" + edid_), text("BNAM", handpaint.SWAP_FROM), text("SNAM", handpaint.swap_to(edid_)), sub("CNAM", struct.pack("<f", 0.0))]))
+    return [record("MSWP", MSWP_GUARD, b"".join([text("EDID", "AssaultGuardPaint_Novatron"), text("BNAM", handpaint.GUARD_SWAP_FROM), text("SNAM", handpaint.GUARD_SWAP_TO), sub("CNAM", struct.pack("<f", 0.0))]))] + [record("MSWP", MSWP_HAND + i, b"".join([text("EDID", "AssaultHandPaint_" + edid_), text("BNAM", handpaint.SWAP_FROM), text("SNAM", handpaint.swap_to(edid_)), sub("CNAM", struct.pack("<f", 0.0))]))
             for i, (edid_, name, mswp, desc) in enumerate(PAINTS) if edid_ in handpaint.HAND_PAINT]
 
 

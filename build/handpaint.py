@@ -30,8 +30,8 @@ HAND_PAINT = {
 SWAP_FROM = "assaultron-armor\\HandMetal.BGSM"            # what the metal shape names (the nif says Materials\ in front; the swap record does not, as the vanilla ones)
 
 
-WASTE_SWAP_FROM = "Actors\\Robot\\WastelandRobotKit.BGSM"         # the Wasteland kit's material (the guards': the nif says Materials\\Actors\\Robot\\WAstelandRobotKit.BGSM)
-WASTE_SWAP_TO = "assaultron-armor\\HandPaint\\NovatronWasteland.BGSM"
+GUARD_SWAP_FROM = "Actors\\Robot\\ConstructionRobotKit.BGSM"         # the Construction kit's material (the guards': the nif says Materials\\Actors\\Robot\\ConstructionRobotKit.BGSM)
+GUARD_SWAP_TO = "assaultron-armor\\HandPaint\\NovatronGuard.BGSM"
 
 
 def swap_to(name):
@@ -98,15 +98,15 @@ def main():
         out, swapped = M.recolour_bc1(data, (tuple(w * DIM for w in want), 0.299 * have[0] + 0.587 * have[1] + 0.114 * have[2]))
         open(os.path.join(tex, "HandPaint", name + "_d.dds"), "wb").write(drop_top_mip(out))
         open(os.path.join(mat, "HandPaint", name + ".BGSM"), "wb").write(with_diffuse(bgsm, "assaultron-armor/HandPaint/%s_d.dds" % name))
-    # 1.3: the Primal and Sinister guards (and any Wasteland-kit plating) use the Wasteland robot kit's material, which the Novatron paint's own swap does not name: it stayed rusty yellow.
-    # A tinted copy in the Novatron hand colour, swapped in by buildplugin (WASTE_SWAP_FROM)
-    wsrc = os.path.join(extracted, "texcmp/textures/actors/sentrybot/wastelandrobotkit_d.dds")
-    wbgsm = open(os.path.join(extracted, "matcmp/materials/actors/robot/wastelandrobotkit.bgsm"), "rb").read()
+    # 1.3: the Primal and Sinister guards (and any Construction-kit plating) use the Construction robot kit's material (yellow), which the Novatron paint's own swap does not name: it stayed bright yellow.
+    # A tinted copy in the Novatron hand colour, swapped in by buildplugin (GUARD_SWAP_FROM)
+    wsrc = os.path.join(extracted, "texcmp/textures/actors/sentrybot/constructionrobotkit_d.dds")
+    wbgsm = open(os.path.join(extracted, "matcmp/materials/actors/robot/constructionrobotkit.bgsm"), "rb").read()
     whave = M.mean_colour(wsrc, 16)
     wdata = open(wsrc, "rb").read()
     wout = recolour_bc3(wdata, (HAND_PAINT["Novatron"], 0.299 * whave[0] + 0.587 * whave[1] + 0.114 * whave[2]))
-    open(os.path.join(tex, "HandPaint", "NovatronWasteland_d.dds"), "wb").write(drop_top_mip(wout, True))
-    open(os.path.join(mat, "HandPaint", "NovatronWasteland.BGSM"), "wb").write(with_diffuse(wbgsm, "assaultron-armor/HandPaint/NovatronWasteland_d.dds", b"Actors/SentryBot/WastelandRobotKit_d.dds"))
+    open(os.path.join(tex, "HandPaint", "NovatronGuard_d.dds"), "wb").write(drop_top_mip(wout, True))
+    open(os.path.join(mat, "HandPaint", "NovatronGuard.BGSM"), "wb").write(with_diffuse(wbgsm, "assaultron-armor/HandPaint/NovatronGuard_d.dds", b"Actors/SentryBot/ConstructionRobotKit_d.dds"))
     print("  hand paint: %d colours (texture mean %.0f %.0f %.0f) in Textures and Materials/assaultron-armor/HandPaint" % (len(HAND_PAINT), *have))
 
 
