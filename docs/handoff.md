@@ -2,7 +2,7 @@
 
 Current state only. History is in [`handoff-log.md`](handoff-log.md): when you rewrite this file, move anything no longer current there (dated, at the top) rather than deleting it. Keep this file under about 60 lines.
 
-Updated: 2026-12-10 (1.3 done, merged and tagged; 1.4 next, in a new session). Mod name **assaultron-armor** (working name FO4-Assault).
+Updated: 2026-12-10 (1.3 done, merged and tagged; 1.4 drafted and on hold; next is prepping the 1.3 publish). Mod name **assaultron-armor** (working name FO4-Assault).
 
 ## Start here
 
@@ -17,12 +17,11 @@ Updated: 2026-12-10 (1.3 done, merged and tagged; 1.4 next, in a new session). M
 - **1.3 = Novatron** (details in `docs/v1.3.md`, `docs/releases/1.3.md`): six paintable Novatron pieces (14 DR / 8 ER, Armorer 4 + Robotics Expert 3, level 44, Nuka-World unlock); the frame's Torso slot (the waist renamed) with a Novatron Torso; +25% damage while the full set (six pieces and the torso) is worn (hidden perk, seven keywords); a cosmetic Novatron Paint (frame gold, plates white, Hydraulic Hand and the Primal and Sinister guards cream-grey). **All DLCs are required from 1.3** (four masters). Packaging dry run passed; release notes, description, page facts and Bethesda text are updated for 1.3 (the owner rewrites the page voice).
 - **Parked:** stagger on the Hydraulic chest (the owner: "I have no idea what is going on"; log, 2026-12-08, "Stagger: PARKED"). No legendary slot (decisions, 2026-12-09). Scope is one concept per release (owner, 2026-12-09).
 
-## Next: 1.4 = equip only with the frame, and lock out other armor
+## Next: publish 1.3 (prep), 1.4 on hold
 
-Owner's words (2026-12-09): the pieces refuse to wear without the frame, and other body armor does not layer over it. Not started: write `docs/v1.4.md` first (rounds, what is played), then a branch `feature/v1.4-...`.
-- **Needs a script; the mod has none today** (1.0's page text says it needs none: update the text). Base Papyrus has no F4SE: it cannot list worn items, but an item's `ActiveMagicEffect` (`OnEffectStart` on equip), `WornHasKeyword`, `IsEquipped` and `UnequipItem` work (Alexandria `fo4-modular-armor-mods`, "Testing riders: a Papyrus logger"). Look at `papyrus/Assault/RiderLog.psc` and `RiderProbe.psc` for a working pattern, and how `build/` compiles and ships them (`compile.sh`; the rider probe is NOT shipped).
-- Open questions for the spec: the frame carries `ma_Assault_*` keywords and slots 33 to 40; the pieces 41 to 45 and 56. Test what an engine-only answer (slot conflicts, an exclusion list) can do before writing a script. The pieces and the frame must still work with a cheat terminal's unlocks.
-- Not in 1.4: the other Later items in [`roadmap.md`](roadmap.md).
+Owner, 2026-12-10: hold 1.4 and prep a publish at 1.3 instead. Why: 1.4 is the first version with a script, and PlayStation (the owner's real test bed) cannot be tested until something is uploaded; 1.0 to 1.3 were all records and models. Nothing else is queued ([`roadmap.md`](roadmap.md): Soon is empty).
+- Prep is the deploy list in "Dev install and testing" below: the owner rewrites the page voice, then `build/make-bethesda-description.py`, `docs/release-page.md` (already set to 1.3), `docs/releases/1.3.md` (fill the channel rows after upload), then the Creation Kit upload. The zip is rebuilt from `v1.3`.
+- The 1.4 draft is [`v1.4.md`](v1.4.md): no engine-only answer exists (slots cannot do it); one `FrameGuard` script on the frame and every piece, round 0 is a probe. Its first steps are the old plan below, kept in the log.
 
 ## Dev install and testing
 
