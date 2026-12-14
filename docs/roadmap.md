@@ -29,4 +29,4 @@ Nothing queued. Publishing 1.3 comes first (owner, 2026-12-10), then we pick fro
 
 ## Not doing
 
-- **A legendary slot on the pieces** (owner, 2026-12-09; Rhodes `docs/decisions.md`). Dropped, not deferred. The earlier notes (which pieces, vanilla's two routes, the open questions) are in git history, `docs/roadmap.md` before 2026-12-09.
+- **A legendary slot on the pieces** (owner, 2026-12-09; `docs/decisions.md`). Dropped, not deferred. The earlier notes (which pieces, vanilla's two routes, the open questions) are in git history, `docs/roadmap.md` before 2026-12-09.

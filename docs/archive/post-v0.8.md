@@ -19,4 +19,4 @@ Owner's ideas for after the first playable version (2026-12-05). **Not being wor
 - Let the frame wear clothing: a lab coat or a dress, for example. The owner wants this for an Assaultron character in the quest, and expects players to want it too.
 - Owner's idea: it may be slot work, the way "overcoat" mods (a Maxson overcoat, shirtless outfits) claim a different slot. Fine by the owner.
 - The shoulders are wider than a human's, so clothing will need resizing for the Assaultron body.
-- Today no other armor layers on the frame, because it replaces the body slot (decision 2026-12-03 in Rhodes `docs/decisions.md`). Open: which slots clothing can use without fighting the frame.
+- Today no other armor layers on the frame, because it replaces the body slot (decision 2026-12-03 in `docs/decisions.md`). Open: which slots clothing can use without fighting the frame.
