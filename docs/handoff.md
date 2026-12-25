@@ -19,7 +19,9 @@ Updated: 2026-12-11 (1.3 uploaded to Bethesda.net PlayStation; page publish pend
 - **Header image:** `build/title/make-header.sh` builds it (blurred backdrop, plate inside the page's centre 16:9 crop). A first one is in `work/renders/header/`; the owner is retaking screenshots, but `tm` (HUD off) breaks their screenshotting on the Deck, so find another way (crop or an in-game option) before the next shot.
 - **Parked:** stagger on the Hydraulic chest (log, 2026-12-08, "Stagger: PARKED"). No legendary slot (decisions, 2026-12-09). **1.4 is on hold** (below). Scope is one concept per release (owner, 2026-12-09).
 
-## Next: nothing queued; 1.4 on hold
+## Next: 2.0 at concept stage; 1.4 on hold
+
+**2.0 (a quest and a lab off Vault 111) is being brainstormed, not built** (2026-12-24): [`assaultron-2.0-story.md`](assaultron-2.0-story.md) and [`assaultron-2.0-cast.md`](assaultron-2.0-cast.md). Do not build from them yet. Ready to do now: the Vault 111 play test (owner) and the companion voice line hunt (Deck session).
 
 Owner, 2026-12-10: hold 1.4 (equip only with the frame, and lock out other armor). Why: it is the first version with a script, and PlayStation (the owner's real test bed) cannot be tested before an upload; 1.0 to 1.3 were all records and models. With 1.3 up, a script can now be tried on the console. The draft is [`v1.4.md`](v1.4.md): no engine-only answer exists (slots cannot do it); one `FrameGuard` script on the frame and every piece; round 0 is a probe. The other choices are in [`roadmap.md`](roadmap.md) (Soon is empty; Later holds the rest, clean paints as "maybe").
 
