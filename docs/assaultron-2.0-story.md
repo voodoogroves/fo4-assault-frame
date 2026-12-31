@@ -6,23 +6,32 @@ Phase: Concept. Started 2026-12-24. Brainstorming, not canon. Nothing here is bu
 
 ## The story in short
 
-A pre-war Army and RobCo program tried to save dying soldiers by moving them into Assaultron bodies [G]. It was hidden in a sealed bay off Vault 111 [O, G].
+A pre-war Army and RobCo program, **Einherjar** [O], tried to get wounded and dying soldiers back into the fight by moving them into Assaultron bodies [O, G]. It was hidden in a sealed bay off Vault 111 [O, G].
 
 After the bombs, the researchers used the procedure on themselves. It worked, but they grew impatient and left before they had healed [O]. The radiation outside ruined them, and they became the Ghoul-atrons [O, G].
 
 Two people waited: Betsy Moreland and Dr. Howard Whitaker [O]. Both came through whole. Whitaker went out later and died in the wasteland, as himself and not as a ghoul [O]. Betsy is still nervous about the outside, so she stays [O]. She thinks she has since perfected the change [O].
 
-**The myth:** Orpheus lost Eurydice because he looked back too soon. The researchers "looked back" by leaving early. Betsy did not [O].
+**The myth:** Orpheus lost Eurydice because he looked back too soon. The researchers "looked back" by leaving early. Betsy did not [O]. Whether this stays alongside the Norse name is undecided [O].
+
+**The name:** the einherjar are the dead warriors of Valhalla, who fight each day, are made whole again and wait for the last battle. It is also a pun, and the pun is the point: **(E)in her jar** [O]. See the sign, below.
 
 ## Characters
 
 | Name | Who they are |
 |---|---|
-| **Betsy Moreland** | Research aide [G]. The one who waited [O]. An Assaultron in a lab coat [C, from the owner's older note about an Assaultron character in clothing]. Kind and nervous, not scheming [C]. |
+| **Betsy Moreland** | Research aide [G]. The one who waited [O]. An Assaultron in a lab coat [C, from the owner's older note about an Assaultron character in clothing]. Kind and nervous, not scheming [C]. Her head is in a Nuka-Girl helmet, "in her jar" [O]. |
 | **Dr. Howard Whitaker** | Researcher who headed for University Point [G]. He also waited, so he healed; he died in the wasteland and is not a ghoul [O]. He went out to find generator parts and meant to come back [C]. |
 | **Betsy and Whitaker** | Mentor and close friend, not a romance. He taught her to wait, and promised to come back [C; the owner left this to Claude]. |
 | **Ghoul-atrons** | The other researchers: changed, not healed, ruined by radiation [O]. |
 | **Headless Assaultrons** | Dormant bodies still waiting for a head [C]. No head laser, so melee only [C]. |
+
+## The sign gag
+
+- EINHERJAR in marquee or neon letters, with the E unlit or broken, so it reads **INHERJAR** [O].
+- The sign is dark at first. When you repair the generator it lights up, all but the E, just before the trailer opens and you see her [C].
+- Nobody explains it, or Betsy is quietly pleased if you ask [C].
+- The Army would have used a plain stencil, so Betsy built the sign herself out of boredom [C].
 
 ## Quest flow
 
@@ -55,7 +64,9 @@ Two people waited: Betsy Moreland and Dr. Howard Whitaker [O]. Both came through
 - **Why did Whitaker go out, and what killed him?** Suggestion: he went for the generator parts, and something ordinary killed him, such as raiders [C].
 - **Betsy's voice:** typed on a terminal, or a recorded robotic voice.
 - **What if the player kills Betsy or refuses?** Suggestion: the pod still works from her notes [C].
-- **Names.** The program and quest need one. F.R.O.S.T. and Valkyrie are out because other mods use them. Candidates: Orpheus for the program, Eurydice for the pod. Not yet checked against existing mods.
+- **Names.** The program is Einherjar [O]. F.R.O.S.T. and Valkyrie are out because other mods use them. A web search on 2026-12-31 found no Fallout 4 mod called Einherjar, but it was not exhaustive. A Doom II mod is called "Project Einherjar", so avoid that exact phrase [C]. The quest still needs a name. Orpheus and Eurydice: undecided, perhaps private to Betsy and Whitaker [C].
+- **Why does Betsy need the jar when the player does not?** Suggestion: her version of the change only works sealed, and the perfected one does not need it [C]. It could also be her reason, or excuse, for staying [C]. If Whitaker died of a cracked dome, his body shows the change can last, not that it is safe outside [C].
+- **Deck checks for the helmet and sign:** is the Nuka-Girl dome clear enough to see a face; does it fit over a head on the Assaultron body; which vanilla or DLC neon or marquee letters exist, and can one be unlit while the rest are on.
 - **The vault door.** Look: a vault door with a "restricted" sign [O, "maybe"]. Place our own, in the entrance area before the inner doors [C]. Web research, 2026-12-24 (nothing checked in the game files):
   - Normal game: players and guides report returning to the vault long after leaving, using the button outside.
   - Kellogg: only one source (the page for Nexus mod 44322, made for alternate starts) says the vault is unpowered and the main hall doors lock afterwards. Not confirmed elsewhere.
