@@ -50,6 +50,6 @@ No earlier list was found (2026-12-24), so this restarts it from the owner's mes
 | Ghoul-atron (ghoul-headed Assaultron) | Enemy | The researchers who left before they healed | Fill the bay outside the trailer | | | Draft |
 | Wandering Ghoul-atron | Enemy | Another of the researchers who left too soon | Carries Whitaker's note and passkey; starts the quest | | | Draft |
 | Dr. Howard Whitaker | Body, not an enemy | Also waited and healed, then died in the wasteland; not a ghoul | Suggested: found at University Point with the generator parts | Assaultron body, human head | Suggested: a holotape for Betsy | Draft |
-| Betsy Moreland | NPC | Waited and healed; thinks she has perfected the change; nervous about the outside, so she stays | Quest giver; stays in the lab | Head in a Nuka-Girl helmet (owner). Suggested: Assaultron body in a lab coat | Terminal text or recorded robotic voice | Draft |
+| Betsy Moreland | NPC | Waited and healed; thinks she has perfected the change; nervous about the outside, so she stays | Quest giver; stays in the lab | Head in a Nuka-Girl helmet (owner). Suggested: Assaultron body in a lab coat | Subtitles first, recorded later | Draft |
 
 Betsy's lab coat comes from an older note about an Assaultron character who wears clothing over the frame (`fo4-assault-frame`, `docs/archive/post-v0.8.md`, item 3).
