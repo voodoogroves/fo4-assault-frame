@@ -45,8 +45,21 @@ Two people waited: Betsy Moreland and Dr. Howard Whitaker [O]. Both came through
 8. **The change.** You enter the pod, the screen fades, and you come out with a robot body and your own head. Your headless human body stays in the pod [O]. Your companion may react (see `assaultron-2.0-cast.md`) [O].
 9. **After.** The lab gets a direct fast travel option [O]. You travel back there to change again [O]. Betsy stays and looks after your body [C].
 
+## Betsy's head: still being thought through (owner, 2026-12-31)
+
+Newer than the rest of this file. Where they disagree, this is the current direction, but it is not settled.
+
+- Betsy is **only a head**, detached, in her jar on a desk. She has been there a long time, waiting for someone to help [O].
+- Without power she cannot control the arms [O]. Read here as the lab's surgical arms.
+- Restoring her is the last thing you can do to help her [O].
+- Why her head is detached is open [O]. Suggestion: the power failed halfway through her own change, and Whitaker went out for the parts to finish it [C].
+- Suggestion: she gets one of the headless Assaultron bodies, and the lab coat [C].
+- Fits what exists: the vanilla cryopod model already has moving arm parts (Rhodes, `scratch/equip-lock/handoff.md`); what they look like in game is unchecked [C].
+- **To reconcile if this stays:** the text above says Betsy finished her change and healed, and already has an Assaultron body.
+
 ## Decided for the first version
 
+- The frame is a body, reached only through the quest. The current chemistry station suit stays as it is [O].
 - Changing happens at the lab only. No settlement object [O].
 - The lab is behind a new door off Vault 111, with fast travel once found [O].
 - Aggroed enemies cannot follow you in [O].
@@ -54,7 +67,7 @@ Two people waited: Betsy Moreland and Dr. Howard Whitaker [O]. Both came through
 
 ## Rule for the body path: no power armor
 
-If the change is a body conversion, the player cannot use power armor while a robot. That includes every PAX suit: robot or PAX, not both [O, 2026-12-31].
+The change is a body conversion (decided 2026-12-31), so the player cannot use power armor while a robot. That includes every PAX suit: robot or PAX, not both [O, 2026-12-31].
 
 How, without the script extender (from web research, nothing tested) [C]:
 
