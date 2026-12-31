@@ -49,13 +49,14 @@ Two people waited: Betsy Moreland and Dr. Howard Whitaker [O]. Both came through
 
 Newer than the rest of this file. Where they disagree, this is the current direction, but it is not settled.
 
-- Betsy is **only a head**, detached, in her jar on a desk. She has been there a long time, waiting for someone to help [O].
+- When you find her, Betsy is **only a head**, detached, in her jar on a desk. She has been there a long time, waiting for someone to help [O].
+- She was doing maintenance on herself while Whitaker was out [O, "or"], and the power failed [C]. So she had already finished her change and healed, as the story above says.
 - Without power she cannot control the arms [O]. Read here as the lab's surgical arms.
-- Restoring her is the last thing you can do to help her [O].
-- Why her head is detached is open [O]. Suggestion: the power failed halfway through her own change, and Whitaker went out for the parts to finish it [C].
-- Suggestion: she gets one of the headless Assaultron bodies, and the lab coat [C].
+- There may be two frames inside. Once you restore the power, she is back on hers [O, "maybe"]. The second is the one you get [C].
+- Suggestion: the generator was already failing, Whitaker went for the parts, and she thought it would last long enough for a quick job [C].
+- Suggestion: the player should see her in the jar before the arms put her back on her frame, or the pun is lost. So the trailer opens first, then the arms move [C].
+- The lab coat goes on once she has her body back [C].
 - Fits what exists: the vanilla cryopod model already has moving arm parts (Rhodes, `scratch/equip-lock/handoff.md`); what they look like in game is unchecked [C].
-- **To reconcile if this stays:** the text above says Betsy finished her change and healed, and already has an Assaultron body.
 
 ## Decided for the first version
 
