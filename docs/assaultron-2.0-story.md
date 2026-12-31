@@ -52,6 +52,23 @@ Two people waited: Betsy Moreland and Dr. Howard Whitaker [O]. Both came through
 - Aggroed enemies cannot follow you in [O].
 - Companions are allowed in [O].
 
+## Rule for the body path: no power armor
+
+If the change is a body conversion, the player cannot use power armor while a robot. That includes every PAX suit: robot or PAX, not both [O, 2026-12-31].
+
+How, without the script extender (from web research, nothing tested) [C]:
+
+1. **Block entry.** A hidden perk, held only while a robot, replaces the enter option on anything with the `FurnitureTypePowerArmor` keyword with a message such as "Your frame won't fit."
+2. **Safety net.** If the player gets in some other way, a script calls `SwitchToPowerArmor(None)`, which the Creation Kit wiki says makes them get out on the spot.
+
+Also [C]:
+
+- The pod refuses a player who is wearing power armor.
+- Turning human again removes the block at once.
+- Betsy warns the player before the change.
+
+Deck test, in order: the perk on a vanilla suit, on a PAX suit, then the safety net, then turning human and entering a suit normally.
+
 ## Saved for later
 
 - The buildable trailer as a settlement object [G].
