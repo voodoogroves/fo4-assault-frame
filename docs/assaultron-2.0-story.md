@@ -93,7 +93,8 @@ Deck test, in order: the perk on a vanilla suit, on a PAX suit, then the safety 
 
 - **Why can you leave safely when the researchers could not?** Betsy thinks she has perfected the change [O]. She may also make you wait until you have healed, during the fade [C; the owner said "and or"].
 - **Why did Whitaker go out, and what killed him?** Suggestion: he went for the generator parts, and something ordinary killed him, such as raiders [C].
-- **Betsy's voice:** typed on a terminal, or a recorded robotic voice.
+- **Betsy's voice: decided.** She talks from her jar, as Bradberton does in Nuka-World. Subtitles only at first; someone the owner knows records her later [O]. Record once her lines stop changing [C].
+  - Deck check, in the Creation Kit: is Bradberton an actor or a talking object; does his face move; what gives his voice the jar effect [C].
 - **What if the player kills Betsy or refuses?** Suggestion: the pod still works from her notes [C].
 - **Names.** The program is Einherjar [O]. F.R.O.S.T. and Valkyrie are out because other mods use them. A web search on 2026-12-31 found no Fallout 4 mod called Einherjar, but it was not exhaustive. A Doom II mod is called "Project Einherjar", so avoid that exact phrase [C]. The quest still needs a name. Orpheus and Eurydice: undecided, perhaps private to Betsy and Whitaker [C].
 - **Why does Betsy need the jar when the player does not?** Suggestion: her version of the change only works sealed, and the perfected one does not need it [C]. It could also be her reason, or excuse, for staying [C]. If Whitaker died of a cracked dome, his body shows the change can last, not that it is safe outside [C].
